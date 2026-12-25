@@ -20,7 +20,8 @@ import {
 export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
-import { admissionActions, admissionOperate, bornOn, learnerFile, mayPlace, officeFiles } from "./admission.ts";
+import { admissionActions, admissionOperate, bornOn, learnerFile, mayPlace, officeFiles, safetyFor } from "./admission.ts";
+import { followActions, followOperate, followRows, learnerNotes } from "./followup.ts";
 import { accountActions, accountantView, accountsOperate, contractFor, learnerFees, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
 export type Row = {
@@ -107,6 +108,10 @@ export type Row = {
   stage?: string;
   approved?: string;
   changes?: Record<string, string>;
+  // Who to call, who may collect a child, and health alerts.
+  emergency?: string;
+  pickup?: string;
+  health?: string;
   gross?: number;
   short?: number;
   pay?: PayLine[];
@@ -290,6 +295,7 @@ export const programs = [
   "Arabic Language",
   "Holy Qur’an",
   "Arabic & Qur’an",
+  "Islamic Studies",
   "English Language",
   "Speaking",
   "Global Adults",
@@ -671,6 +677,14 @@ export function cairoMonth(iso: string | number) {
     .toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" })
     .slice(0, 7);
 }
+export const cairoDay = (iso: string | number) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+// How a learner's attendance is marked. One who came late still came.
+export const ATTENDANCE = ["Present", "Late", "Absent", "Excused"];
+export const came = (r: Row) => r.status === "Present" || r.status === "Late";
+// The academy's two shifts, by the hour a class starts in Cairo.
+export const SHIFTS = ["Morning", "Evening"];
+export const shiftOf = (start: string) =>
+  SHIFTS[Number(new Date(start).toLocaleString("en-US", { timeZone: "Africa/Cairo", hour: "2-digit", hourCycle: "h23" })) < 15 ? 0 : 1];
 // A teacher's past classes in a month (not cancelled), with how many
 // learners were marked and present. Classes older than the archive window
 // are no longer in the live state.
@@ -681,7 +695,7 @@ export function teacherClasses(s: State, teacher: string, month: string): PayCla
     if (a.kind === "attendance" && a.ref) {
       const m = marks.get(a.ref) || { marked: 0, present: 0 };
       m.marked++;
-      if (a.status === "Present") m.present++;
+      if (came(a)) m.present++;
       marks.set(a.ref, m);
     }
   const titles = new Map(
@@ -787,7 +801,7 @@ export function adminStats(s: State, u: User) {
       if (a.ref) held.add(a.ref);
       if (Date.parse(a.created) >= since) {
         marked++;
-        if (a.status === "Present") present++;
+        if (came(a)) present++;
       }
     }
   const teachers = s.users
@@ -1044,6 +1058,11 @@ function guardianView(s: State, u: User) {
           r.id,
           r.kind === "quiz" ? { ...r, questions: undefined } : r,
         );
+    for (const r of learnerNotes(s, child.id, true)) {
+      rows.set(r.id, r);
+      const x = s.users.find((y) => y.id === r.author);
+      if (x) people.set(x.id, { ...noSecrets(x), email: "" });
+    }
     for (const x of seen.users)
       if (x.id !== u.id) people.set(x.id, { ...x, email: "" });
   }
@@ -1056,7 +1075,8 @@ function guardianView(s: State, u: User) {
   };
 }
 // ── The office: the secretariat and the heads of department ───────────────
-// Attendance and follow-up reach them for this many days back.
+// Attendance and follow-up reach them for this many days back, and always
+// from the start of last month, for the monthly sheet.
 export const OFFICE_DAYS = 35;
 export const TEACHER_CHECKS = ["On time", "Late", "Absent"];
 // The programs a head of department follows, from the departments the
@@ -1073,7 +1093,9 @@ export function headPrograms(s: State, head: string) {
 function officeView(s: State, u: User) {
   const head = u.role === "head";
   const programs = head ? headPrograms(s, u.id) : null;
-  const since = new Date(Date.now() - OFFICE_DAYS * 864e5).toISOString();
+  const month = new Date(cairoMonth(Date.now()) + "-01T00:00:00Z");
+  month.setUTCMonth(month.getUTCMonth() - 1);
+  const since = new Date(Math.min(Date.now() - OFFICE_DAYS * 864e5, month.getTime() - 864e5)).toISOString();
   const courses = new Set<string>();
   const rows: Row[] = [];
   for (const r of s.rows)
@@ -1105,7 +1127,7 @@ function officeView(s: State, u: User) {
       rows.push({ id, kind, title, status, created, updated, author, ref, phone });
     }
   }
-  for (const r of officeFiles(s, u)) {
+  for (const r of [...officeFiles(s, u), ...followRows(s, u)]) {
     rows.push(r);
     for (const id of [r.author, r.student, r.teacher]) if (id) people.add(id);
   }
@@ -1212,7 +1234,8 @@ export function view(s: State, u: User) {
   if (u.role === "secretary" || u.role === "head") return officeView(s, u);
   if (u.role === "accountant") return accountantView(s, u);
   let admin = u.role === "admin",
-    teacher = u.role === "teacher";
+    teacher = u.role === "teacher",
+    student = u.role === "student";
   const courses = s.rows
     .filter((r) => r.kind === "course" && active(s, u, r.id))
     .map((r) => r.id);
@@ -1383,13 +1406,17 @@ export function view(s: State, u: User) {
           : r,
     )
     .map(withoutSealed)
-    .concat(u.role === "student" ? [...learnerFees(s.rows, u.id), ...learnerFile(s, u.id)] : []);
+    .concat(
+      student ? [...learnerFees(s.rows, u.id), ...learnerFile(s, u.id), ...learnerNotes(s, u.id)]
+      : teacher ? [...followRows(s, u), ...safetyFor(s, peers)]
+      : [],
+    );
   // People who wrote in a course's discussions or reviews are named there.
   const named = new Set(peers);
   for (const r of rows)
     // So are the people who post or comment in the community, and senders
     // of announcements.
-    if (r.kind === "discussion" || r.kind === "review" || r.kind === "feedpost" || r.kind === "announcement") {
+    if (r.kind === "discussion" || r.kind === "review" || r.kind === "feedpost" || r.kind === "announcement" || r.kind === "progress" || r.kind === "behavior") {
       named.add(r.author);
       for (const x of r.replies || []) named.add(x.author);
     }
@@ -1620,6 +1647,7 @@ export function operate(s: State, u: User, p: any): void {
   check(u?.enabled);
   // A learner's file: each action there checks who may take it.
   if (admissionActions.includes(p?.action)) return admissionOperate(s, u, p);
+  if (followActions.includes(p?.action)) return followOperate(s, u, p);
   // Parents follow their children's learning and change nothing, except
   // their part in the community and reading their own notices.
   check(u.role !== "parent" || ["feedPost", "feedLike", "feedComment", "feedUncomment", "feedRemove", "read"].includes(p?.action));
@@ -4286,7 +4314,7 @@ export function operate(s: State, u: User, p: any): void {
       course,
       ref: a.id,
       body: body(),
-      status: choice(p.status, ["Present", "Absent", "Excused"]),
+      status: choice(p.status, ATTENDANCE),
     };
     let old = s.rows.find(
       (x) => x.kind === k && x.student === id && x.ref === a.id,

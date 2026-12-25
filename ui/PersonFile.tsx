@@ -27,7 +27,7 @@ import { api } from "./api";
 import Member from "./Member";
 import { contractFor } from "../lib/accounts";
 import { downloadPayslip, payslipPdf } from "./payslip";
-import { PAY_CURRENCY, cairoMonth, type PayClass, type Row, type User } from "../lib/domain";
+import { PAY_CURRENCY, cairoMonth, came, type PayClass, type Row, type User } from "../lib/domain";
 
 type Person = Omit<User, "epoch">;
 const day = (iso?: string) =>
@@ -225,7 +225,7 @@ function StudentFile({ person, users, rows, recent }: { person: Person; users: P
   const own = rows.filter((r) => r.student === person.id);
   const attendance = own.filter((r) => r.kind === "attendance").sort((a, b) => b.created.localeCompare(a.created));
   const tally = rows.find((r) => r.kind === "tally" && r.ref === person.id);
-  const present = attendance.filter((r) => r.status === "Present").length + (tally?.present || 0),
+  const present = attendance.filter(came).length + (tally?.present || 0),
     marked = attendance.length + (tally?.marked || 0);
   const graded = own.filter((r) => ["submission", "evaluation"].includes(r.kind) && r.score != null);
   const mean = graded.length ? Math.round(graded.reduce((n, r) => n + r.score!, 0) / graded.length) + "%" : "—";
@@ -311,7 +311,7 @@ function StudentFile({ person, users, rows, recent }: { person: Person; users: P
                     <td dir="auto">{r.title}</td>
                     <td dir="auto">{titles.get(r.course!) || ""}</td>
                     <td>
-                      <span className={"tag " + (r.status === "Present" ? "ok" : "off")}>{tx(r.status)}</span>
+                      <span className={"tag " + (r.status === "Present" ? "ok" : r.status === "Absent" ? "off" : "Pending")}>{tx(r.status)}</span>
                     </td>
                   </tr>
                 ))}

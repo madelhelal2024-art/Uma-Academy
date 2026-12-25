@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Check, FileText, FolderOpen, Trash2, Undo2, Uplo
 import { tx, activeLocale } from "./i18n";
 import { api } from "./api";
 import { programs, roomLabel, type Row } from "../lib/domain";
-import { CHANGE_FIELDS, DOC_TYPES, FILE_STATES, LEVELS, STAGES, TEST_MODES, admissions, requiredDocs, type Admission } from "../lib/admission";
+import { CHANGE_FIELDS, DOC_TYPES, FILE_STATES, LEVELS, STAGES, TEST_MODES, admissions, childDocs, isChild, requiredDocs, type Admission } from "../lib/admission";
 import { Form, Search, Table, byName, dayText, nameIn, words, type Field, type Person, type Send } from "./Parts";
 import { groupsOf } from "./Rooms";
 
@@ -26,6 +26,14 @@ const FileLink = ({ id, children }: { id: string; children: React.ReactNode }) =
 );
 const COUNTRY: Field = { k: "country", label: "Nationality", optional: true };
 const BORN: Field = { k: "born", label: "Date of birth", type: "date", optional: true, max: today() };
+
+// Asked of learners under 18, by the date of birth on the form.
+const forChild = (v: Record<string, any>) => isChild(v.born);
+const CARE: Field[] = [
+  { k: "emergency", label: CHANGE_FIELDS.emergency, optional: true, hint: "A name, how they are related, and a phone.", show: forChild },
+  { k: "pickup", label: CHANGE_FIELDS.pickup, type: "area", optional: true, hint: "Names and how they are related.", show: forChild },
+  { k: "health", label: CHANGE_FIELDS.health, type: "area", optional: true, hint: "Allergies or a condition the teacher must know in an emergency. Write “None” if there is none.", show: forChild },
+];
 
 // Sends the chosen file, then the record that names it.
 function useUpload() {
@@ -132,18 +140,24 @@ export function LearnerFiles({ rows, users, me, busy, send }: Props) {
 }
 function DocRules({ rows, busy, send }: { rows: Row[]; busy: boolean; send: Send }) {
   const [items, set] = useState(() => requiredDocs(rows));
+  const [rules, setRules] = useState(() => childDocs(rows));
+  const boxes = (legend: string, held: string[], put: (x: string[]) => void, fixed: string[] = []) => (
+    <fieldset className="row doc-rules">
+      <legend>{tx(legend)}</legend>
+      {DOC_TYPES.filter((x) => x !== "Other" && !fixed.includes(x)).map((x) => (
+        <label className="check" key={x}>
+          <input type="checkbox" checked={held.includes(x)} onChange={(e) => put(e.target.checked ? [...held, x] : held.filter((y) => y !== x))} /> {tx(x)}
+        </label>
+      ))}
+    </fieldset>
+  );
   return (
     <details className="panel">
       <summary>{tx("Required documents")}</summary>
-      <form className="stack" onSubmit={(e) => { e.preventDefault(); void send({ action: "docRules", items }); }}>
+      <form className="stack" onSubmit={(e) => { e.preventDefault(); void send({ action: "docRules", items, rules }); }}>
         <p className="muted">{tx("A file stays incomplete until these are uploaded.")}</p>
-        <div className="row">
-          {DOC_TYPES.filter((x) => x !== "Other").map((x) => (
-            <label className="check" key={x}>
-              <input type="checkbox" checked={items.includes(x)} onChange={(e) => set(e.target.checked ? [...items, x] : items.filter((y) => y !== x))} /> {tx(x)}
-            </label>
-          ))}
-        </div>
+        {boxes("From every learner", items, set)}
+        {boxes("From learners under 18 as well", rules, setRules, items)}
         <div className="row"><button className="primary" disabled={busy}>{tx("Save")}</button></div>
       </form>
     </details>
@@ -168,12 +182,13 @@ function LearnerFile({ a, rows, users, me, busy, send, close }: Props & { a: Adm
           {reg.level && <b>{tx(reg.level)}</b>}
           {!!parent.length && <span dir="auto">{tx("Parent")}: {parent.join(" · ")}</span>}
         </div>
+        {reg.health && <p dir="auto">{tx(CHANGE_FIELDS.health)}: <b>{reg.health}</b></p>}
         {!!a.missing.length && <p className="notice-line">{tx("Still missing")}: {a.missing.map((x) => tx(x)).join(" · ")}</p>}
       </section>
       <section className="panel">
         <Form
           key={reg.updated} title="1 · Details" busy={busy} init={{ ...reg, phone: phoneOf(rows, reg.student) }}
-          fields={[{ k: "program", label: "Program", type: "select", options: words(programs) }, BORN, COUNTRY, { k: "phone", label: "Phone", optional: true }]}
+          fields={[{ k: "program", label: "Program", type: "select", options: words(programs) }, BORN, COUNTRY, { k: "phone", label: "Phone", optional: true }, ...CARE]}
           save={(v) => send({ action: "fileSave", id: reg.id, ...v })}
         />
       </section>
@@ -409,7 +424,7 @@ export function DataRequests({ rows, users, busy, send }: Props) {
   const list = rows.filter((r) => r.kind === "datachange").sort((a, b) => Number(b.status === "New") - Number(a.status === "New") || b.created.localeCompare(a.created));
   const now = (r: Row): Record<string, string | undefined> => {
     const reg = rows.find((x) => x.kind === "registration" && x.student === r.student);
-    return { name: nameIn(users, r.student), phone: phoneOf(rows, r.student), born: reg?.born && dayText(reg.born), country: reg?.country };
+    return { name: nameIn(users, r.student), phone: phoneOf(rows, r.student), born: reg?.born && dayText(reg.born), country: reg?.country, emergency: reg?.emergency, pickup: reg?.pickup, health: reg?.health };
   };
   return (
     <section className="panel stack">
@@ -452,6 +467,7 @@ function MyOne({ a, rows, users, busy, send }: { a: Admission } & Omit<Props, "m
   const facts: [string, React.ReactNode][] = [
     ["Stage", <Stage v={a.stage} />], ["Program", tx(reg.program || "—")], ["Approved level", tx(reg.level || "—")],
     ["Date of birth", dayText(reg.born)], ["Nationality", <span dir="auto">{reg.country || "—"}</span>], ["Phone", <bdi dir="ltr">{phone || "—"}</bdi>],
+    ...(["emergency", "pickup", "health"] as const).filter((k) => isChild(reg.born) || reg[k]).map((k): [string, React.ReactNode] => [CHANGE_FIELDS[k], <span dir="auto">{reg[k] || "—"}</span>]),
   ];
   return (
     <section className="panel stack">
@@ -464,8 +480,8 @@ function MyOne({ a, rows, users, busy, send }: { a: Admission } & Omit<Props, "m
       {!!asked.length && <Table head={["Date", "Requested correction", "Status"]} empty="No requests yet" rows={asked.map((r) => ({ key: r.id, cells: [dayText(r.created), <Changes r={r} />, <span><Stage v={r.status} />{r.response && <small className="under" dir="auto">{r.response}</small>}</span>] }))} />}
       {ask ? (
         <Form
-          title="Ask to correct details" label="Send the request" busy={busy} cancel={() => setAsk(false)} init={{ name, phone, born: reg.born, country: reg.country }}
-          fields={[{ k: "name", label: "Full name" }, { k: "phone", label: "Phone", optional: true }, BORN, COUNTRY, { k: "body", label: "Reason", optional: true }]}
+          title="Ask to correct details" label="Send the request" busy={busy} cancel={() => setAsk(false)} init={{ ...reg, name, phone, body: "" }}
+          fields={[{ k: "name", label: "Full name" }, { k: "phone", label: "Phone", optional: true }, BORN, COUNTRY, ...CARE, { k: "body", label: "Reason", optional: true }]}
           save={({ body, ...changes }) => send({ action: "dataRequest", student: reg.student, changes, body })}
         />
       ) : (

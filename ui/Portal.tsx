@@ -56,6 +56,8 @@ import {
   type Row,
   type Role,
   PAY_CURRENCY,
+  ATTENDANCE,
+  came,
 } from "../lib/domain";
 import { admissions } from "../lib/admission";
 import { SETTLED, invoiceState, monthlySummary, slipPaid, statement } from "../lib/accounts";
@@ -162,6 +164,9 @@ const filePages: Record<string, { roles: Role[]; Page: any }> = {
   "Learner files": { roles: ["admin", "secretary"], Page: later(() => admission().then((m) => m.LearnerFiles)) },
   "Data change requests": { roles: ["admin", "secretary"], Page: later(() => admission().then((m) => m.DataRequests)) },
   "Level approvals": { roles: ["admin", "head"], Page: later(() => admission().then((m) => m.LevelApprovals)) },
+  "Learner follow-up": { roles: ["admin", "teacher", "secretary", "head", "parent"], Page: later(() => import("./Followup").then((m) => m.default)) },
+  "My follow-up": { roles: ["student"], Page: later(() => import("./Followup").then((m) => m.default)) },
+  "Monthly attendance": { roles: ["admin", "teacher", "secretary", "head"], Page: later(() => import("./Sheet").then((m) => m.default)) },
   "Learner file": { roles: ["student", "parent"], Page: later(() => admission().then((m) => m.MyFile)) },
 };
 const accountPages: Record<string, any> = {
@@ -207,6 +212,7 @@ const NOTICE_PAGES: [RegExp, string[], string][] = [
   [/^New class booking/i, ["Class bookings"], "Open the class bookings"],
   [/· (Absent|Late|Present|Excused)$/i, ["Attendance"], "Open the attendance"],
   [/^(Class link|New classes?|Classroom|Rescheduled|New time|Enrolled|Scheduled|Cancelled)\b/i, ["Class schedule"], "Open the class schedule"],
+  [/^(Progress note|Behaviour note|Behaviour to follow|Parent's answer)/i, ["Learner follow-up", "My follow-up"], "Open the follow-up"],
   [/^Level to approve/i, ["Level approvals"], "Open the level approvals"],
   [/^(Level approved|New level test needed)/i, ["Learner files", "Level approvals"], "Open the learner files"],
   [/^(Your level was approved|Data change (approved|declined))/i, ["Learner file"], "Open the file"],
@@ -240,12 +246,12 @@ const nav: Record<Role, Section[]> = {
   // The secretariat registers learners and follows classes and attendance.
   secretary: [
     ["Student registration", UserPlus, ["Register a student", "Learner files", "Data change requests", "Enrollments", "Guardian links"]],
-    ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Classrooms today", "Class schedule"]],
+    ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms today", "Class schedule"]],
     officeTail,
   ],
   // A head of department follows the teachers of their department.
   head: [
-    ["My department", Building2, ["Level approvals", "Department teachers", "Classes and attendance", "Class visits", "Class schedule"]],
+    ["My department", Building2, ["Level approvals", "Department teachers", "Classes and attendance", "Monthly attendance", "Learner follow-up", "Class visits", "Class schedule"]],
     officeTail,
   ],
   // The accountant: learners' fees and teachers' pay by contract.
@@ -259,7 +265,7 @@ const nav: Record<Role, Section[]> = {
     [
       "Supervision",
       ClipboardCheck,
-      ["Classes and attendance", "Classrooms", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
+      ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
     ],
     [
       "People Management",
@@ -358,7 +364,7 @@ const nav: Record<Role, Section[]> = {
     [
       "My classes",
       CalendarDays,
-      ["Class schedule", "Session statistics", "Attendance"],
+      ["Class schedule", "Session statistics", "Attendance", "Monthly attendance", "Learner follow-up"],
     ],
     ["File storage", FolderOpen, ["My files"]],
     ["My earnings", Wallet, ["Earnings"]],
@@ -412,6 +418,7 @@ const nav: Record<Role, Section[]> = {
         "Lesson board",
         "Attendance",
         "Learner file",
+        "My follow-up",
         "Resources",
         "Certificates",
       ],
@@ -457,6 +464,7 @@ const nav: Record<Role, Section[]> = {
       [
         "Children",
         "Learner file",
+        "Learner follow-up",
         "Class schedule",
         "Attendance",
         "Assignments",
@@ -539,7 +547,7 @@ const statuses: Record<string, string[]> = {
 };
 // Status choices for administrator lists loaded a page at a time.
 const pagedStatuses: Record<string, string[]> = {
-  attendance: ["Present", "Absent", "Excused"],
+  attendance: ATTENDANCE,
   submission: ["Submitted", "Graded"],
   evaluation: ["Reviewed"],
   assignment: ["Published", "Draft"],
@@ -779,7 +787,7 @@ function Form({
       tx("Classroom") + " " + roomLabel(x) + " (" + x.capacity + " " + tx("seats") + ")",
     ]),
     program: opts(programs),
-    status: opts(["Present", "Absent", "Excused"]),
+    status: opts(ATTENDANCE),
     mode: opts(
       action === "book" ? ["Purchase", "Included"] : ["Classes", "Library"],
     ),
@@ -1454,7 +1462,7 @@ export default function Portal({
   const today = loaded ? Date.now() : 0;
   const tests = by("submission"),
     attend = by("attendance").filter((r) => !r.archived),
-    present = attend.filter((r) => r.status === "Present");
+    present = attend.filter(came);
   const subscriptions = by("subscription").filter(
     (x) =>
       x.status === "Active" &&
@@ -1651,7 +1659,7 @@ export default function Portal({
     "attendance",
     rows,
     admin,
-    ["Session statistics", "Attendance", "Class file", "Classes and attendance", "Secretariat work"].includes(page),
+    ["Session statistics", "Attendance", "Class file", "Classes and attendance", "Monthly attendance", "Secretariat work"].includes(page),
   );
   const canAdd =
     !parent &&
@@ -2602,7 +2610,7 @@ export default function Portal({
                       {
                         all.filter(
                           (x) =>
-                            x.kind === "attendance" && x.status === "Present",
+                            x.kind === "attendance" && came(x),
                         ).length
                       }{" "}
                       / {all.filter((x) => x.kind === "attendance").length}
@@ -3371,7 +3379,7 @@ export default function Portal({
                 me={me}
               />
             ) : filePages[page]?.roles.includes(me.role as Role) ? (
-              <FilePage rows={rows.filter(parent ? forChild : () => true)} users={users} me={me} busy={busy} send={send} />
+              <FilePage rows={rows.filter(parent ? forChild : () => true)} users={users} me={me} busy={busy} send={send} attendance={attendanceLog.rows} />
             ) : accountPages[page] && (admin || accountant) ? (
               <AccountPage rows={rows} users={users} me={me} busy={busy} send={send} />
             ) : page === "Classes and attendance" && (admin || (office && !accountant)) ? (

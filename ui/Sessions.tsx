@@ -10,7 +10,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { tx } from "./i18n";
-import type { Row } from "../lib/domain";
+import { came, type Row } from "../lib/domain";
 import { RoomTag } from "./Rooms";
 
 type Person = { id: string; name: string; role: string };
@@ -51,7 +51,7 @@ export function LiveSessions({
       (!course || r.course === course) &&
       (!status || (status === "Running" ? live(r) : r.status === status)),
   );
-  const present = attendance.filter((a) => a.status === "Present").length;
+  const present = attendance.filter(came).length;
   const rate = attendance.length
     ? Math.round((present * 100) / attendance.length)
     : 0;
@@ -250,7 +250,7 @@ function ByTeacher({
         const list = [...own.values()].flat();
         const ids = new Set(list.map((s) => s.id));
         const marks = attendance.filter((a) => ids.has(a.ref!));
-        const present = marks.filter((a) => a.status === "Present").length;
+        const present = marks.filter(came).length;
         const done = list.filter(
           (s) => s.status === "Completed" || (s.status !== "Cancelled" && Date.parse(s.end!) <= now),
         ).length;

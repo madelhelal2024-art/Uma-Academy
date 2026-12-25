@@ -11,7 +11,7 @@ import {
   ABSENT_RULES, CUT_REASONS, EXTRA_REASONS, FEE_TYPES, PAY_BASES, SETTLED, absentRule, advanceLeft, cairoDay, contractFor, invoiceState,
   monthlySummary, net, seatsUsed, slipPaid, statement,
 } from "../lib/accounts";
-import { Form, Search, Table, Tiles, byName, dayText, nameIn, words, type Field, type Person, type Send } from "./Parts";
+import { toExcel, Form, Search, Table, Tiles, byName, dayText, nameIn, words, type Field, type Person, type Send } from "./Parts";
 import { downloadReceipt } from "./Billing";
 import { a4Sheet, downloadPayslip, esc, pdfFromElement, saveBlob } from "./payslip";
 
@@ -43,15 +43,6 @@ const payFields = (left: number): Field[] => [
   { k: "reference", label: "Reference number", optional: true },
 ];
 const reason: Field = { k: "body", label: "Reason" };
-// A file Excel opens with Arabic intact. A cell never starts a formula.
-function toExcel(name: string, head: string[], rows: (string | number)[][]) {
-  const cell = (v: string | number) => {
-    const t = typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? "'" + v : String(v);
-    return '"' + t.replace(/"/g, '""') + '"';
-  };
-  const text = [head.map((h) => tx(h)), ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
-  saveBlob(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }), name + ".csv");
-}
 const Export = ({ run }: { run: () => void }) => (
   <button type="button" onClick={run}>
     <FileDown /> {tx("Export to Excel")}

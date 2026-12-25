@@ -19,6 +19,7 @@ const programs: [string, string][] = [
   ["Arabic Language", "اللغة العربية"],
   ["Holy Qur’an", "القرآن الكريم"],
   ["Arabic & Qur’an", "اللغة العربية والقرآن الكريم"],
+  ["Islamic Studies", "الدراسات الإسلامية"],
   ["English Language", "اللغة الإنجليزية"],
   ["Speaking", "التكلم"],
   ["Global Adults", "العالمي كبار"],

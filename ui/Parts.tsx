@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
+import { saveBlob } from "./payslip";
 
 export type Person = { id: string; name: string; role: string; email?: string; enabled?: boolean };
 export type Send = (p: any) => Promise<boolean>;
@@ -130,4 +131,13 @@ export function Form({ title, fields, init = {}, busy, save, cancel, label = "Sa
 export const words = (list: readonly string[]): [string, string][] => list.map((x) => [x, tx(x)]);
 export function Search({ value, set, label }: { value: string; set: (v: string) => void; label: string }) {
   return <input type="search" className="account-search" dir="auto" aria-label={tx(label)} placeholder={tx(label)} value={value} onChange={(e) => set(e.target.value)} />;
+}
+// A file Excel opens with Arabic intact. A cell never starts a formula.
+export function toExcel(name: string, head: string[], rows: (string | number)[][]) {
+  const cell = (v: string | number) => {
+    const t = typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? "'" + v : String(v);
+    return '"' + t.replace(/"/g, '""') + '"';
+  };
+  const text = [head.map((h) => tx(h)), ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+  saveBlob(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }), name + ".csv");
 }

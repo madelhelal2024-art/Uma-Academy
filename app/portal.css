@@ -4626,7 +4626,7 @@ table.attempts td {
 .learner-list li, .next-classes li { padding: 10px 12px; border: 1px solid #eee; border-radius: 10px; gap: 10px; flex-wrap: wrap; }
 .next-classes li span { display: grid; gap: 2px; }
 .next-classes li.live { border-color: #2f7a4a; background: #eef8f1; }
-.button.whatsapp { background: #25d366; color: #fff; border-color: #25d366; }
+.button.whatsapp { background: #0b7a4b; color: #fff; border-color: #0b7a4b; }
 .button.whatsapp:hover { background: #1ebe5b; }
 .warn { color: #a0473b; }
 .monitor-card.live { border-color: #2f7a4a; box-shadow: 0 0 0 2px #2f7a4a22; }
@@ -5202,6 +5202,7 @@ html[data-opening] .sidebar nav > button.active svg { background: none; color: i
 .attendance-grid th small { display: block; color: #5f6370; font-weight: 400; font-size: 11px; }
 .attendance-grid td.cell { text-align: center; font-weight: 700; }
 .attendance-grid td.Present { color: #10785b; background: #eaf7f1; }
+.attendance-grid td.Late { color: #7a4b00; background: #fdf1d8; }
 .attendance-grid td.Absent { color: #a3352b; background: #fdeeed; }
 .attendance-grid td.Excused { color: #0f4a37; background: #fdf3e4; }
 .attendance-grid td.none { color: #b5b8c2; }
@@ -6079,3 +6080,15 @@ td .row.tight button { white-space: nowrap; padding: 6px 10px; }
 .file-filter { flex: 0 1 540px; flex-wrap: nowrap; }
 .file-filter > * { flex: 1 1 0; min-width: 0; }
 @media (max-width: 640px) { .file-filter { flex-wrap: wrap; flex-basis: 100%; } .file-filter > * { flex-basis: 100%; } }
+.doc-rules { border: 0; padding: 0; margin: 0; }
+.doc-rules legend { font-weight: 700; margin-bottom: 8px; }
+.roster .care { color: #7a4b00; background: #fdf6e6; border-radius: 10px; padding: 8px 12px; }
+/* The month's attendance sheet: narrow days, names that stay in place. */
+.month-sheet .attendance-grid th, .month-sheet .attendance-grid td { padding: 7px 2px; min-width: 22px; }
+.month-sheet .attendance-grid thead th { white-space: normal; }
+.month-sheet .attendance-grid thead th:not(.held):not(:first-child) { font-weight: 400; }
+.month-sheet .attendance-grid tr > :first-child { position: sticky; inset-inline-start: 0; background: #fff; text-align: start; padding-inline-end: 12px; z-index: 1; }
+.follow-up .file-filter > button { flex: 0 0 auto; }
+.follow-up table bdi, .follow-up table button, .follow-up table .day { white-space: nowrap; }
+.follow-up th, .follow-up td { padding-inline: 8px; }
+.follow-up td { min-width: 96px; overflow-wrap: normal; word-break: normal; }

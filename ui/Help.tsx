@@ -303,11 +303,33 @@ const sections: Section[] = [
         roles: ["admin", "secretary"],
         en: [
           "Register a student",
-          "Register a student creates the learner's and the parent's accounts and links them. In Learner files, upload the documents and record the level test. After the head of department approves the level, place the learner in a group with a free seat.",
+          "Register a student creates the learner's and the parent's accounts and links them. In Learner files, upload the documents, record the level test, and for a learner under 18 write the emergency contact, who may collect the child and any health alert. After the head of department approves the level, place the learner in a group with a free seat.",
         ],
         ar: [
           "تسجيل طالب",
-          "«تسجيل طالب» ينشئ حساب الطالب وحساب ولي أمره ويربط بينهما. ومن «ملفات الطلاب» ارفع المستندات وسجّل اختبار تحديد المستوى، وبعد اعتماد رئيس القسم للمستوى ضع الطالب في مجموعة فيها مقعد متاح.",
+          "«تسجيل طالب» ينشئ حساب الطالب وحساب ولي أمره ويربط بينهما. ومن «ملفات الطلاب» ارفع المستندات وسجّل اختبار تحديد المستوى، واكتب لمن هو أقل من 18 سنة رقم الطوارئ ومن يُسمح له باستلامه وأي تنبيه صحي، وبعد اعتماد رئيس القسم للمستوى ضع الطالب في مجموعة فيها مقعد متاح.",
+        ],
+      },
+      {
+        roles: ["admin", "teacher", "secretary", "head", "parent"],
+        en: [
+          "Follow a learner's progress and behaviour",
+          "In Learner follow-up the teacher writes the lesson, memorisation, mark, strengths and homework, and the family reads it. A behaviour note stays with the staff until it is shared with the parents. A parent can answer each note once.",
+        ],
+        ar: [
+          "متابعة مستوى الطالب وسلوكه",
+          "في «المتابعة الأكاديمية والسلوكية» يكتب المعلم الدرس والحفظ والدرجة ونقاط القوة والواجب، وتقرؤها الأسرة. أما الملاحظة السلوكية فتبقى داخل الأكاديمية حتى تُشارَك مع ولي الأمر. ويمكن لولي الأمر الرد مرة واحدة على كل ملاحظة.",
+        ],
+      },
+      {
+        roles: ["admin", "teacher", "secretary", "head"],
+        en: [
+          "The month's attendance sheet",
+          "Monthly attendance fills itself from the attendance taken in class: choose the month, the shift and the group, then export it to Excel. It holds this month and the one before.",
+        ],
+        ar: [
+          "الكشف الشهري للحضور",
+          "«الكشف الشهري للحضور» يمتلئ تلقائيًا من الحضور المسجّل في الحصص: اختر الشهر والفترة والمجموعة ثم صدّره إلى Excel. ويعرض الشهر الحالي والشهر السابق.",
         ],
       },
       {

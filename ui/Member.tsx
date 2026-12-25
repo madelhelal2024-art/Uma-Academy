@@ -2,7 +2,7 @@
 import { activeLocale, tx } from "./i18n";
 import { useState } from "react";
 import { UserRound, BookOpen, Mail } from "lucide-react";
-import type { Row, User } from "../lib/domain";
+import { came, type Row, type User } from "../lib/domain";
 export default function Member({
   person,
   admin,
@@ -64,7 +64,7 @@ export default function Member({
     ? [
         [
           "Present / marked",
-          attendance.filter((x) => x.status === "Present").length +
+          attendance.filter(came).length +
             (tally?.present || 0) +
             " / " +
             (attendance.length + (tally?.marked || 0)),

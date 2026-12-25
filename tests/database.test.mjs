@@ -957,7 +957,7 @@ test("Old sessions and attendance move to the archive with running totals", asyn
     const more = await snapshot(),
       moreBase = baseline(more);
     const old3 = session(courseA, -70, 60, "Completed");
-    more.rows.unshift(old3, attend(old3, s1, "Present"));
+    more.rows.unshift(old3, attend(old3, s1, "Late"));
     assert.equal(
       (
         await q("select public.academy_apply($1::jsonb) r", [

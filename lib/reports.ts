@@ -1,7 +1,7 @@
 // The administration's reports for a period: an overview, money, learners,
 // teachers and courses, all from the platform's own records. Amounts stay in
 // their own currency (never added across currencies).
-import { check, cairoMonth, type Row, type State, type User } from "./domain.ts";
+import { came, check, cairoMonth, type Row, type State, type User } from "./domain.ts";
 
 export type Money = Record<string, number>;
 const add = (m: Money, c: string, n: number) => ((m[c] = Math.round(((m[c] || 0) + n) * 100) / 100), m);
@@ -85,7 +85,7 @@ export function reports(s: State, u: User, p: { from?: string; to?: string }) {
   }).length;
   const presentOf = (student: string) => {
     const a = attendance.filter((x) => x.student === student && inside(x.created));
-    return { marked: a.length, present: a.filter((x) => x.status === "Present").length };
+    return { marked: a.length, present: a.filter(came).length };
   };
   const scoreOf = (student: string) =>
     avg(submissions.filter((x) => x.student === student && x.score != null && inside(x.created)).map((x) => x.score!));
@@ -137,7 +137,7 @@ export function reports(s: State, u: User, p: { from?: string; to?: string }) {
       learners: learners.size,
       classes: classes.length,
       hours: Math.round((minutes / 60) * 10) / 10,
-      attendance: marks.length ? pct(marks.filter((a) => a.status === "Present").length, marks.length) : null,
+      attendance: marks.length ? pct(marks.filter(came).length, marks.length) : null,
       score: avg(submissions.filter((x) => ids.has(x.course!) && x.score != null && inside(x.created)).map((x) => x.score!)),
       rating: reviews.length ? Math.round((reviews.reduce((n, r) => n + (r.rating || 0), 0) / reviews.length) * 10) / 10 : null,
       pay: pay.reduce((n, r) => n + (r.amount || 0), 0),
@@ -189,7 +189,7 @@ export function reports(s: State, u: User, p: { from?: string; to?: string }) {
       teachers: teachers.filter((t) => t.enabled).length,
       courses: courses.filter((c) => c.status === "Published").length,
       classes: held.length,
-      attendance: marksIn.length ? pct(marksIn.filter((a) => a.status === "Present").length, marksIn.length) : null,
+      attendance: marksIn.length ? pct(marksIn.filter(came).length, marksIn.length) : null,
       attempts: submissions.filter((x) => inside(x.created)).length,
       score: avg(submissions.filter((x) => x.score != null && inside(x.created)).map((x) => x.score!)),
     },

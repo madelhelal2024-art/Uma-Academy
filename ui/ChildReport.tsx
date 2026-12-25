@@ -4,7 +4,7 @@
 // boards the teacher shared, with a PDF of all of it. Each class shows its
 // classroom.
 import { CalendarDays, CheckCircle2, XCircle, Clock3, FileBadge, FileDown, Presentation, GraduationCap, Star } from "lucide-react";
-import type { Row } from "../lib/domain";
+import { came, type Row } from "../lib/domain";
 import { activeLocale, tx } from "./i18n";
 import { RoomTag } from "./Rooms";
 import { courseProgress } from "./Learn";
@@ -25,7 +25,7 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
   const sessions = rows.filter((r) => r.kind === "session" && ids.has(r.course!) && !r.archived);
   const upcoming = sessions.filter((s) => s.status === "Scheduled" && Date.parse(s.end || s.start!) > now).sort((a, b) => a.start!.localeCompare(b.start!));
   const marks = rows.filter((r) => r.kind === "attendance" && r.student === child && !r.archived).sort((a, b) => b.created.localeCompare(a.created));
-  const present = marks.filter((r) => r.status === "Present");
+  const present = marks.filter(came);
   const absent = marks.filter((r) => r.status === "Absent");
   const hoursOf = (r: Row) => {
     const s = rows.find((x) => x.id === r.ref);

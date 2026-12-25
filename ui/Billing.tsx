@@ -8,7 +8,7 @@ import { personLink } from "./links";
 import { useMemo, useState } from "react";
 import { FileDown, Send, Plus, Receipt, X, CheckCircle } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
-import { PAYMENT_METHODS, PAY_CURRENCY, currencies, programs, type Row, type User } from "../lib/domain";
+import { PAYMENT_METHODS, PAY_CURRENCY, came, currencies, programs, type Row, type User } from "../lib/domain";
 import { a4Sheet, esc, pdfFromElement, saveBlob } from "./payslip";
 import { api } from "./api";
 
@@ -423,7 +423,7 @@ export function Subscriptions({ rows, users, me }: { rows: Row[]; users: Person[
     .sort((a, b) => (b.end || "").localeCompare(a.end || ""));
   const used = (sub: Row) =>
     rows
-      .filter((a) => a.kind === "attendance" && a.student === sub.student && a.status === "Present")
+      .filter((a) => a.kind === "attendance" && a.student === sub.student && came(a))
       .map((a) => rows.find((x) => x.id === a.ref))
       .filter(
         (x) =>

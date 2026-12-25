@@ -371,6 +371,7 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .class-head .warn,:where(html[data-theme="dark"]) .warn{color:#d58078}
 :where(html[data-theme="dark"]) .attendance-grid th small{color:#b9bcc4}
 :where(html[data-theme="dark"]) .attendance-grid td.Present{color:#64e2bf;background:#13281e}
+:where(html[data-theme="dark"]) .attendance-grid td.Late{color:#f6b651;background:#2c2515}
 :where(html[data-theme="dark"]) .attendance-grid td.Absent{color:#d58078;background:#251312}
 :where(html[data-theme="dark"]) .attendance-grid td.Excused{color:#6cdab7;background:#282013}
 :where(html[data-theme="dark"]) .progress-cell .bar{background:#1e1a25}
@@ -670,4 +671,6 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .plan-lines{border:1px solid #3a473f}
 :where(html[data-theme="dark"]) .file-facts > div{border:1px solid #333641}
 :where(html[data-theme="dark"]) .file-facts dt{color:#b6b8c3}
+:where(html[data-theme="dark"]) .roster .care{color:#f6b651;background:#272113}
+:where(html[data-theme="dark"]) .month-sheet .attendance-grid tr > :first-child{background:#1e2127}
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */

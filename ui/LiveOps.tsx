@@ -17,7 +17,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
-import type { Row, User } from "../lib/domain";
+import { came, type Row, type User } from "../lib/domain";
 import { RoomTag } from "./Rooms";
 
 type Person = { id: string; name: string; role: string; email?: string; enabled?: boolean };
@@ -320,6 +320,7 @@ export function ClassFile({
     .filter(Boolean) as Person[];
   const all = [...learners, ...extra];
   const present = marks.filter((a) => a.status === "Present").length;
+  const late = marks.filter((a) => a.status === "Late").length;
   const absent = marks.filter((a) => a.status === "Absent").length;
   const excused = marks.filter((a) => a.status === "Excused").length;
   const notMarked = all.length - marks.length;
@@ -358,6 +359,7 @@ export function ClassFile({
           [
             ["Expected learners", all.length, Users],
             ["Present", present, CheckCircle],
+            ["Late", late, Clock3],
             ["Absent", absent, XCircle],
             ["Excused", excused, Clock3],
             ["Not marked", notMarked, Clock3],
@@ -444,7 +446,7 @@ export function CourseAttendance({ rows, attendance, users }: { rows: Row[]; att
   }, [rows, attendance, users, course]);
   const mark = (sid: string, uid: string) => attendance.find((a) => a.ref === sid && a.student === uid)?.status;
   const teacherName = (s: Row) => users.find((u) => u.id === (s.teacher || c?.teacher))?.name || "—";
-  const letter: Record<string, string> = { Present: "✓", Absent: "✗", Excused: "E" };
+  const letter: Record<string, string> = { Present: "✓", Late: "L", Absent: "✗", Excused: "E" };
   if (!courses.length) return null;
   return (
     <section className="panel stack course-attendance">
@@ -481,7 +483,7 @@ export function CourseAttendance({ rows, attendance, users }: { rows: Row[]; att
               {learners.map((l) => {
                 const got = classes.map((s) => mark(s.id, l.id));
                 const marked = got.filter(Boolean).length;
-                const present = got.filter((g) => g === "Present").length;
+                const present = got.filter((g) => g === "Present" || g === "Late").length;
                 return (
                   <tr key={l.id}>
                     <td>
@@ -502,7 +504,7 @@ export function CourseAttendance({ rows, attendance, users }: { rows: Row[]; att
           </table>
         </div>
       )}
-      <small className="hint">{tx("✓ present · ✗ absent · E excused · · not marked. Click a date to open the class.")}</small>
+      <small className="hint">{tx("✓ present · L late · ✗ absent · E excused · · not marked. Click a date to open the class.")}</small>
     </section>
   );
 }
@@ -656,7 +658,7 @@ function CourseLearners({
       {learners.map((l) => {
         const mine = record.filter((r) => r.student === l.id && r.course === course.id);
         const marks = mine.filter((r) => r.kind === "attendance");
-        const present = marks.filter((r) => r.status === "Present").length;
+        const present = marks.filter(came).length;
         const graded = mine.filter((r) => r.kind === "submission" && r.score != null).sort((a, b) => b.updated.localeCompare(a.updated));
         const mean = graded.length ? Math.round(graded.reduce((n, r) => n + r.score!, 0) / graded.length) : null;
         const evals = mine.filter((r) => r.kind === "evaluation").sort((a, b) => b.created.localeCompare(a.created));

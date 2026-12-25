@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { finishRegistration, operate, readRegistration, record, view } from "../lib/domain.ts";
-import { admissions } from "../lib/admission.ts";
+import { admissions, isChild } from "../lib/admission.ts";
 
 const FILES = ["registration", "document", "leveltest", "datachange"];
 function setup() {
@@ -31,9 +31,14 @@ function setup() {
 test("a file moves by its records: details, documents, test, approval, group", () => {
   const x = setup();
   assert.equal(x.stage().stage, "File incomplete");
-  assert.deepEqual(x.stage().missing, ["Date of birth", "Nationality", "Passport or ID"]); // the parent's phone is enough
+  assert.deepEqual(x.stage().missing, ["Date of birth", "Nationality", "Passport or ID", "Personal photo"]); // the parent's phone is enough
   x.run(x.secretary, { action: "fileSave", id: x.last("registration").id, program: "Arabic Language", born: "2018-03-04", country: "Indonesia", phone: "" });
-  x.run(x.secretary, { action: "docAdd", student: x.kid.id, category: "Passport or ID", file: x.file(x.secretary) });
+  // A child needs who to call, who collects them, health alerts and a birth certificate.
+  assert.deepEqual(x.stage().missing, ["Emergency contact", "Who may collect the child", "Health alerts", "Passport or ID", "Personal photo", "Birth certificate"]);
+  x.run(x.secretary, { action: "fileSave", id: x.last("registration").id, program: "Arabic Language", born: "1990-03-04", country: "Indonesia", phone: "" });
+  assert.deepEqual(x.stage().missing, ["Passport or ID", "Personal photo"]);
+  x.run(x.secretary, { action: "fileSave", id: x.last("registration").id, program: "Arabic Language", born: "2018-03-04", country: "Indonesia", phone: "", emergency: "Aunt +20155", pickup: "Mother", health: "Nuts" });
+  for (const category of ["Passport or ID", "Personal photo", "Birth certificate"]) x.run(x.secretary, { action: "docAdd", student: x.kid.id, category, file: x.file(x.secretary) });
   assert.equal(x.stage().stage, "Waiting for the level test");
   assert.throws(() => x.place(), /approves the level first/);
   assert.throws(() => x.test({ score: "" }), /mark/);
@@ -157,4 +162,27 @@ test("details: the family asks and the secretariat decides", () => {
   assert.throws(() => decide(x.secretary, "Decline", ""));
   decide(x.secretary, "Decline", "Bring the passport");
   assert.equal(x.last("registration").country, "");
+});
+
+test("children: the age turns on the birthday, and health alerts reach only the office, the teachers and the family", () => {
+  const now = new Date(), day = (years, days) => new Date(Date.UTC(now.getUTCFullYear() - years, now.getUTCMonth(), now.getUTCDate() + days)).toISOString().slice(0, 10);
+  assert.deepEqual([isChild(day(18, -2)), isChild(day(18, 2)), isChild(undefined)], [false, true, false]);
+  const x = setup();
+  x.run(x.secretary, { action: "fileSave", id: x.last("registration").id, program: "Arabic Language", born: "2018-03-04", country: "Indonesia", emergency: "Aunt +20155", pickup: "Mother", health: "Nuts" });
+  const reads = (u) => JSON.stringify(view(x.s, u).rows).includes("Nuts");
+  assert.ok(!reads(x.teacher)); // not their learner yet
+  x.place(x.admin);
+  for (const u of [x.admin, x.secretary, x.teacher, x.kid, x.mum]) assert.ok(reads(u), u.role);
+  for (const u of [x.head, x.head2, x.other, x.stranger, x.accountant, x.plain]) assert.ok(!reads(u), u.role);
+  const seen = view(x.s, x.teacher).rows.find((r) => r.kind === "safety");
+  assert.deepEqual([seen.student, seen.pickup, seen.born, seen.country], [x.kid.id, "Mother", undefined, undefined]);
+  // Who may collect a child changes only through the secretariat.
+  x.run(x.mum, { action: "dataRequest", student: x.kid.id, changes: { pickup: "Mother, uncle", health: "Nuts" } });
+  assert.deepEqual(x.last("datachange").changes, { pickup: "Mother, uncle" });
+  assert.equal(x.last("registration").pickup, "Mother");
+  x.run(x.secretary, { action: "dataDecide", id: x.last("datachange").id, decision: "Approve" });
+  assert.deepEqual([x.last("registration").pickup, x.last("registration").health], ["Mother, uncle", "Nuts"]);
+  // The administration sets the children's documents apart.
+  x.run(x.admin, { action: "docRules", items: [], rules: ["Residence permit"] });
+  assert.deepEqual(x.stage().missing, ["Residence permit"]);
 });

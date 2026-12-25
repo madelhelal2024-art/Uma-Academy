@@ -439,6 +439,7 @@ export function SessionRoster({
     session.status !== "Cancelled" && now >= Date.parse(session.start!) - EARLY;
   const states = [
     ["Present", "Present"],
+    ["Late", "Late"],
     ["Absent", "Absent"],
     ["Excused", "Excused"],
   ];
@@ -462,6 +463,7 @@ export function SessionRoster({
               const phone = pr?.phone || "";
               const time = when(session.start!);
               const current = mark(l.id);
+              const care = rows.find((r) => (r.kind === "safety" || r.kind === "registration") && r.student === l.id);
               return (
                 <li key={l.id} className="stack roster-row">
                   <div className="row between">
@@ -495,7 +497,14 @@ export function SessionRoster({
                       </small>
                     )}
                   </div>
-                  <div className="row attendance-choice" role="group">
+                  {care && (care.health || care.emergency || care.pickup) && (
+                    <small className="care" dir="auto">
+                      {[["Health alerts", care.health], ["Emergency contact", care.emergency], ["Who may collect the child", care.pickup]].filter(([, v]) => v).map(([k, v]) => (
+                        <span className="under-line" key={k}>{tx(k!)}: <b>{v}</b></span>
+                      ))}
+                    </small>
+                  )}
+                  <div className="row attendance-choice" role="group" aria-label={tx("Attendance") + " · " + l.name}>
                     {states.map(([v, label]) => (
                       <button
                         key={v}

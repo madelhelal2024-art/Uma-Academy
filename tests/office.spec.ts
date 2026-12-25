@@ -22,7 +22,7 @@ const sign = async (page: Page, email: string, password: string) => {
 const staff = (page: Page, role: string) => sign(page, role + "@academy.test", process.env["PREVIEW_" + role.toUpperCase()]!);
 
 test("Office: classrooms, registration, the learner's file and level, the day's follow-up, class visits, and the administration's view of it all", async ({ browser }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const open = async () => (await browser.newContext({ baseURL: base, viewport: { width: 1280, height: 900 } })).newPage();
   const [admin, secretary, head] = [await open(), await open(), await open()];
   await staff(admin, "admin");
@@ -73,6 +73,12 @@ test("Office: classrooms, registration, the learner's file and level, the day's 
   await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText(/Not tested yet.*File incomplete/);
   await secretary.getByRole("button", { name: "Open the file · New learner" }).click();
   await expect(secretary.getByText("The group opens after the head of department approves the level.")).toBeVisible();
+  // A child: who to call, who collects them, and health alerts.
+  await secretary.getByLabel(/^Emergency contact/).fill("Aunt, +201055555555");
+  await secretary.getByLabel(/^Who may collect/).fill("Mother");
+  await secretary.getByLabel(/^Health alerts/).fill("Nut allergy");
+  await secretary.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(secretary.getByText("Still missing: Passport or ID · Personal photo · Birth certificate")).toBeVisible();
   await secretary.locator("[name=paper]").setInputFiles(pdf("passport.pdf"));
   await secretary.getByRole("button", { name: "Upload the document" }).click();
   const passport = secretary.locator("table tr", { hasText: "Passport or ID" }).getByRole("link", { name: "View" });
@@ -155,6 +161,53 @@ test("Office: classrooms, registration, the learner's file and level, the day's 
   await head.goto("/lms/head#Classes%20and%20attendance");
   await expect(head.locator(".day-board tr", { hasText: "Office group" })).toContainText("Late");
   await expect(head.locator(".day-board td button")).toHaveCount(0);
+
+  // The teacher reads the health alert, marks one learner late, and writes to the family.
+  const master = await open();
+  await sign(master, "office-teacher@example.test", "Office-teacher-2026");
+  await master.goto("/lms/teacher#Learner%20follow-up");
+  await master.getByRole("button", { name: "Add a note" }).click();
+  await master.getByLabel(/^Group/).selectOption({ label: "Office group" });
+  await master.getByLabel(/^Learner/).selectOption({ label: "New learner" });
+  await master.getByLabel("Lesson or skill").fill("Greetings");
+  await master.getByLabel(/^Mark out of 100/).fill("95");
+  await master.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(master.locator("table tr", { hasText: "Greetings" })).toContainText("95/100");
+  await master.getByRole("button", { name: "Behaviour", exact: true }).click();
+  await master.getByRole("button", { name: "Add a note" }).click();
+  await master.getByLabel(/^Group/).selectOption({ label: "Office group" });
+  await master.getByLabel(/^Learner/).selectOption({ label: "New learner" });
+  await master.getByLabel(/^Type/).selectOption("Needs follow-up");
+  await master.getByLabel(/^What happened/).fill("Came without the book");
+  await master.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(master.locator("table tr", { hasText: "Came without the book" })).toContainText("New case");
+  const seen = await (await master.request.get("/api/academy")).json();
+  const child = seen.users.find((u: any) => u.name === "New learner").id;
+  expect(seen.rows.find((r: any) => r.kind === "safety" && r.student === child).health).toBe("Nut allergy");
+  const held = seen.rows.find((r: any) => r.kind === "session" && r.title.startsWith("Office class"));
+  await act(master, { action: "create", kind: "attendance", course: held.course, student: child, ref: held.id, status: "Late" });
+
+  // The secretary shares the case; the parent reads both notes and answers.
+  await secretary.goto("/lms/secretary#Learner%20follow-up");
+  await secretary.reload();
+  await secretary.getByRole("button", { name: "Follow the case · New learner" }).click();
+  await secretary.getByLabel("Share with the parents now").check();
+  await secretary.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(secretary.locator("table tr", { hasText: "Came without the book" })).toContainText("Shared with the parents");
+  await parent.goto("/lms/parent#Learner%20follow-up");
+  await parent.reload();
+  await expect(parent.locator("table tr", { hasText: "Greetings" })).toContainText("95/100");
+  await parent.getByRole("button", { name: "Behaviour", exact: true }).click();
+  await parent.getByRole("button", { name: /^Write a reply/ }).click();
+  await parent.getByLabel("Text of the reply").fill("It is in the bag now");
+  await parent.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(parent.locator("table tr", { hasText: "Came without the book" })).toContainText("It is in the bag now");
+
+  // The month's sheet counts the late learner as one who came.
+  await secretary.goto("/lms/secretary#Monthly%20attendance");
+  await secretary.reload();
+  await secretary.getByLabel(/^Group/).selectOption({ label: "Office group" });
+  await expect(secretary.locator(".month-sheet tbody tr", { hasText: "New learner" })).toContainText("100%");
 
   // The administration sees the work of both.
   await admin.goto("/lms/admin#Secretariat%20work");

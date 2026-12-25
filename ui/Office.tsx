@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BellRing, Building2, CheckCircle2, ClipboardCheck, Clock3, Pencil, Plus, UserCheck, UserPlus, UserX, X } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
-import { programs, roomLabel, type Row } from "../lib/domain";
+import { SHIFTS, came, programs, roomLabel, shiftOf, type Row } from "../lib/domain";
 import { DayPicker, RoomTag, dayOf, groupsOf, hour } from "./Rooms";
 
 type Person = { id: string; name: string; role: string; email?: string; enabled?: boolean };
@@ -39,9 +39,10 @@ export function DayBoard({ rows, users, attendance, busy, send, act, home }: Bas
   const now = useNow();
   const [day, setDay] = useState(() => dayOf(new Date()));
   const [only, setOnly] = useState("");
+  const [shift, setShift] = useState("");
   const course = (id?: string) => rows.find((r) => r.kind === "course" && r.id === id)?.title || "";
   const list = rows
-    .filter((r) => r.kind === "session" && !r.archived && r.status !== "Cancelled" && r.start && dayOf(new Date(r.start)) === day)
+    .filter((r) => r.kind === "session" && !r.archived && r.status !== "Cancelled" && r.start && dayOf(new Date(r.start)) === day && (!shift || shiftOf(r.start) === shift))
     .sort((a, b) => a.start!.localeCompare(b.start!))
     .map((s) => {
       const learners = activeLearners(rows, s.course);
@@ -51,7 +52,7 @@ export function DayBoard({ rows, users, attendance, busy, send, act, home }: Bas
         s,
         learners: learners.size,
         marked: marks.length,
-        present: marks.filter((a) => a.status === "Present").length,
+        present: marks.filter(came).length,
         started,
         running: started && Date.parse(s.end!) > now,
         missing: started && !!learners.size && !marks.length,
@@ -70,6 +71,10 @@ export function DayBoard({ rows, users, attendance, busy, send, act, home }: Bas
     <div className="stack day-board">
       <div className="panel row between">
         <DayPicker day={day} set={setDay} />
+        <select aria-label={tx("Shift")} value={shift} onChange={(e) => setShift(e.target.value)}>
+          <option value="">{tx("Both shifts")}</option>
+          {SHIFTS.map((x) => <option key={x} value={x}>{tx(x)}</option>)}
+        </select>
       </div>
       {!home && <div className="figures">
         {groups.map(([k, test, Icon]) => (
@@ -101,6 +106,7 @@ export function DayBoard({ rows, users, attendance, busy, send, act, home }: Bas
                   <tr key={x.s.id}>
                     <td>
                       <b>{hour(x.s.start)}</b> – {hour(x.s.end)}
+                      <small className="under">{tx(shiftOf(x.s.start!))}</small>
                     </td>
                     <td>
                       <RoomTag rows={rows} id={x.s.room} />
@@ -631,7 +637,7 @@ export function HeadTeachers({ rows, users, attendance }: Base & { attendance: R
         taken: mine.filter((s) => marks.some((a) => a.ref === s.id)).length,
         late: checks.filter((c) => c.status === "Late").length,
         absent: checks.filter((c) => c.status === "Absent").length,
-        rate: marks.length ? Math.round((marks.filter((a) => a.status === "Present").length * 100) / marks.length) + "%" : "—",
+        rate: marks.length ? Math.round((marks.filter(came).length * 100) / marks.length) + "%" : "—",
         visits: visits.length ? Math.round(visits.reduce((n, v) => n + (v.score || 0), 0) / visits.length) + "/100" : "—",
       };
     });
