@@ -6096,3 +6096,9 @@ td .row.tight button { white-space: nowrap; padding: 6px 10px; }
 .lead-actions button { white-space: nowrap; }
 .lead-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .lead-log li { border-inline-start: 3px solid #c89b3c; padding: 4px 12px; }
+.file-pick { position: relative; overflow: hidden; }
+.file-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.file-pick:focus-within { outline: 3px solid #c89b3c; outline-offset: 2px; }
+.week-days, .clock-columns { border: 0; padding: 0; margin: 0; }
+.week-days { grid-column: 1 / -1; }
+.week-days legend, .clock-columns legend { font-weight: 700; margin-bottom: 8px; }

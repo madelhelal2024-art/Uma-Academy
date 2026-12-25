@@ -21,6 +21,7 @@ export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
 import { admissionActions, admissionOperate, bornOn, learnerFile, mayPlace, officeFiles, safetyFor } from "./admission.ts";
+import type { ClockDay, ClockTerms } from "./clock.ts";
 import { closeLead, leadStaff, receptionActions, receptionOperate, receptionRows, websiteLead } from "./reception.ts";
 import { followActions, followOperate, followRows, learnerNotes } from "./followup.ts";
 import { accountActions, accountantView, accountsOperate, contractFor, learnerFees, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
@@ -121,6 +122,13 @@ export type Row = {
   source?: string;
   quantity?: number;
   settled?: string;
+  // The fingerprint device (see lib/clock.ts): a contract's working hours, a
+  // teacher's days of a month, and a statement's days without a record. A
+  // contract's fixed monthly allowances.
+  clock?: ClockTerms;
+  prints?: Record<string, ClockDay>;
+  unrecorded?: number;
+  allowances?: { title: string; amount: number }[];
   gross?: number;
   short?: number;
   pay?: PayLine[];

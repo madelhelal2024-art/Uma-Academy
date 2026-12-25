@@ -53,7 +53,7 @@ export function Table({ head, rows, empty }: { head: string[]; rows: { key: stri
 export type Field = {
   k: string;
   label: string;
-  type?: "text" | "number" | "date" | "month" | "select" | "area";
+  type?: "text" | "number" | "date" | "month" | "time" | "week" | "select" | "area";
   options?: [string, string][];
   optional?: boolean;
   min?: number | string;
@@ -91,6 +91,20 @@ export function Form({ title, fields, init = {}, busy, save, cancel, label = "Sa
             value: String(v[f.k] ?? ""),
             onChange: (e: { target: { value: string } }) => set({ ...v, [f.k]: e.target.value }),
           };
+          if (f.type === "week") {
+            const on: number[] = Array.isArray(v[f.k]) ? v[f.k] : [];
+            return (
+              <fieldset key={f.k} className="row week-days">
+                <legend>{tx(f.label)}</legend>
+                {[6, 0, 1, 2, 3, 4, 5].map((d) => (
+                  <label className="check" key={d}>
+                    <input type="checkbox" checked={on.includes(d)} onChange={(e) => set({ ...v, [f.k]: e.target.checked ? [...on, d] : on.filter((x) => x !== d) })} />{" "}
+                    {new Date(Date.UTC(2026, 0, 4 + d, 12)).toLocaleDateString(activeLocale(), { weekday: "long", timeZone: "UTC" })}
+                  </label>
+                ))}
+              </fieldset>
+            );
+          }
           return (
             <label key={f.k}>
               <span>

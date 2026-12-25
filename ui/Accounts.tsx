@@ -8,7 +8,7 @@ import { AlertTriangle, Ban, Calculator, CheckCircle2, FileDown, Pencil, Plus, R
 import { activeLocale, tx } from "./i18n";
 import { PAY_CURRENCY, PAYMENT_METHODS, programs, type Row } from "../lib/domain";
 import {
-  ABSENT_RULES, CUT_REASONS, EXTRA_REASONS, FEE_TYPES, PAY_BASES, SETTLED, absentRule, advanceLeft, cairoDay, contractFor, invoiceState,
+  ABSENT_RULES, ALLOWANCES, CUT_REASONS, EXTRA_REASONS, FEE_TYPES, MEASURES, PAY_BASES, SETTLED, absentRule, advanceLeft, cairoDay, contractFor, invoiceState,
   monthlySummary, net, seatsUsed, slipPaid, statement,
 } from "../lib/accounts";
 import { toExcel, Form, Search, Table, Tiles, byName, dayText, nameIn, words, type Field, type Person, type Send } from "./Parts";
@@ -523,7 +523,7 @@ export function Payroll({ rows, users, me, busy, send }: Props) {
             )}
           </div>
         </div>
-        <small className="muted">{tx("Each teacher is paid by their contract for the classes with attendance taken. The secretariat's record of late and absent teachers is deducted as the contract says.")}</small>
+        <small className="muted">{tx("Each teacher is paid by their contract for the classes with attendance taken. A monthly salary is deducted by the fingerprint, and the others by the secretariat's record, as the contract says.")}</small>
         {!!missing.length && (
           <p className="notice-line">
             <AlertTriangle /> {tx("No contract in this month:")} <span dir="auto">{missing.map((u) => u.name).join(activeLocale().startsWith("ar") ? "، " : ", ")}</span>
@@ -630,6 +630,7 @@ function SlipDetails({ slip, who, rows }: { slip: Row; who: string; rows: Row[] 
           { key: "net", cells: [<b>{tx("Net pay")}</b>, <b><Money n={slip.amount} /></b>] },
         ]}
       />
+      {!!slip.unrecorded && <p className="notice-line"><AlertTriangle /> {tx("Working days without a fingerprint record")}: {slip.unrecorded}</p>}
       {!!slip.short && <p className="notice-line"><AlertTriangle /> {tx("Deductions are more than the month's pay by")} <Money n={slip.short} /></p>}
       <Table
         head={["Date", "Course", "Minutes", "Counted"]}
@@ -650,6 +651,9 @@ function SlipDetails({ slip, who, rows }: { slip: Row; who: string; rows: Row[] 
 }
 const teacherOptions = (users: Person[]): [string, string][] =>
   users.filter((u) => u.role === "teacher" && u.enabled !== false).sort(byName).map((u) => [u.id, u.name]);
+const WEEK = [6, 0, 1, 2, 3, 4];
+const byClock = (v: Record<string, any>) => v.mode === "Monthly salary" && v.measure === MEASURES[0];
+const byClasses = (v: Record<string, any>) => !byClock(v);
 export function Contracts({ rows, users, me, busy, send }: Props) {
   const admin = me.role === "admin";
   const [edit, setEdit] = useState<Row | "new" | null>(null);
@@ -667,14 +671,20 @@ export function Contracts({ rows, users, me, busy, send }: Props) {
       {edit && (
         <Form
           key={old?.id || "new"} title={old ? "Edit the contract" : "New contract"} busy={busy} cancel={() => setEdit(null)}
-          init={old ? { ...old, absentMode: absentRule(old) } : { start: thisMonth() }}
+          init={old ? { week: WEEK, grace: 10, ...old, ...old.clock, absentMode: absentRule(old), measure: MEASURES[old.clock ? 0 : 1], ...Object.fromEntries((old.allowances || []).map((a) => ["allowance" + ALLOWANCES.indexOf(a.title), a.amount])) } : { start: thisMonth(), measure: MEASURES[0], week: WEEK, grace: 10 }}
           fields={[
             { k: "teacher", label: "Teacher", type: "select", options: teacherOptions(users) },
             { k: "mode", label: "Pay basis", type: "select", options: words(PAY_BASES) },
             { k: "amount", label: "Amount (per class, hour or month)", type: "number", min: 0.01 },
-            { k: "lateFine", label: "Deduction for each late class", type: "number", min: 0, optional: true },
-            { k: "absentMode", label: "When the teacher misses a class", type: "select", options: words(ABSENT_RULES), hint: "A class the teacher missed is never paid per class or per hour. The share of the salary is for monthly salaries only." },
-            { k: "absentFine", label: "Deduction amount (per class or hour)", type: "number", min: 0.01, show: (v) => String(v.absentMode).startsWith("Fixed amount") },
+            ...ALLOWANCES.map((label, i): Field => ({ k: "allowance" + i, label, type: "number", min: 0, optional: true, hint: i ? undefined : "Added every month, whatever the attendance." })),
+            { k: "measure", label: "Deductions follow", type: "select", options: words(MEASURES), show: (v) => v.mode === "Monthly salary", hint: "By fingerprint, each missed day or late minute costs its share of the month's working time." },
+            { k: "arrive", label: "Arrives at", type: "time", show: byClock },
+            { k: "leave", label: "Leaves at", type: "time", show: byClock },
+            { k: "grace", label: "Minutes allowed without a deduction", type: "number", min: 0, max: 120, step: "1", show: byClock },
+            { k: "week", label: "Working days", type: "week", show: byClock },
+            { k: "lateFine", label: "Deduction for each late class", type: "number", min: 0, optional: true, show: byClasses },
+            { k: "absentMode", label: "When the teacher misses a class", type: "select", options: words(ABSENT_RULES), show: byClasses, hint: "A class the teacher missed is never paid per class or per hour. The share of the salary is for monthly salaries only." },
+            { k: "absentFine", label: "Deduction amount (per class or hour)", type: "number", min: 0.01, show: (v) => byClasses(v) && String(v.absentMode).startsWith("Fixed amount") },
             { k: "start", label: "From month", type: "month" },
             { k: "end", label: "To month", type: "month", optional: true, hint: "Leave it empty for an open contract." },
             { k: "body", label: "Notes", optional: true },
@@ -691,7 +701,8 @@ export function Contracts({ rows, users, me, busy, send }: Props) {
         rows={list.map((r) => ({
           key: r.id,
           cells: [
-            <b dir="auto">{nameIn(users, r.teacher)}</b>, basis(r), r.lateFine ? <Money n={r.lateFine} /> : "—", <span>{tx(absentRule(r))}{!!r.absentFine && <small className="under"><Money n={r.absentFine} /></small>}</span>, monthText(r.start), r.end ? monthText(r.end) : tx("Open-ended"),
+            <b dir="auto">{nameIn(users, r.teacher)}</b>, <>{basis(r)}{!!r.allowances?.length && <small className="under">{tx("Allowances")}: <Money n={r.allowances.reduce((n, a) => n + a.amount, 0)} /></small>}</>, r.clock ? tx("By the minute") : r.lateFine ? <Money n={r.lateFine} /> : "—",
+            r.clock ? <span>{tx("Fingerprint")}<small className="under"><bdi dir="ltr">{r.clock.arrive}–{r.clock.leave}</bdi></small></span> : <span>{tx(absentRule(r))}{!!r.absentFine && <small className="under"><Money n={r.absentFine} /></small>}</span>, monthText(r.start), r.end ? monthText(r.end) : tx("Open-ended"),
             ...(admin ? [
               <span className="row tight">
                 {!used(r.id) && <button type="button" onClick={() => setEdit(r)} aria-label={tx("Edit") + " · " + r.title}><Pencil /> {tx("Edit")}</button>}
@@ -719,7 +730,7 @@ export function Adjustments({ rows, users, busy, send }: Props) {
           <button type="button" onClick={() => setForm("Deduction")}><Plus /> {tx("Deduction")}</button>
         </div>
       </div>
-      <small className="muted">{tx("Lateness and absence are deducted by themselves from the secretariat's record. Record only other deductions here.")}</small>
+      <small className="muted">{tx("Lateness and absence are deducted by themselves from the fingerprint or the secretariat's record. Record only other deductions here.")}</small>
       {form && (
         <Form
           key={form} title={form === "Bonus" ? "New extra" : "New deduction"} busy={busy} cancel={() => setForm("")} init={{ month: thisMonth() }}

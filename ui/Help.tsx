@@ -324,6 +324,17 @@ const sections: Section[] = [
       {
         roles: ["admin", "accountant"],
         en: [
+          "Take the attendance from the fingerprint device",
+          "Set the working hours and days in the contract of each teacher on a monthly salary. Export the month from the device as Excel (.xlsx) or CSV, upload it in Fingerprint, and match each number with its teacher once. Decide the days without a record, then calculate the payroll: each missed day or late minute costs its share of the month's working time.",
+        ],
+        ar: [
+          "أخذ الحضور من جهاز البصمة",
+          "حدّد ساعات العمل وأيامه في عقد كل معلم براتب شهري. صدّر الشهر من الجهاز بصيغة Excel ‏(.xlsx) أو CSV وارفعه من صفحة «البصمة»، واربط كل رقم بمعلمه مرة واحدة. احسم الأيام التي بلا تسجيل، ثم احسب الرواتب: كل يوم غياب أو دقيقة تأخير تُخصم بنصيبها من وقت العمل في الشهر.",
+        ],
+      },
+      {
+        roles: ["admin", "accountant"],
+        en: [
           "Set up a monthly subscription",
           "In Monthly subscriptions choose a learner or a whole group, the amount and the day it is due. An invoice is issued each month by itself until the subscription is paused, stopped or reaches its last month.",
         ],

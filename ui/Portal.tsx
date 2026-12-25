@@ -177,6 +177,7 @@ const accountPages: Record<string, any> = {
   "Monthly subscriptions": later(() => accounts().then((m) => m.Subscriptions)),
   "Overdue fees": later(() => accounts().then((m) => m.OverdueFees)),
   Payroll: later(() => accounts().then((m) => m.Payroll)),
+  Fingerprint: later(() => import("./Clock").then((m) => m.default)),
   "Extras and deductions": later(() => accounts().then((m) => m.Adjustments)),
   Advances: later(() => accounts().then((m) => m.Advances)),
   "Teacher contracts": later(() => accounts().then((m) => m.Contracts)),
@@ -262,7 +263,7 @@ const nav: Record<Role, Section[]> = {
   // The accountant: learners' fees and teachers' pay by contract.
   accountant: [
     ["Fees", Receipt, ["Student fees", "Invoices", "Monthly subscriptions", "Overdue fees", "Book reservations"]],
-    ["Salaries", Banknote, ["Payroll", "Extras and deductions", "Advances", "Teacher contracts"]],
+    ["Salaries", Banknote, ["Payroll", "Fingerprint", "Extras and deductions", "Advances", "Teacher contracts"]],
     ["Fees setup", Settings, ["Fee items", "Fee plans", "Scholarships"]],
     officeTail,
   ],
@@ -350,7 +351,7 @@ const nav: Record<Role, Section[]> = {
       ],
     ],
     ["Fees", Receipt, ["Student fees", "Invoices", "Monthly subscriptions", "Overdue fees", "Book reservations"]],
-    ["Salaries", Banknote, ["Payroll", "Extras and deductions", "Advances", "Teacher contracts"]],
+    ["Salaries", Banknote, ["Payroll", "Fingerprint", "Extras and deductions", "Advances", "Teacher contracts"]],
     ["Fees setup", Settings, ["Fee items", "Fee plans", "Scholarships"]],
     [
       "Reports & Analytics",

@@ -22,11 +22,19 @@ import {
   type User,
 } from "./domain.ts";
 
+import { DAY_STATES, clockFigures, isWorkday, minutes, type ClockDay, type ClockTerms } from "./clock.ts";
+
 export const FEE_TYPES = ["Tuition", "Registration", "Books", "Placement test", "Certificate", "Penalty", "Other"];
 export const PAY_BASES = ["Per class", "Per hour", "Monthly salary"];
 // What a missed class costs the teacher, chosen by the administration in the
 // contract. The share is the class's part of the month's scheduled time.
 export const ABSENT_RULES = ["No deduction", "Fixed amount per class", "Fixed amount per hour", "Share of the salary"];
+// How a monthly salary's attendance is known: the fingerprint device, by the
+// contract's hours, or the secretariat's record of each class.
+export const MEASURES = ["Fingerprint", "Class follow-up"];
+export const ALLOWANCES = ["Transport allowance", "Housing allowance", "Other allowance"];
+export const monthPrints = (rows: Row[], teacher: string, month: string) =>
+  rows.find((r) => r.kind === "clock" && r.teacher === teacher && r.month === month)?.prints || {};
 export const absentRule = (c: Row) => c.absentMode || (c.absentFine ? ABSENT_RULES[1] : ABSENT_RULES[0]);
 export const EXTRA_REASONS = ["Performance", "Overtime", "Substitute classes", "Seasonal", "Other"];
 export const CUT_REASONS = ["Penalty", "Insurance", "Tax", "Other"];
@@ -231,6 +239,16 @@ export function payrollFigures(s: State, teacher: string, month: string) {
   for (const r of s.rows)
     if (r.kind === "adjustment" && r.teacher === teacher && r.month === month && r.status === "Active")
       pay.push({ type: r.mode === "Bonus" ? "bonus" : "cut", title: r.category!, amount: r.amount! });
+  for (const a of c.allowances || []) pay.push({ type: "bonus", title: a.title, amount: a.amount });
+  // By the fingerprint: missed days and minutes cost their share of the
+  // month's working time; the record of classes then deducts nothing more.
+  const clock = c.clock && c.mode === "Monthly salary" ? clockFigures(monthPrints(s.rows, teacher, month), c.clock, month, cairoDay()) : undefined;
+  if (clock) {
+    const cost = (n: number) => cents((rate * n) / Math.max(1, clock.total));
+    for (const [title, n, missed] of [["Absent days", clock.absent, clock.absentMinutes], ["Late minutes", clock.late, clock.late], ["Early leaving minutes", clock.early, clock.early]] as const)
+      if (missed) pay.push({ type: "cut", title: title + " × " + n, amount: cost(missed) });
+    late = absent = 0;
+  }
   if (late && c.lateFine) pay.push({ type: "cut", title: "Late classes × " + late, amount: cents(late * c.lateFine) });
   if (absent) {
     const rule = absentRule(c), fine = c.absentFine || 0;
@@ -277,6 +295,7 @@ export function payrollFigures(s: State, teacher: string, month: string) {
     amount: Math.max(0, cents(before - (advance?.amount || 0))),
     // Deductions beyond the month's pay: shown, never carried silently.
     short: before < 0 ? -before : 0,
+    unrecorded: clock?.unrecorded || undefined,
   };
 }
 // Money in and out per month, newest first (EGP only).
@@ -325,7 +344,7 @@ export function learnerFees(rows: Row[], student: string): Row[] {
     }));
 }
 // ── What the accountant reads ─────────────────────────────────────────────
-const ACCOUNT_KINDS = ["fee", "feeplan", "scholarship", "charge", "invoice", "payment", "contract", "adjustment", "advance", "subscription", "bookorder"];
+const ACCOUNT_KINDS = ["fee", "feeplan", "scholarship", "charge", "invoice", "payment", "contract", "adjustment", "advance", "subscription", "bookorder", "clock", "badge"];
 export function accountantView(s: State, u: User) {
   const rows: Row[] = [];
   for (const r of s.rows) {
@@ -373,6 +392,7 @@ export const accountActions = [
   "invoiceIssue", "invoiceCancel", "feePay", "contractSave", "contractEnd", "adjustAdd", "adjustCancel",
   "advanceAdd", "advanceStatus", "payrollPrepare", "payrollSubmit", "payrollApprove", "payrollReturn",
   "payrollPay", "payrollDefer", "subscriptionSave", "subscriptionStatus",
+  "clockImport", "clockSet", "clockHoliday",
 ];
 export function accountsOperate(s: State, u: User, p: any): void {
   check(u.enabled && (u.role === "accountant" || u.role === "admin"), "Access denied", 403);
@@ -449,6 +469,18 @@ export function accountsOperate(s: State, u: User, p: any): void {
     if (old?.contract) prepare(person(teacher, "teacher"), month);
   };
 
+  // A day decided by hand keeps its decision when the file is read again.
+  const keepDays = (teacher: string, month: string, days: Record<string, ClockDay>) => {
+    openMonth(teacher, month);
+    const row = s.rows.find((r) => r.kind === "clock" && r.teacher === teacher && r.month === month);
+    const old = row?.prints || {};
+    const next = { ...old };
+    for (const [date, d] of Object.entries(days))
+      next[date] = old[date]?.by && !d.by ? { ...old[date], in: d.in || old[date].in, out: d.out || old[date].out } : d;
+    if (row) patch(row, { prints: next });
+    else add("clock", month, "Active", { teacher, month, prints: next });
+    if (countable(month) && contractFor(s.rows, teacher, month)) refresh(teacher, month);
+  };
   switch (p.action) {
     case "read": {
       const r = s.rows.find((x) => x.kind === "notice" && x.id === p.id && x.ref === u.id);
@@ -629,6 +661,18 @@ export function accountsOperate(s: State, u: User, p: any): void {
         409,
       );
       const mode = choice(p.mode, PAY_BASES);
+      let clock: ClockTerms | undefined;
+      if (mode === "Monthly salary" && p.measure === MEASURES[0]) {
+        const at = (v: unknown) => {
+          const t = str(v, 5, true);
+          check(/^([01]\d|2[0-3]):[0-5]\d$/.test(t), "Enter the time", 400);
+          return t;
+        };
+        const week = [...new Set((Array.isArray(p.week) ? p.week : []).map((d: unknown) => whole(d, 0, 6)))] as number[];
+        check(week.length, "Choose the working days", 400);
+        clock = { arrive: at(p.arrive), leave: at(p.leave), week: week.sort(), grace: whole(p.grace || 0, 0, 120) };
+        check(minutes(clock.leave) > minutes(clock.arrive), "Leaving comes after arriving", 400);
+      }
       const absentMode = p.absentMode ? choice(p.absentMode, ABSENT_RULES) : ABSENT_RULES[p.absentFine ? 1 : 0];
       check(absentMode !== "Share of the salary" || mode === "Monthly salary", "The share of the salary is for monthly salaries only", 400);
       save("contract", {
@@ -640,6 +684,8 @@ export function accountsOperate(s: State, u: User, p: any): void {
         lateFine: p.lateFine ? money(p.lateFine, 0) : 0,
         absentMode,
         absentFine: absentMode.startsWith("Fixed amount") ? money(p.absentFine) : 0,
+        clock,
+        allowances: ALLOWANCES.flatMap((title, i) => (p["allowance" + i] ? [{ title, amount: money(p["allowance" + i], 0) }] : [])).filter((a) => a.amount),
         start,
         end,
         body: str(p.body, 1000),
@@ -725,6 +771,66 @@ export function accountsOperate(s: State, u: User, p: any): void {
       }
       return;
     }
+    // The fingerprint device's days.
+    case "clockImport": {
+      check(Array.isArray(p.days) && p.days.length > 0 && p.days.length <= 4000, "This file has no days to save", 400);
+      check(Array.isArray(p.badges) && p.badges.length <= 500, "Choose from the list", 400);
+      const today = cairoDay();
+      const hour = (v: unknown) => {
+        if (!v) return;
+        check(/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v)), "Enter the time", 400);
+        return String(v);
+      };
+      // A device number belongs to one teacher.
+      for (const b of p.badges) {
+        const t = person(b?.teacher, "teacher"),
+          code = str(b.code, 90, true);
+        for (const r of s.rows.filter((r) => r.kind === "badge" && r.code === code && r.ref !== t.id)) patch(r, { ref: t.id, title: t.name });
+        if (!s.rows.some((r) => r.kind === "badge" && r.code === code)) add("badge", t.name, "Active", { ref: t.id, code });
+      }
+      const got = new Map<string, Record<string, ClockDay>>(), dates = new Set<string>();
+      for (const d of p.days) {
+        const t = person(d?.teacher, "teacher"), date = dayValue(d.date);
+        check(date <= today && date >= addMonths(today, -12), "Choose today or an earlier date", 400);
+        dates.add(date);
+        const key = t.id + date.slice(0, 7);
+        got.set(key, { ...got.get(key), [date]: { in: hour(d.in), out: hour(d.out), status: choice(d.status, DAY_STATES) } });
+      }
+      // Someone who did not print on a day others did was absent, if it is
+      // one of their working days. A day nobody printed is left to decide.
+      const known = new Set(s.rows.filter((r) => r.kind === "badge").map((r) => r.ref!));
+      for (const t of known)
+        for (const date of dates) {
+          const month = date.slice(0, 7), c = contractFor(s.rows, t, month);
+          if (date === today || !c?.clock || !isWorkday(date, c.clock.week) || SETTLED.includes(slipOf(t, month)?.status || "")) continue;
+          const days = got.get(t + month) || {};
+          if (!days[date] && !monthPrints(s.rows, t, month)[date]) got.set(t + month, { ...days, [date]: { status: "Absent" } });
+        }
+      for (const [key, days] of got) keepDays(key.slice(0, -7), key.slice(-7), days);
+      return;
+    }
+    case "clockSet": {
+      const t = person(p.teacher, "teacher"), date = dayValue(p.date);
+      check(date <= cairoDay() || p.status !== "Present", "Choose today or an earlier date", 400);
+      const old = monthPrints(s.rows, t.id, date.slice(0, 7))[date];
+      const hour = (v: unknown) => {
+        check(!v || /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v)), "Enter the time", 400);
+        return v ? String(v) : undefined;
+      };
+      const status = choice(p.status, DAY_STATES);
+      keepDays(t.id, date.slice(0, 7), { [date]: { in: "in" in p ? hour(p.in) : old?.in, out: "out" in p ? hour(p.out) : old?.out, status, note: str(p.note, 300, true), by: u.id } });
+      return;
+    }
+    case "clockHoliday": {
+      const date = dayValue(p.date), month = date.slice(0, 7), note = str(p.note, 300, true);
+      const staff = s.users.filter((t) => t.role === "teacher" && contractFor(s.rows, t.id, month)?.clock);
+      check(staff.length, "No contract follows the fingerprint in this month", 409);
+      for (const t of staff) {
+        const old = monthPrints(s.rows, t.id, month)[date];
+        keepDays(t.id, month, { [date]: { in: old?.in, out: old?.out, status: "Holiday", note, by: u.id } });
+      }
+      return;
+    }
     // The month's payroll: calculate, send, approve, pay.
     case "payrollPrepare": {
       const month = monthOf(p.month);
@@ -757,6 +863,12 @@ export function accountsOperate(s: State, u: User, p: any): void {
           "Some teachers still have classes this month: send the payroll after the last one",
           409,
         );
+        const terms = contractFor(s.rows, t.id, month);
+        if (terms?.clock) {
+          const f = clockFigures(monthPrints(s.rows, t.id, month), terms.clock, month, cairoDay());
+          check(!f.ahead, "The month's working days are not over yet", 409);
+          check(!f.unrecorded, "Some working days have no fingerprint record: upload the file or decide them first", 409);
+        }
         if (countable(month)) prepare(t, month);
         patch(r, { status: "Submitted", response: "" });
       }

@@ -39,6 +39,7 @@ test("Accountant: fees from the plan to the receipt, and pay from the contract t
   await admin.locator("form select").first().selectOption({ label: "Paid teacher" });
   await admin.getByLabel("Pay basis").selectOption("Monthly salary");
   await admin.getByLabel("Amount (per class, hour or month)").fill("5000");
+  await admin.getByLabel("Deductions follow").selectOption("Class follow-up");
   await admin.getByRole("button", { name: "Save", exact: true }).click();
   await expect(admin.locator("table tr", { hasText: "Paid teacher" })).toContainText("5,000");
 
