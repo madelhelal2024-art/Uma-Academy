@@ -1,0 +1,392 @@
+"use client";
+// The help center: short guides to the platform as it works today, for the
+// reader's role, searchable, in Arabic and English.
+import { useContext, useState } from "react";
+import { BookOpen, Search, LifeBuoy } from "lucide-react";
+import { LangContext, tx } from "./i18n";
+
+type Role = "admin" | "teacher" | "student" | "parent" | "secretary" | "head";
+type Guide = { roles: Role[]; en: [string, string]; ar: [string, string] };
+type Section = { en: string; ar: string; guides: Guide[] };
+const all: Role[] = ["admin", "teacher", "student", "parent", "secretary", "head"];
+const staff: Role[] = ["admin", "teacher"];
+
+const sections: Section[] = [
+  {
+    en: "Getting started",
+    ar: "البداية",
+    guides: [
+      {
+        roles: all,
+        en: [
+          "Find your way around",
+          "The menu on the side groups the pages by topic. Type in “Search menu…” to jump to any page. The language button at the top switches between Arabic and English.",
+        ],
+        ar: [
+          "التنقل في لوحة التحكم",
+          "القائمة الجانبية تجمع الصفحات حسب الموضوع. اكتب في «ابحث في القائمة…» للانتقال إلى أي صفحة مباشرة، وزر اللغة في الأعلى يبدّل بين العربية والإنجليزية.",
+        ],
+      },
+      {
+        roles: all,
+        en: [
+          "Complete your profile",
+          "Open Settings. The Overview tab shows what is left to complete; Edit profile holds your name, picture, title, phone, city and time zone; Security changes your password.",
+        ],
+        ar: [
+          "أكمل ملفك الشخصي",
+          "افتح «الإعدادات». تبويب «نظرة عامة» يعرض ما بقي لإكمال الملف، و«تعديل الملف الشخصي» للاسم والصورة والمسمى والهاتف والمدينة والمنطقة الزمنية، و«الأمان» لتغيير كلمة المرور.",
+        ],
+      },
+      {
+        roles: all,
+        en: [
+          "Sessions and signing in",
+          "You stay signed in for seven days on a device. Changing your password signs every other device out.",
+        ],
+        ar: [
+          "تسجيل الدخول والجلسات",
+          "يبقى تسجيل دخولك سبعة أيام على الجهاز نفسه، وتغيير كلمة المرور يسجّل الخروج من كل الأجهزة الأخرى.",
+        ],
+      },
+    ],
+  },
+  {
+    en: "Courses",
+    ar: "الدورات",
+    guides: [
+      {
+        roles: ["admin"],
+        en: [
+          "Build a course",
+          "Learning Content → Create a new course opens the course wizard: details, media, pricing, units and lessons, then review and publish. A course stays a draft until you publish it.",
+        ],
+        ar: [
+          "بناء دورة",
+          "المحتوى التعليمي ← إنشاء دورة جديدة يفتح معالج الدورة: التفاصيل، الوسائط، التسعير، الوحدات والدروس، ثم المراجعة والنشر. تبقى الدورة مسودة حتى تنشرها.",
+        ],
+      },
+      {
+        roles: ["admin"],
+        en: [
+          "Units, lessons and scheduling",
+          "Units and lessons manages the outline of every course. Turn on content scheduling in a course to open lessons on a date or a number of days after enrolment.",
+        ],
+        ar: [
+          "الوحدات والدروس والجدولة",
+          "صفحة «الوحدات والدروس» لإدارة محتوى كل دورة. فعّل جدولة المحتوى في الدورة لفتح الدروس في تاريخ محدد أو بعد عدد أيام من التسجيل.",
+        ],
+      },
+      {
+        roles: ["admin"],
+        en: [
+          "Bundles and learning paths",
+          "Learning Content → Bundles sells two or more courses at one price; Learning paths orders courses from first to last. Buying either enrols the learner in every course.",
+        ],
+        ar: [
+          "الباقات ومسارات التعلم",
+          "المحتوى التعليمي ← الباقات لبيع دورتين أو أكثر بسعر واحد، و«مسارات التعلم» لترتيب الدورات من الأولى إلى الأخيرة. الشراء يسجّل الطالب في كل الدورات.",
+        ],
+      },
+      {
+        roles: ["admin"],
+        en: [
+          "Co-instructors and teachers' share",
+          "Learning Content → Co-instructors adds teachers who help with a course. There you also set the main teacher's share of the course's sales.",
+        ],
+        ar: [
+          "المعلمون المشاركون ونسبة المعلم",
+          "المحتوى التعليمي ← المعلمون المشاركون لإضافة معلمين يساعدون في الدورة، ومنها تحدد نسبة المعلم الرئيسي من مبيعات الدورة.",
+        ],
+      },
+      {
+        roles: ["student"],
+        en: [
+          "Study a course",
+          "My learning → Courses lists your courses. Lessons that are scheduled show the date they open. Free courses on the website can be joined in one click.",
+        ],
+        ar: [
+          "دراسة الدورة",
+          "تعلّمي ← الدورات تعرض دوراتك. الدروس المجدولة يظهر بجانبها موعد فتحها، والدورات المجانية على الموقع تلتحق بها بضغطة واحدة.",
+        ],
+      },
+    ],
+  },
+  {
+    en: "Exams and question bank",
+    ar: "الاختبارات وبنك الأسئلة",
+    guides: [
+      {
+        roles: ["admin"],
+        en: [
+          "One bank for each exam",
+          "Assessment → Question bank: make a bank for each exam and add its questions. Questions and reading passages have full formatting: font, size, colour and more.",
+        ],
+        ar: [
+          "بنك لكل اختبار",
+          "التقييم ← بنك الأسئلة: أنشئ بنكًا لكل اختبار وأضف أسئلته. نص السؤال ونص القراءة فيهما تنسيق كامل: الخط والحجم واللون وغيرها.",
+        ],
+      },
+      {
+        roles: ["admin"],
+        en: [
+          "Attach a bank to its lesson",
+          "In a lesson's Questions tab, choose the bank: all its questions are added as the lesson's exam. Use “Update from bank” after you edit the bank.",
+        ],
+        ar: [
+          "إضافة البنك إلى درسه",
+          "في تبويب «الأسئلة» داخل الدرس اختر البنك، فتُضاف كل أسئلته اختبارًا للدرس. استخدم «تحديث من البنك» بعد تعديل البنك.",
+        ],
+      },
+      {
+        roles: [...staff, "student", "parent"],
+        en: [
+          "Marks out of 100",
+          "Every exam is marked out of 100. The level total adds the points of every question in the exams taken, out of 100. It shows under Reports (staff) and Progress (learners).",
+        ],
+        ar: [
+          "الدرجات من 100",
+          "كل اختبار يُقيَّم من 100، والمجموع الكلي للمستوى يجمع درجات كل أسئلة الاختبارات التي أُدّيت من 100. يظهر في «التقارير» للفريق و«التقدم» للطلاب.",
+        ],
+      },
+      {
+        roles: staff,
+        en: [
+          "Mark written answers",
+          "Assessment → Quiz attempts lists every attempt. Open one to give points to each essay or short answer; the score and the learner's level update at once.",
+        ],
+        ar: [
+          "تصحيح الإجابات المكتوبة",
+          "التقييم ← محاولات الاختبارات تعرض كل المحاولات. افتح أي محاولة لتضع درجة لكل إجابة مقالية أو قصيرة، فتتحدث النتيجة ومستوى الطالب فورًا.",
+        ],
+      },
+      {
+        roles: ["admin"],
+        en: [
+          "Proctor an exam",
+          "Assessment → Exam proctoring turns on rules for an exam: tab switching, copying, right click and full screen, and an automatic submit after a number of warnings.",
+        ],
+        ar: [
+          "مراقبة الاختبار",
+          "التقييم ← مراقبة الاختبارات لتفعيل قواعد الاختبار: الخروج من الصفحة، والنسخ، والنقر الأيمن، وملء الشاشة، والتسليم التلقائي بعد عدد من التحذيرات.",
+        ],
+      },
+      {
+        roles: ["student"],
+        en: [
+          "Take an exam",
+          "Study tools → Quizzes. A proctored exam shows its rules first; leaving the page or copying is recorded. If retakes are allowed, “Retake the quiz” appears after you submit.",
+        ],
+        ar: [
+          "أداء الاختبار",
+          "أدوات الدراسة ← الاختبارات. الاختبار المراقَب يعرض قواعده أولًا، ويُسجَّل الخروج من الصفحة أو النسخ. إذا سُمح بالإعادة يظهر زر «إعادة الاختبار» بعد التسليم.",
+        ],
+      },
+    ],
+  },
+  {
+    en: "Community",
+    ar: "المجتمع",
+    guides: [
+      {
+        roles: [...staff, "student"],
+        en: [
+          "Discussions and lesson comments",
+          "Ask about a course or one of its lessons under Discussions. Teachers' replies are marked; whoever asked, and the staff, can mark a discussion resolved.",
+        ],
+        ar: [
+          "النقاشات وتعليقات الدروس",
+          "اسأل عن الدورة أو عن درس منها في «مناقشات». ردود المعلمين مميزة، ويستطيع صاحب السؤال والفريق تحديد النقاش كمحلول.",
+        ],
+      },
+      {
+        roles: [...staff, "student"],
+        en: [
+          "Reviews",
+          "Learners rate their courses from 1 to 5 stars. A review shows on the course page after an administrator approves it, without the learner's name. Staff can reply.",
+        ],
+        ar: [
+          "التقييمات",
+          "يقيّم الطلاب دوراتهم من 1 إلى 5 نجوم، ويظهر التقييم في صفحة الدورة بعد اعتماد الإدارة له ودون اسم الطالب، ويستطيع الفريق الرد عليه.",
+        ],
+      },
+      {
+        roles: staff,
+        en: [
+          "Frequently asked questions",
+          "FAQ holds questions and answers for a course, or general ones. Published questions show on the course page.",
+        ],
+        ar: [
+          "الأسئلة الشائعة",
+          "صفحة «الأسئلة الشائعة» لأسئلة وأجوبة خاصة بدورة أو عامة، والمنشور منها يظهر في صفحة الدورة.",
+        ],
+      },
+    ],
+  },
+  {
+    en: "Store, earnings and payments",
+    ar: "المتجر والأرباح والمدفوعات",
+    guides: [
+      {
+        roles: ["admin"],
+        en: [
+          "Books, coupons and orders",
+          "Finance & Commerce holds books, coupons and orders. A paid order through the payment gateway opens its books and courses at once; you can also approve an order by hand.",
+        ],
+        ar: [
+          "الكتب والكوبونات والطلبات",
+          "«المالية والمتجر» فيها الكتب والكوبونات والطلبات. الطلب المدفوع عبر بوابة الدفع يفتح كتبه ودوراته فورًا، ويمكنك أيضًا اعتماد الطلب يدويًا.",
+        ],
+      },
+      {
+        roles: staff,
+        en: [
+          "Earnings and payouts",
+          "Each approved sale credits the course's main teacher with their share. Teachers ask for a payout under My earnings (minimum 50); administrators approve and mark it paid under Payout requests.",
+        ],
+        ar: [
+          "الأرباح وطلبات السحب",
+          "كل بيع معتمد يضيف للمعلم الرئيسي نسبته. يطلب المعلم السحب من «أرباحي» (الحد الأدنى 50)، وتعتمده الإدارة وتحدده كمدفوع من «طلبات السحب».",
+        ],
+      },
+      {
+        roles: ["admin"],
+        en: [
+          "Affiliate links",
+          "Finance & Commerce → Affiliate links: each link /go/CODE counts clicks, remembers the visitor for 30 days and records a commission on a paid order.",
+        ],
+        ar: [
+          "روابط التسويق بالعمولة",
+          "المالية والمتجر ← روابط التسويق بالعمولة: كل رابط /go/CODE يحسب النقرات ويتذكر الزائر 30 يومًا ويسجل عمولة عند الطلب المدفوع.",
+        ],
+      },
+      {
+        roles: ["student", "parent"],
+        en: [
+          "Buy books and courses",
+          "Add books, courses or bundles to the cart on the website and pay. Books open in My library and courses in My learning once the order is approved.",
+        ],
+        ar: [
+          "شراء الكتب والدورات",
+          "أضف الكتب أو الدورات أو الباقات إلى السلة في الموقع وادفع. تفتح الكتب في «مكتبتي» والدورات في «تعلّمي» بعد اعتماد الطلب.",
+        ],
+      },
+    ],
+  },
+  {
+    en: "Classes and attendance",
+    ar: "الحصص والحضور",
+    guides: [
+      {
+        roles: staff,
+        en: [
+          "Schedule classes",
+          "Class schedule lists the sessions. Add a session with its course, time and classroom; weekly classes can repeat for up to twelve weeks.",
+        ],
+        ar: [
+          "جدولة الحصص",
+          "«جدول الحصص» يعرض الحصص. أضف الحصة بدورتها وموعدها ورقم الفصل، ويمكن تكرار الحصص الأسبوعية حتى اثني عشر أسبوعًا.",
+        ],
+      },
+      {
+        roles: ["admin", "secretary", "head"],
+        en: [
+          "Follow the day's classes",
+          "Classes and attendance shows each class of the day with its classroom number, teacher, and whether the attendance was taken. The secretariat records whether the teacher came, and can remind a teacher who has not taken the attendance.",
+        ],
+        ar: [
+          "متابعة حصص اليوم",
+          "«متابعة الحصص والحضور» تعرض حصص اليوم برقم الفصل والمعلم وهل سُجِّل حضور الطلاب. تسجّل السكرتارية وصول المعلم، ويمكنها تذكير من لم يسجّل الحضور.",
+        ],
+      },
+      {
+        roles: ["admin", "secretary"],
+        en: [
+          "Register a student",
+          "Register a student creates the learner's and the parent's accounts, links them, and places the learner in a group when its classroom has a free seat.",
+        ],
+        ar: [
+          "تسجيل طالب",
+          "«تسجيل طالب» ينشئ حساب الطالب وحساب ولي أمره ويربط بينهما، ويضيف الطالب إلى مجموعته إذا كان في الفصل مقعد متاح.",
+        ],
+      },
+      {
+        roles: ["student", "parent"],
+        en: [
+          "Go to a class",
+          "Your classes appear in the Class schedule with the classroom number. Parents follow their children's classes, attendance and results.",
+        ],
+        ar: [
+          "حضور الحصة",
+          "تظهر حصصك في «جدول الحصص» ومعها رقم الفصل، ويتابع أولياء الأمور حصص أبنائهم وحضورهم ونتائجهم.",
+        ],
+      },
+    ],
+  },
+];
+
+export function Help({ role }: { role: string }) {
+  const lang = useContext(LangContext);
+  const [q, setQ] = useState("");
+  const find = q.trim().toLowerCase();
+  const visible = sections
+    .map((s) => ({
+      ...s,
+      guides: s.guides.filter(
+        (g) =>
+          g.roles.includes(role as Role) &&
+          (!find ||
+            (g.en.join(" ") + " " + g.ar.join(" "))
+              .toLowerCase()
+              .includes(find)),
+      ),
+    }))
+    .filter((s) => s.guides.length);
+  return (
+    <div className="stack help-center">
+      <section className="course-hero">
+        <div>
+          <small className="section-label">{tx("Help center")}</small>
+          <h2>{tx("How can we help?")}</h2>
+          <p>{tx("Short guides to the platform as it works today.")}</p>
+        </div>
+        <LifeBuoy className="hero-icon" />
+      </section>
+      <label className="panel row help-search">
+        <Search />
+        <input
+          type="search"
+          aria-label={tx("Search the help center")}
+          placeholder={tx("Search the help center")}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+      </label>
+      {!visible.length ? (
+        <div className="panel empty-state">
+          <BookOpen />
+          <p>
+            {tx("No guide matches your search. Ask the academy under Support.")}
+          </p>
+        </div>
+      ) : (
+        visible.map((s) => (
+          <section className="panel stack" key={s.en}>
+            <h3>{lang === "ar" ? s.ar : s.en}</h3>
+            {s.guides.map((g) => {
+              const [title, body] = lang === "ar" ? g.ar : g.en;
+              return (
+                <details className="faq-item" key={g.en[0]} open={!!find}>
+                  <summary>
+                    <b>{title}</b>
+                  </summary>
+                  <p>{body}</p>
+                </details>
+              );
+            })}
+          </section>
+        ))
+      )}
+    </div>
+  );
+}

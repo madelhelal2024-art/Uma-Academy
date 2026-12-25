@@ -1,0 +1,52 @@
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run lint
+      - run: npm run check
+      - run: npm test
+  # The built site with made-up data only: no key or real database is used.
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ACADEMY_LOCAL: "1"
+      SUPABASE_URL: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Lighthouse
+        run: |
+          export ACADEMY_RUN=lighthouse
+          for v in ACADEMY_SESSION_SECRET PREVIEW_ADMIN PREVIEW_TEACHER PREVIEW_STUDENT PREVIEW_SECRETARY PREVIEW_HEAD; do export $v=$(openssl rand -hex 42); done
+          npx --yes @lhci/cli@0.18.0 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            .lighthouseci/reports
+            test-results
+          include-hidden-files: true
+          if-no-files-found: ignore

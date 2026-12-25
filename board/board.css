@@ -1,0 +1,386 @@
+/* The lesson board. Its own look: a light page for screen sharing, whatever
+   the platform's theme; everything is scoped under .bd. */
+@font-face { font-family: "Board Quran"; src: url("/board/fonts/amiri-quran.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Board Naskh"; src: url("/board/fonts/noto-naskh-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Board Naskh"; src: url("/board/fonts/noto-naskh-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+.bd { --ink: #1f2937; --muted: #6b7280; --line: #e5e1d8; --accent: #125942; --paper: #fffdf8; --bg: #eef0f3;
+  position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
+  font-family: Arial, "Board Naskh", sans-serif; z-index: 1; }
+.bd button { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  min-height: 40px; padding: 0 12px; cursor: pointer; box-shadow: none; }
+.bd button:hover:not(:disabled) { border-color: var(--accent); }
+.bd button:disabled { opacity: .4; cursor: default; }
+.bd button.on, .bd button[aria-pressed="true"] { background: #e6edd0; border-color: var(--accent); color: #165842; }
+.bd :focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; }
+.bd-word:focus-visible, .bd-end-mark:focus-visible { border-radius: 6px; }
+.bd input, .bd select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  min-height: 40px; padding: 0 10px; width: 100%; }
+
+.bd-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line);
+  flex-wrap: wrap; }
+.bd-back { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.bd-modes { display: flex; gap: 4px; background: #f3f1ec; padding: 3px; border-radius: 12px; }
+.bd-modes button { border: 0; background: transparent; font-weight: 700; }
+.bd-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; }
+.bd .bd-tool { display: inline-flex; align-items: center; gap: 6px; min-width: 40px; justify-content: center; padding: 0 9px; }
+.bd-tool span { font-size: 18px; line-height: 1; }
+.bd-tool em { font-style: normal; font-size: 13px; }
+.bd-sep { width: 1px; height: 26px; background: var(--line); margin: 0 4px; }
+.bd-swatches, .bd-sizes { display: inline-flex; gap: 4px; }
+.bd .bd-swatch { width: 30px; min-height: 30px; height: 30px; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.bd .bd-swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+.bd .bd-size { width: 36px; padding: 0; display: inline-grid; place-items: center; }
+.bd-size i { display: block; border-radius: 50%; background: var(--ink); }
+.bd .bd-font { width: auto; min-width: 120px; }
+.bd-zoom { min-width: 48px; text-align: center; font-size: 13px; cursor: pointer; }
+.bd-end { display: flex; gap: 6px; margin-inline-start: auto; }
+.bd .bd-present { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+
+.bd-body { flex: 1; display: flex; min-height: 0; }
+.bd-side { width: 250px; padding: 14px; background: #fff; border-inline-end: 1px solid var(--line); overflow: auto;
+  display: flex; flex-direction: column; gap: 12px; }
+.bd-side label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.bd-row { display: flex; gap: 6px; align-items: end; flex-wrap: wrap; }
+.bd-row label { flex: 1; }
+.bd-note { margin-top: auto; font-size: 12px; color: #15803d; }
+.bd-letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bd .bd-letters button { min-height: 50px; font-family: "Board Naskh", serif; font-size: 26px; padding: 0; }
+.bd-pages { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.bd-stage:focus-visible { outline-offset: -3px; }
+/* The page never widens the board: it scales down inside its area. */
+.bd, .bd-body, .bd-stage { min-width: 0; }
+.bd.embedded { max-width: 100%; }
+.bd-stage { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bd-pager { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #4b5563; }
+.bd .bd-pager button { width: 40px; padding: 0; font-size: 22px; }
+.bd-frame { position: relative; flex: none; }
+.bd-sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; background: var(--paper);
+  border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06); }
+.bd-sheet.bg-lines { background-image: repeating-linear-gradient(to bottom, transparent 0 63px, #c9d6e6 63px 64px); background-color: #fff; }
+.bd-sheet.bg-grid { background-image: linear-gradient(#e1e8f0 1px, transparent 1px), linear-gradient(90deg, #e1e8f0 1px, transparent 1px);
+  background-size: 40px 40px; background-color: #fff; }
+.bd-content { position: relative; padding: 48px 52px; }
+.bd-ink { position: absolute; inset: 0; touch-action: none; }
+.bd-ink[data-tool="none"] { touch-action: auto; }
+.bd-ink[data-tool="pen"], .bd-ink[data-tool="marker"] { cursor: crosshair; }
+.bd-ink[data-tool="eraser"] { cursor: cell; }
+/* Typed text over the page. */
+.bd-notes { position: absolute; inset: 0; pointer-events: none; }
+.bd-notes.live .bd-note-text { pointer-events: auto; cursor: pointer; }
+.bd-catch { position: absolute; inset: 0; pointer-events: auto; cursor: text; }
+.bd-note-text, .bd-note-edit { position: absolute; font-family: "Board Naskh", serif; line-height: 1.7; white-space: pre;
+  transform: translate(-50%, -50%); }
+/* The text being typed sits in a box with a handle to move it. */
+.bd-note-box { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+.bd .bd-note-box .bd-note-edit { position: static; transform: none; display: block; }
+.bd .bd-note-grip { position: absolute; top: -34px; inset-inline-start: 0; width: 32px; height: 32px; min-height: 32px;
+  padding: 0; border-radius: 50%; background: #1d6fd1; border-color: #1d6fd1; color: #fff; font-size: 18px;
+  cursor: grab; touch-action: none; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.bd .bd-note-grip:active { cursor: grabbing; }
+.bd .bd-note-edit { pointer-events: auto; background: rgba(255,255,255,.85); border: 2px dashed #1d6fd1; border-radius: 8px;
+  padding: 0 8px; min-width: 160px; resize: none; overflow: hidden; outline: none; field-sizing: content; }
+.bd-notes.live .bd-note-text:hover { outline: 2px dashed #c9bfa8; outline-offset: 4px; border-radius: 4px; }
+.bd-alert { margin: 0; padding: 8px 12px; border-radius: 10px; background: #fef2f2; color: #991b1b; font-size: 14px; }
+.bd-empty { padding: 80px 0; text-align: center; color: var(--muted); font-size: 18px; }
+.bd-credit { position: absolute; bottom: 14px; inset-inline: 0; margin: 0; text-align: center; font-size: 13px; color: #4b5563; }
+.bd-credit a { color: inherit; }
+
+/* Mushaf page: the text is HTML so the marks stay where the font puts them. */
+.bd-mushaf { font-family: "Board Quran", serif; font-size: 36px; line-height: 2.25; text-align: justify; text-align-last: center;
+  color: #111; word-spacing: 2px; }
+.bd-surah { display: block; margin: 14px 0 6px; padding: 4px 0; text-align: center; font-size: 30px;
+  border: 2px solid #c9a25c; border-radius: 10px; background: linear-gradient(#fbf4e4, #f6ebd2); }
+.bd-basmala { display: block; text-align: center; }
+.bd-word { transition: background .15s; }
+.tool-highlight .bd-word, .tool-hide .bd-word, .tool-highlight .bd-end-mark, .tool-hide .bd-end-mark { cursor: pointer; }
+.tool-highlight .bd-word:hover, .tool-hide .bd-word:hover { background: #eef4fb; }
+/* Marks cover the word's own height, not the tall line box. */
+.bd-word.hl { background: linear-gradient(transparent 22%, #fde68a 22%, #fde68a 82%, transparent 82%); }
+.bd-word.hide { color: transparent; background: linear-gradient(transparent 30%, #e4ddcc 30%, #e4ddcc 76%, #c9bfa8 76%, #c9bfa8 80%, transparent 80%); }
+.bd-mark { color: #125942; }
+.bd-end-mark { color: #8a6a2a; white-space: nowrap; }
+.bd-verse.flash { animation: bd-flash 2.4s ease-out; border-radius: 8px; }
+@keyframes bd-flash { 0%, 40% { background: #dbeafe; } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .bd-verse.flash { animation: none; background: #dbeafe; } }
+
+/* The printed Madani mushaf: two facing pages, 15 lines each. Every line
+   spans the page width, like the printed page. */
+.bd-madani { display: flex; justify-content: center; gap: 36px; color: #111; }
+.bd-mpage { line-height: 40px; position: relative; padding-bottom: 30px; }
+.bd-mline { display: flex; align-items: center; justify-content: center; gap: .18em; white-space: nowrap; }
+.bd-mline.full { justify-content: space-between; gap: 0; }
+.bd-mpage.centered .bd-mline { gap: .3em; }
+.bd-mtitle { display: flex; align-items: center; justify-content: center; font-family: "Board Quran", serif; font-size: 21px;
+  line-height: 1; border: 2px solid #c9a25c; border-radius: 8px; background: linear-gradient(#fbf4e4, #f6ebd2);
+  box-sizing: border-box; padding-bottom: 6px; transform: scaleY(.86); }
+.bd-mtitle span { transform: scaleY(1.16); }
+.bd-mbasmala { display: flex; align-items: center; justify-content: center; font-family: "Board Quran", serif; font-size: 22px;
+  line-height: 1; padding-top: 6px; }
+.bd-mnum { position: absolute; bottom: 0; inset-inline: 0; text-align: center; font-family: "Board Quran", serif; font-size: 18px; color: #6b7280; }
+.bd-madani .bd-word { border-radius: 4px; }
+.bd-madani .bd-end-mark { color: inherit; }
+.bd-word.flash { animation: bd-flash 2.4s ease-out; }
+.bd-word.playing, .bd-end-mark.playing { background: #dcfce7; }
+@media (prefers-reduced-motion: reduce) { .bd-word.flash { animation: none; background: #dbeafe; } }
+
+/* Recitation errors: a wavy underline in the colour of the latest type. */
+.bd-word.err { text-decoration: underline wavy var(--err, #dc2626); text-decoration-thickness: 2px; text-underline-offset: 14px; }
+.tool-error .bd-word { cursor: pointer; }
+.tool-error .bd-word:hover { background: #fef2f2; }
+.bd-verse.playing { background: #ecfdf5; box-shadow: 0 0 0 4px #ecfdf5; border-radius: 8px; }
+.bd-pop-scrim { position: fixed; inset: 0; z-index: 1100; }
+.bd-pop { position: fixed; transform: translateX(-50%); width: 290px; max-width: 92vw; background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.18); padding: 12px; display: grid; gap: 8px; }
+.bd-pop-word { margin: 0; font-family: "Board Quran", serif; font-size: 30px; line-height: 1.8; text-align: center; }
+.bd-pop-word small { display: block; font-family: Arial, sans-serif; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.bd-pop-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.bd .bd-pop-types button { font-weight: 700; border-width: 2px; }
+.bd-small { margin: 0; font-size: 13px; color: #4b5563; }
+.bd-side h2, .bd-recite h2 { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
+.bd-record, .bd-recite { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bd-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bd-grid2 label, .bd-recite label { display: grid; gap: 4px; font-size: 12px; color: #4b5563; }
+.bd-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.bd-chip { border: 2px solid; border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+.bd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.bd .bd-link { min-height: 24px; padding: 2px 4px; border: 0; background: none; color: #1d4f91; text-decoration: underline; }
+.bd .bd-play { background: #15803d; color: #fff; border-color: #15803d; font-weight: 700; }
+.bd-player { position: sticky; bottom: 8px; z-index: 8; display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.12); font-size: 14px; order: 99; }
+.bd-player small { color: var(--muted); }
+.bd .bd-player button { min-height: 36px; width: 36px; padding: 0; border-radius: 50%; }
+.bd-note.offline { color: #b45309; }
+.bd-note.saving { color: #4b5563; }
+
+/* Tracing a letter (A2): large hollow letters on lined paper. */
+.bd-trace { font-family: "Board Naskh", serif; }
+.bd-trace .bd-hint { font-family: Arial, sans-serif; font-size: 18px; text-align: center; margin: 0 0 8px; }
+.bd-trace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.bd-trace-row { display: flex; align-items: center; justify-content: space-around; gap: 10px; min-height: 270px;
+  border-bottom: 2px dashed #c9d6e6; position: relative; }
+.bd-trace-row small { position: absolute; inset-inline-start: 0; top: 8px; font-family: Arial, sans-serif; font-size: 14px; color: var(--muted); }
+.bd-trace-glyph { font-size: 140px; line-height: 1.4; color: transparent; -webkit-text-stroke: 2px #9ca3af; }
+.bd-trace-glyph.model { color: #e5e7eb; -webkit-text-stroke: 2px #6b7280; }
+
+/* Letter card, landscape: the letter on the start side, its rows beside it. */
+.bd-card { font-family: "Board Naskh", serif; display: grid; grid-template-columns: 300px 1fr; gap: 28px;
+  align-items: center; min-height: 600px; }
+.bd-hero { display: grid; justify-items: center; align-content: center; }
+.bd-hero .bd-glyph { font-size: 220px; line-height: 1.25; color: #125942; }
+.bd-hero b { font-size: 38px; }
+.bd-card-rows { display: grid; gap: 14px; }
+.bd-sec { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; }
+.bd-sec h2 { margin: 0; font-family: Arial, sans-serif; font-size: 20px; color: #4b5563; text-align: start; }
+.bd-cells { display: flex; justify-content: flex-start; gap: 12px; flex-wrap: wrap; }
+.bd-cell { min-width: 150px; padding: 2px 12px 8px; border: 2px solid var(--line); border-radius: 18px; background: #fff;
+  display: grid; justify-items: center; }
+.bd-cell .bd-glyph { font-size: 64px; line-height: 1.45; }
+.bd-cell.big .bd-glyph { font-size: 76px; color: #1d4f91; }
+.bd-cell small { font-family: Arial, sans-serif; font-size: 15px; color: #4b5563; }
+.bd-hint { font-size: 22px; color: var(--muted); }
+
+/* Inside the dashboard: a panel that fills the page area below the
+   dashboard's own header, so the board and its tools are all on screen. */
+.bd.embedded { position: relative; inset: auto; z-index: auto; height: calc(100dvh - 210px); min-height: 540px;
+  border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.bd.embedded.presenting { position: fixed; inset: 0; height: auto; border: 0; border-radius: 0; z-index: 2147483000; }
+.bd.presenting { z-index: 2147483000; }
+.bd:fullscreen { width: 100vw; height: 100vh; }
+.bd.embedded .bd-side { width: 220px; }
+
+/* Narrow board: the side panel is a drawer over the page, which keeps the
+   full width. Compact board (phones): modes on their own row, tools in one
+   row that scrolls sideways. */
+.bd-body { position: relative; }
+.bd.narrow .bd-side { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 6; width: min(280px, 85%);
+  box-shadow: 0 10px 40px rgba(0,0,0,.18); }
+.bd-scrim { position: absolute; inset: 0; z-index: 5; background: rgba(17,24,39,.18); }
+.bd.compact .bd-bar { gap: 8px; }
+.bd.compact .bd-modes { order: 1; flex: 1; }
+.bd.compact .bd-modes button { flex: 1; }
+.bd.compact .bd-end { order: 2; margin: 0; }
+.bd.compact .bd-panel { order: 0; }
+.bd.compact .bd-tools { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.bd.compact .bd-tools > * { flex: none; }
+.bd.compact .bd-present { padding: 0; width: 44px; font-size: 20px; }
+.bd.compact .bd-modes button { padding: 0 6px; }
+.bd.compact .bd-stage { padding: 8px 4px; }
+
+/* Presenting: only the page and the drawing tools are on screen. */
+.bd.presenting .bd-back, .bd.presenting .bd-tool em { display: none; }
+@media (max-width: 1500px) {
+  .bd-tool em { display: none; }
+}
+
+@media (max-width: 640px) {
+  .bd.embedded { height: calc(100dvh - 150px); min-height: 480px; }
+}
+/* Panel tabs: mushaf, recitation, learner */
+.bd-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 3px; background: #f1f0f3; border-radius: 10px; }
+.bd-tabs button { border: 0; background: transparent; height: 32px; border-radius: 8px; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; }
+.bd-tabs button.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px #0001; }
+/* Presenting keeps the panel: every option stays at hand. */
+.bd.presenting .bd-side { width: 240px; }
+/* Zoom: type a percentage */
+.bd-zoom { display: inline-flex; align-items: center; gap: 1px; }
+.bd-zoom input { width: 42px; height: 30px; text-align: center; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 13px; background: #fff; }
+/* The sources line: only in downloaded pictures */
+.bd-credit { display: none; }
+.exporting .bd-credit { display: block; }
+.bd-sources { margin-top: 4px; }
+.bd-sources .bd-link { font-size: 12px; }
+/* Tafsir and translation of a verse */
+.bd-explain { position: sticky; bottom: 8px; z-index: 4; margin: 10px auto 0; max-width: 900px; max-height: 38vh; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px #0002; padding: 10px 14px; }
+.bd-explain header { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: -10px; background: #fff; padding: 4px 0; }
+.bd-explain header span { display: flex; gap: 6px; }
+.bd-explain header button, .bd-explain-open { border: 1px solid var(--line); background: #fff; border-radius: 8px; min-width: 32px; height: 30px; font: inherit; font-size: 13px; cursor: pointer; padding: 0 8px; }
+.bd-explain h3 { margin: 8px 0 2px; font-size: 13px; color: var(--muted); }
+.bd-explain p { margin: 0; font-size: 17px; line-height: 1.9; white-space: pre-line; }
+.bd-explain div[dir=ltr] p { font-size: 15px; line-height: 1.6; }
+.bd-explain-open { position: sticky; bottom: 8px; display: block; margin: 8px auto 0; z-index: 4; }
+/* Tajweed colours (the common Dar al-Maarifah scheme) */
+.bd-tajweed .tj-ham_wasl, .bd-tajweed .tj-slnt, .bd-tajweed .tj-laam_shamsiyah { color: #9a9a9a; }
+.bd-tajweed .tj-madda_normal { color: #537fff; }
+.bd-tajweed .tj-madda_permissible { color: #4050ff; }
+.bd-tajweed .tj-madda_necessary { color: #000ebc; }
+.bd-tajweed .tj-madda_obligatory { color: #2144c1; }
+.bd-tajweed .tj-qalaah, .bd-tajweed .tj-qalqalah { color: #dd0008; }
+.bd-tajweed .tj-ikhafa_shafawi { color: #d500b7; }
+.bd-tajweed .tj-ikhafa { color: #9400a8; }
+.bd-tajweed .tj-idgham_shafawi { color: #58b800; }
+.bd-tajweed .tj-iqlab { color: #26bffd; }
+.bd-tajweed .tj-idgham_ghunnah { color: #169777; }
+.bd-tajweed .tj-idgham_wo_ghunnah { color: #169200; }
+.bd-tajweed .tj-idgham_mutajanisayn, .bd-tajweed .tj-idgham_mutaqaribayn { color: #a1a1a1; }
+.bd-tajweed .tj-ghunnah { color: #ce9a21; }
+.bd-tajweed .tj-end { font-size: .8em; color: var(--muted); margin-inline: 4px; }
+.bd-tajweed .bd-verse { cursor: pointer; }
+.bd-bar .bd-zoom input { flex: none; width: 46px !important; min-width: 0; padding: 0 2px; }
+.bd-explain, .bd-explain-open { flex: none; }
+.bd-explain { width: min(900px, calc(100% - 24px)); }
+.bd-explain p { color: var(--ink, #1f2937); }
+/* A picture or PDF page under the drawing */
+.bd-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.bd-file { display: flex !important; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border: 1px dashed var(--line); border-radius: 8px; cursor: pointer; color: var(--ink) !important; font-size: 13px; background: #fff; }
+.bd-file:hover { border-color: #104f3b; }
+.bd-side form.bd-row input { flex: 1; min-width: 0; }
+.bd-side .bd-file input { display: none !important; }
+.bd-sheet:has(> .bd-bgimg) { background: #fff; }
+/* Sending the board to learners */
+.bd-send { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bd-checks { display: grid; gap: 4px; max-height: 220px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.bd-checks label { display: flex !important; align-items: center; gap: 8px; color: var(--ink) !important; font-size: 13px; }
+.bd-send-btn { height: 38px; border: 0; border-radius: 8px; background: #104f3b; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.bd-send-btn:disabled { opacity: .5; cursor: default; }
+.bd-side .bd-checks input[type=checkbox] { flex: none; width: 16px; height: 16px; margin: 0; padding: 0; accent-color: #104f3b; }
+.bd-side .bd-checks label { flex-direction: row; justify-content: flex-start; }
+.bd-side .bd-send-btn { background: #104f3b; color: #fff; border: 0; font-weight: 700; }
+.bd-side .bd-send-btn:hover:not(:disabled) { background: #0e4232; }
+/* Tafsir and translation beside the mushaf: half and half */
+.bd-split.on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); gap: 14px; align-items: start; }
+.bd-split-main { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.bd-split.on .bd-explain { position: sticky; top: 0; margin: 0; width: auto; max-width: none; max-height: calc(100vh - 140px); align-self: stretch; }
+.bd.presenting .bd-split.on .bd-explain { max-height: calc(100vh - 90px); }
+.bd-explain p { font-size: var(--ex, 22px); line-height: 2; }
+.bd-explain div[dir=ltr] p { font-size: calc(var(--ex, 22px) * .85); line-height: 1.7; }
+.bd-explain h3 { font-size: calc(var(--ex, 22px) * .6); }
+@media (max-width: 900px) { .bd-split.on { grid-template-columns: 1fr; } .bd-split.on .bd-explain { position: static; max-height: none; } }
+/* Board lines in the toolbar */
+.bd-bgs { display: flex; gap: 4px; padding: 3px; background: #f1f0f3; border-radius: 10px; }
+.bd-bgs button { border: 0; background: transparent; height: 30px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; }
+.bd-bgs button.on { background: #fff; color: #104f3b; font-weight: 700; box-shadow: 0 1px 3px #0001; }
+/* The verse playing, and verses as buttons with the pointer */
+.bd-verse.playing { background: #dcfce7; border-radius: 6px; }
+.tool-point .bd-word, .tool-point .bd-end-mark, .tool-point .bd-tajweed .bd-verse { cursor: pointer; }
+.tool-point .bd-word:hover { background: #ecfdf3; }
+.bd-split-main { overflow: hidden; }
+/* One page beside the tafsir: drawn larger, to fill the sheet. */
+.bd-split.on .bd-madani { zoom: 2.1; }
+/* A placed picture: moved and resized with the pointer. */
+.bd-bgimg.movable { pointer-events: auto; cursor: move; }
+.bd-placed { position: absolute; z-index: 0; user-select: none; touch-action: none; pointer-events: none; }
+.bd-placed img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.bd-placed.movable { pointer-events: auto; cursor: move; outline: 2px dashed transparent; outline-offset: 2px; transition: outline-color .15s; }
+.bd-placed.movable:hover, .bd-placed.movable:focus-visible { outline-color: #a65324aa; }
+.bd-placed-grip { position: absolute; width: 22px; height: 22px; inset-inline-end: -11px; bottom: -11px; border-radius: 50%; background: #104f3b; border: 3px solid #fff; box-shadow: 0 2px 6px #0004; cursor: nwse-resize; }
+[dir=rtl] .bd-placed-grip { cursor: nesw-resize; }
+.bd-sheet:has(> .bd-placed) { background: #fff; }
+/* Marks on words: warm copper for a highlight, clear teal for the verse
+   being recited, rounded and crisp. */
+.bd-word.hl { background: #e2eac8 !important; box-shadow: inset 0 -3px 0 #d7a226; border-radius: 6px; }
+.bd-word.playing, .bd-end-mark.playing, .bd-verse.playing { background: #d5f1ec !important; box-shadow: inset 0 0 0 1.5px #5cbfb0; color: #0b5249; border-radius: 6px; transition: background .2s, box-shadow .2s; }
+.bd-word.hl.playing { background: linear-gradient(#d5f1ec, #d5f1ec) !important; box-shadow: inset 0 -3px 0 #d7a226, inset 0 0 0 1.5px #5cbfb0; }
+.tool-point .bd-word:hover, .tool-highlight .bd-word:hover, .tool-hide .bd-word:hover { background: #f1f5e4; border-radius: 6px; }
+@keyframes bd-flash { 0% { background: #ecce8a; } 100% { background: transparent; } }
+/* Mushaf and tafsir side by side, with a divider to drag. */
+.bd-split.on { display: flex; gap: 0; align-items: stretch; }
+.bd-split.on > .bd-split-main { flex: 0 0 55%; min-width: 0; }
+.bd-split.on > .bd-explain { flex: 1 1 0; min-width: 260px; }
+.bd-divider { flex: none; width: 18px; margin: 0 4px; display: grid; place-items: center; cursor: col-resize; border-radius: 9px; color: #104f3b; touch-action: none; }
+.bd-divider span { display: grid; place-items: center; width: 18px; height: 54px; border-radius: 9px; background: #fff; border: 1px solid #d2dbd1; box-shadow: 0 2px 8px #0001; font-size: 12px; position: sticky; top: 40%; }
+.bd-divider:hover span, .bd-divider:focus-visible span { background: #104f3b; color: #fff; border-color: #104f3b; }
+@media (max-width: 900px) { .bd-split.on { flex-direction: column; } .bd-split.on > .bd-split-main { flex-basis: auto !important; } .bd-divider { display: none; } }
+/* A mushaf page in its frame: a gilded double border, as in print. */
+.bd-mpage { padding: 18px 22px 40px; border-radius: 10px; background: #fffdf6;
+  box-shadow: inset 0 0 0 2px #c9a25c, inset 0 0 0 6px #fffdf6, inset 0 0 0 7px #2f6f5e55, 0 8px 22px #0000000f; }
+.bd-mpage .bd-mnum { bottom: 10px; }
+.bd-mushaf:not(.bd-madani) { border-radius: 10px; background: #fffdf6; box-shadow: inset 0 0 0 2px #c9a25c, inset 0 0 0 6px #fffdf6, inset 0 0 0 7px #2f6f5e55; padding: 24px 28px; }
+/* The tajweed rules card. */
+.tool-rule .bd-word { cursor: help; }
+.tool-rule .bd-word:hover { background: #eef6ff; border-radius: 6px; }
+.bd-rulecard { position: sticky; bottom: 12px; margin: 12px auto 0; max-width: 560px; background: #fff; border: 1px solid #d2dbd1; border-radius: 16px; padding: 12px 16px; box-shadow: 0 12px 30px #0002; z-index: 5; animation: rc-in .25s ease; }
+.bd-rulecard header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e7ecd7; padding-bottom: 6px; margin-bottom: 8px; }
+.bd-rulecard header b { font-family: "Board Quran", serif; font-size: 26px; }
+.bd-rulecard header button { border: 0; background: none; font-size: 22px; cursor: pointer; }
+.bd-rule { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.bd-rule i { flex: none; width: 14px; height: 14px; border-radius: 4px; margin-top: 4px; }
+.bd-rule p { margin: 2px 0 0; color: #4b5563; font-size: 14px; line-height: 1.7; }
+@keyframes rc-in { from { opacity: 0; transform: translateY(8px); } }
+/* Board backgrounds, drawn like paper. */
+/* A ruled notebook: clear lines 64px apart, a header band, a red margin
+   on the right (the side Arabic starts from). */
+.bd-sheet.bg-lines {
+  background-color: #fffefb;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 92px), #f2a9a9 calc(100% - 92px), #f2a9a9 calc(100% - 90px), transparent calc(100% - 90px)),
+    linear-gradient(to bottom, #a9bfdb 0 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 64px;
+  background-repeat: no-repeat, repeat;
+  background-position: 0 0, 0 63px;
+}
+/* A handwriting copybook: rows 140px apart, each with a light top line,
+   a dashed middle line and a strong baseline. */
+.bd-sheet.bg-guide {
+  background-color: #fffefb;
+  background-image: linear-gradient(to bottom, #c8d6e8 0 1.5px, transparent 1.5px), linear-gradient(to bottom, #5f82b0 0 2.5px, transparent 2.5px);
+  background-size: 100% 140px, 100% 140px;
+  background-position: 0 24px, 0 104px;
+}
+.bd-sheet.bg-guide::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #b3c3d8 0 10px, transparent 10px 18px);
+  -webkit-mask: repeating-linear-gradient(to bottom, transparent 0 64px, #000 64px 65.5px, transparent 65.5px 140px);
+  mask: repeating-linear-gradient(to bottom, transparent 0 64px, #000 64px 65.5px, transparent 65.5px 140px);
+}
+/* Squared paper: a stronger line every five squares. */
+.bd-sheet.bg-grid {
+  background-color: #fffefb;
+  background-image:
+    linear-gradient(#c3d0e0 1px, transparent 1px), linear-gradient(90deg, #c3d0e0 1px, transparent 1px),
+    linear-gradient(#e6ecf3 1px, transparent 1px), linear-gradient(90deg, #e6ecf3 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+}
+/* The selected picture: a frame and eight handles (corners keep its shape). */
+.bd-placed.picked { outline: 2px solid #104f3b; outline-offset: 0; }
+.bd-placed .bd-placed-grip { display: none; }
+.bd-handle { position: absolute; width: 16px; height: 16px; background: #fff; border: 2.5px solid #104f3b; border-radius: 4px; box-shadow: 0 1px 4px #0003; z-index: 2; touch-action: none; }
+.bd-handle.h-nw { left: -9px; top: -9px; cursor: nwse-resize; }
+.bd-handle.h-se { right: -9px; bottom: -9px; cursor: nwse-resize; }
+.bd-handle.h-ne { right: -9px; top: -9px; cursor: nesw-resize; }
+.bd-handle.h-sw { left: -9px; bottom: -9px; cursor: nesw-resize; }
+.bd-handle.h-n { left: calc(50% - 8px); top: -9px; cursor: ns-resize; border-radius: 50%; }
+.bd-handle.h-s { left: calc(50% - 8px); bottom: -9px; cursor: ns-resize; border-radius: 50%; }
+.bd-handle.h-e { right: -9px; top: calc(50% - 8px); cursor: ew-resize; border-radius: 50%; }
+.bd-handle.h-w { left: -9px; top: calc(50% - 8px); cursor: ew-resize; border-radius: 50%; }

@@ -1,0 +1,51 @@
+import { blank, fresh } from "./schema.ts";
+export const examples = [
+  [
+    "البيت والمدرسة",
+    "Everyday Arabic",
+    "A1",
+    ["House", "بَيْت", "Places"],
+    ["Book", "كِتَاب", "Objects"],
+    ["School", "مَدْرَسَة", "Places"],
+    ["Desk", "مَكْتَب", "Objects"],
+    ["Door", "بَاب", "Objects"],
+  ],
+  [
+    "أَسْمَاءٌ وَأَفْعَالٌ",
+    "Grammar",
+    "A1",
+    ["He reads", "يَقْرَأُ", "فعل"],
+    ["Teacher", "مُعَلِّم", "اسم"],
+    ["He writes", "يَكْتُبُ", "فعل"],
+    ["Student", "طَالِب", "اسم"],
+  ],
+  [
+    "جُمَلِي الأُولَى",
+    "Speaking",
+    "A2",
+    ["I love Arabic", "أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ", "Personal"],
+    ["This is my book", "هَذَا كِتَابِي", "Personal"],
+    ["Where is the school?", "أَيْنَ الْمَدْرَسَةُ؟", "Questions"],
+  ],
+  [
+    "حُرُوفُ الْمَدِّ",
+    "Tajweed",
+    "A1",
+    ["حَرْف المَدّ في قَالَ", "ا", "فتحة"],
+    ["حَرْف المَدّ في يَقُولُ", "و", "ضمة"],
+    ["حَرْف المَدّ في قِيلَ", "ي", "كسرة"],
+  ],
+].map(([title, subject, level, ...rows]: any[]) => ({
+  ...blank(),
+  title,
+  subject,
+  level,
+  visibility: "Public",
+  questions: rows.map(([prompt, answer, group]) => ({
+    ...fresh(),
+    prompt,
+    answer,
+    group,
+    hint: group,
+  })),
+}));

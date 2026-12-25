@@ -1,0 +1,3244 @@
+{
+  "pages": {
+    "home": {
+      "cls": "page active",
+      "layers": [
+        "home-0",
+        "home-1",
+        "home-2",
+        "home-3",
+        "home-4",
+        "home-5",
+        "home-6"
+      ]
+    },
+    "about": {
+      "cls": "page about-page",
+      "layers": [
+        "about-0",
+        "about-1",
+        "about-2",
+        "about-3",
+        "about-4"
+      ]
+    },
+    "programs": {
+      "cls": "page courses-page",
+      "layers": [
+        "programs-0",
+        "programs-intro",
+        "programs-1",
+        "programs-2",
+        "programs-faq",
+        "programs-3"
+      ]
+    },
+    "arabic": {
+      "cls": "page courses-page arabic-page",
+      "layers": [
+        "arabic-0",
+        "arabic-intro",
+        "arabic-who",
+        "arabic-1",
+        "arabic-8",
+        "arabic-9",
+        "arabic-3",
+        "arabic-steps",
+        "arabic-faq",
+        "arabic-7"
+      ]
+    },
+    "quran": {
+      "cls": "page ala-unified",
+      "layers": [
+        "quran-0",
+        "quran-intro",
+        "quran-who",
+        "quran-1",
+        "quran-2",
+        "quran-faq",
+        "quran-3"
+      ]
+    },
+    "tajweed": {
+      "cls": "page ala-unified",
+      "layers": [
+        "tajweed-0",
+        "tajweed-intro",
+        "tajweed-who",
+        "tajweed-learn",
+        "tajweed-1",
+        "tajweed-steps",
+        "tajweed-faq",
+        "tajweed-2"
+      ]
+    },
+    "attakallum-kids": {
+      "cls": "page courses-page q9-page kids11-page",
+      "layers": [
+        "attakallum-kids-0",
+        "attakallum-kids-1",
+        "attakallum-kids-2",
+        "attakallum-kids-3",
+        "attakallum-kids-4"
+      ]
+    },
+    "arabic-teens": {
+      "cls": "page courses-page q9-page kids11-page teens12-page",
+      "layers": [
+        "arabic-teens-0",
+        "arabic-teens-1",
+        "arabic-teens-2",
+        "arabic-teens-3",
+        "arabic-teens-4"
+      ]
+    },
+    "arabic-adults": {
+      "cls": "page courses-page q9-page kids11-page teens12-page adults13-page",
+      "layers": [
+        "arabic-adults-0",
+        "arabic-adults-1",
+        "arabic-adults-2",
+        "arabic-adults-3",
+        "arabic-adults-4"
+      ]
+    },
+    "islamic": {
+      "cls": "page courses-page q9-page i10-page",
+      "layers": [
+        "islamic-0",
+        "islamic-intro",
+        "islamic-who",
+        "islamic-1",
+        "islamic-2",
+        "islamic-3",
+        "islamic-steps",
+        "islamic-faq",
+        "islamic-4"
+      ]
+    },
+    "quran-tajweed": {
+      "cls": "page courses-page q9-page ala-unified",
+      "layers": [
+        "quran-tajweed-0",
+        "quran-tajweed-1",
+        "quran-tajweed-2",
+        "quran-tajweed-3",
+        "quran-tajweed-4",
+        "quran-tajweed-5",
+        "quran-tajweed-6"
+      ]
+    },
+    "pricing": {
+      "cls": "page v7-page v7-pricing",
+      "layers": [
+        "pricing-0",
+        "pricing-1",
+        "pricing-2",
+        "pricing-3",
+        "pricing-4",
+        "pricing-5"
+      ]
+    },
+    "faq": {
+      "cls": "page",
+      "layers": [
+        "faq-0",
+        "faq-1"
+      ]
+    },
+    "contact": {
+      "cls": "page v7-page",
+      "layers": [
+        "contact-0",
+        "contact-1",
+        "contact-2",
+        "contact-3",
+        "contact-4"
+      ]
+    },
+    "methodology": {
+      "cls": "page",
+      "layers": [
+        "methodology-0",
+        "methodology-1",
+        "methodology-2",
+        "methodology-3"
+      ]
+    },
+    "blog": {
+      "cls": "page",
+      "layers": [
+        "blog-0",
+        "blog-1",
+        "blog-2"
+      ]
+    },
+    "policies": {
+      "cls": "page",
+      "layers": [
+        "policies-0",
+        "policies-1"
+      ]
+    },
+    "placement": {
+      "cls": "page",
+      "layers": [
+        "placement-0",
+        "placement-1"
+      ]
+    },
+    "book-class": {
+      "cls": "page",
+      "layers": [
+        "book-class-0",
+        "book-class-1",
+        "book-class-2"
+      ]
+    },
+    "bookstore": {
+      "cls": "page",
+      "layers": [
+        "bookstore-0",
+        "bookstore-1"
+      ]
+    },
+    "quranic-arabic": {
+      "cls": "page",
+      "layers": [
+        "quranic-arabic-0",
+        "quranic-arabic-1",
+        "quranic-arabic-2"
+      ]
+    },
+    "layout": {
+      "cls": "",
+      "layers": [
+        "top",
+        "header",
+        "footer"
+      ]
+    },
+    "courses": {
+      "cls": "page",
+      "layers": [
+        "courses-0",
+        "courses-1"
+      ]
+    },
+    "signup": {
+      "cls": "page",
+      "layers": [
+        "signup-0",
+        "signup-1"
+      ]
+    }
+  },
+  "templates": {
+    "home-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› UMA Academy",
+        "UMA Academy",
+        "Learn Arabic, the Qur’an and",
+        "Islamic Studies",
+        "Live, interactive online classes with qualified male and female teachers for learners of all ages.",
+        "Take the Placement Test →",
+        "Explore Our Courses"
+      ],
+      "links": [
+        "/",
+        "/placement",
+        "/programs"
+      ],
+      "images": [
+        "/v18/1.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "UMA Academy"
+    },
+    "home-1": {
+      "html": "<div class=\"ref-section ala-about-compact\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p><a class=\"btn secondary\" href=\"__L0__\">__T2__</a></div></div></div>",
+      "texts": [
+        "About UMA Academy",
+        "We help non-native speakers learn Arabic, read the Qur’an and understand Islamic studies through structured live lessons, personal guidance and flexible learning plans.",
+        "Discover our academy →"
+      ],
+      "links": [
+        "/about"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "About UMA Academy"
+    },
+    "home-2": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-grid cols4\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T2__</h3><p>__T3__</p><a class=\"btn secondary\" href=\"__L0__\">__T4__</a></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p><a class=\"btn secondary\" href=\"__L1__\">__T7__</a></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T8__</h3><p>__T9__</p><a class=\"btn secondary\" href=\"__L2__\">__T10__</a></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p><a class=\"btn secondary\" href=\"__L3__\">__T13__</a></div></article></div></div>",
+      "texts": [
+        "Our Programs",
+        "Comprehensive programs to learn Arabic, the Qur’an and Islamic knowledge.",
+        "Arabic Language",
+        "Learn Arabic step by step and use it in real life.",
+        "Explore program →",
+        "Islamic Studies",
+        "Faith, Seerah, worship and values.",
+        "Explore program →",
+        "Qur’anic Arabic",
+        "Understand the language of the Qur’an through vocabulary and grammar.",
+        "Explore program →",
+        "Qur’an & Tajweed",
+        "Recitation, memorization and proper Tajweed.",
+        "Explore program →"
+      ],
+      "links": [
+        "/arabic",
+        "/islamic",
+        "/quranic-arabic",
+        "/quran-tajweed"
+      ],
+      "images": [
+        "/v18/2.webp",
+        "/v18/5.webp",
+        "/v18/3.webp",
+        "/v18/4.webp"
+      ],
+      "alts": [
+        "Arabic Language",
+        "Islamic Studies",
+        "Arabic of the Qur’an",
+        "Qur’an & Tajweed"
+      ],
+      "label": "Our Programs"
+    },
+    "home-3": {
+      "html": "<div class=\"ref-benefits\"><div class=\"wrap\"><div><svg aria-hidden=\"true\" class=\"line-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" viewbox=\"0 0 24 24\"><circle cx=\"9\" cy=\"7\" r=\"3\"></circle><circle cx=\"19\" cy=\"8\" r=\"3\"></circle><path d=\"M2 21v-3a7 7 0 0 1 14 0v3M16 14a6 6 0 0 1 8 6\"></path></svg><strong>__T0__<br/>__T1__</strong></div><div><svg aria-hidden=\"true\" class=\"line-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" viewbox=\"0 0 24 24\"><circle cx=\"12\" cy=\"6\" r=\"4\"></circle><path d=\"M4 22v-4a8 8 0 0 1 16 0v4M2 22h20\"></path></svg><strong>__T2__<br/>__T3__</strong></div><div><svg aria-hidden=\"true\" class=\"line-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" viewbox=\"0 0 24 24\"><path d=\"m12 2 11 6-11 6L1 8Zm-11 11 11 6 11-6M1 18l11 6 11-6\"></path></svg><strong>__T4__<br/>__T5__</strong></div><div><svg aria-hidden=\"true\" class=\"line-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" viewbox=\"0 0 24 24\"><rect height=\"17\" rx=\"3\" width=\"20\" x=\"2\" y=\"5\"></rect><path d=\"M2 10h20M7 2v6M17 2v6\"></path></svg><strong>__T6__<br/>__T7__</strong></div></div></div>",
+      "texts": [
+        "One-to-one",
+        "& Small Groups",
+        "Male & Female",
+        "Teachers",
+        "Structured",
+        "Step-by-Step Learning",
+        "Flexible",
+        "Scheduling"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "One-to-one &"
+    },
+    "home-4": {
+      "html": "<div class=\"ref-section\"><div class=\"wrap ref-options\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"ref-option\" href=\"__L0__\"><svg aria-hidden=\"true\" class=\"line-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" viewbox=\"0 0 24 24\"><circle cx=\"12\" cy=\"6\" r=\"4\"></circle><path d=\"M4 22v-4a8 8 0 0 1 16 0v4M2 22h20\"></path></svg><div><h3>__T2__</h3><p>__T3__</p></div><span>›</span></a><a class=\"ref-option\" href=\"__L1__\"><svg aria-hidden=\"true\" class=\"line-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" viewbox=\"0 0 24 24\"><circle cx=\"9\" cy=\"7\" r=\"3\"></circle><circle cx=\"19\" cy=\"8\" r=\"3\"></circle><path d=\"M2 21v-3a7 7 0 0 1 14 0v3M16 14a6 6 0 0 1 8 6\"></path></svg><div><h3>__T4__</h3><p>__T5__</p></div><span>›</span></a></div></div>",
+      "texts": [
+        "Flexible Learning Options",
+        "Choose the learning format that fits your time, goals and learning style.",
+        "Private Classes",
+        "Personalized attention and guidance.",
+        "Small Group Classes",
+        "Learn with a small group of peers."
+      ],
+      "links": [
+        "/pricing",
+        "/pricing"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Flexible Learning Options"
+    },
+    "home-5": {
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L0__\">__T8__</a></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L1__\">__T9__</a></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p><a class=\"btn secondary small\" target=\"_blank\" rel=\"noopener\" href=\"__L2__\">__T10__</a></article></div></div></div>",
+      "texts": [
+        "Your Learning Journey",
+        "Three simple steps to get started.",
+        "Create your account",
+        "One free account for your courses, live classes, books and progress.",
+        "Choose your course",
+        "Join a course from the catalogue, or request a free placement test and we suggest the right level.",
+        "Study in your platform",
+        "Lessons, live classes in your schedule, quizzes and your books — all in one place.",
+        "Create an account →",
+        "Browse courses →",
+        "Sign in →"
+      ],
+      "links": [
+        "/signup",
+        "/library/courses",
+        "/login"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Your Learning Journey"
+    },
+    "home-6": {
+      "html": "<div class=\"ref-section\"><div class=\"wrap\"><div class=\"ref-cta\"><img alt=\"__A0__\" class=\"\" loading=\"lazy\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div></div>",
+      "texts": [
+        "Ready to Start Your Learning Journey?",
+        "Join UMA Academy and learn Arabic, the Qur’an and Islamic studies online.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement"
+      ],
+      "images": [
+        "/v18/6.webp"
+      ],
+      "alts": [
+        "Decorative mosque architecture"
+      ],
+      "label": "Ready to Start Your Learning Journey?"
+    },
+    "about-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› About Us",
+        "About Us",
+        "Meet",
+        "UMA Academy",
+        "A specialized online academy for non-native speakers to learn Arabic, the Qur’an and Islamic Studies.",
+        "Take the Placement Test →",
+        "View pricing"
+      ],
+      "links": [
+        "/",
+        "/placement",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/7.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "About Us"
+    },
+    "about-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols2\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p><a class=\"btn secondary\" href=\"__L0__\">__T3__</a></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T4__</h3><p>__T5__</p><a class=\"btn secondary\" href=\"__L1__\">__T6__</a></div></article></div></div>",
+      "texts": [
+        "Who We Are",
+        "Live & interactive learning",
+        "Structured teaching with male and female teachers.",
+        "Explore program →",
+        "Personalized learning",
+        "We assess your level, set clear goals and track progress.",
+        "Explore program →"
+      ],
+      "links": [
+        "/methodology",
+        "/placement"
+      ],
+      "images": [
+        "/v18/8.webp"
+      ],
+      "alts": [
+        "Learning space"
+      ],
+      "label": "Who We Are"
+    },
+    "about-2": {
+      "html": "<div class=\"about-section\"><div class=\"wrap about-mission\"><article><svg aria-hidden=\"true\" class=\"about-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"24\"></circle><circle cx=\"32\" cy=\"32\" r=\"15\"></circle><circle cx=\"32\" cy=\"32\" r=\"6\"></circle><path d=\"M32 32 53 11m-7 0h8v8\"></path></svg><div><h2>__T0__</h2><p>__T1__</p></div></article><article><svg aria-hidden=\"true\" class=\"about-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 64 64\"><path d=\"M11 19h12l6 11m6 0 6-11h12l6 23M5 42l6-23m18 13h6\"></path><circle cx=\"17\" cy=\"43\" r=\"13\"></circle><circle cx=\"47\" cy=\"43\" r=\"13\"></circle></svg><div><h2>__T2__</h2><p>__T3__</p></div></article></div></div>",
+      "texts": [
+        "Our Mission",
+        "To make the Arabic language, the Qur’an, and the teachings of Islam accessible, engaging, and effective for non-native speakers around the world.",
+        "Our Vision",
+        "To be a leading global online academy, known for high-quality Arabic and Islamic education that builds language proficiency, faith, and a deeper connection with the Qur’an."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Our Mission"
+    },
+    "about-3": {
+      "html": "<div class=\"about-section about-values\"><div class=\"wrap\"><div class=\"ref-heading\"><h2>__T0__</h2></div><div class=\"about-four\"><article><svg aria-hidden=\"true\" class=\"about-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 64 64\"><path d=\"M32 16C23 8 10 11 6 13v38c10-4 18-3 26 3 8-6 16-7 26-3V13c-4-2-17-5-26 3Z M32 16v38\"></path></svg><h3>__T1__</h3><p>__T2__</p></article><article><svg aria-hidden=\"true\" class=\"about-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 64 64\"><circle cx=\"32\" cy=\"24\" r=\"19\"></circle><path d=\"m22 24 7 7 13-15M20 40 13 57l12-4 7 7 7-7 12 4-7-17\"></path></svg><h3>__T3__</h3><p>__T4__</p></article><article><svg aria-hidden=\"true\" class=\"about-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 64 64\"><circle cx=\"32\" cy=\"17\" r=\"9\"></circle><circle cx=\"10\" cy=\"25\" r=\"6\"></circle><circle cx=\"54\" cy=\"25\" r=\"6\"></circle><path d=\"M17 53V43a15 15 0 0 1 30 0v10M3 48v-6a9 9 0 0 1 13-8m45 14v-6a9 9 0 0 0-13-8\"></path></svg><h3>__T5__</h3><p>__T6__</p></article><article><svg aria-hidden=\"true\" class=\"about-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 64 64\"><path d=\"M31 58V31C30 16 40 7 57 6c0 19-9 29-26 29M31 43C13 44 6 33 5 20c16-1 26 5 26 23\"></path></svg><h3>__T7__</h3><p>__T8__</p></article></div></div></div>",
+      "texts": [
+        "Our Values",
+        "Authenticity",
+        "Rooted in the Qur’an and reliable Islamic sources.",
+        "Quality",
+        "Qualified teachers and proven methods.",
+        "Care",
+        "A supportive and respectful learning environment.",
+        "Growth",
+        "Helping students progress with confidence and purpose."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Our Values"
+    },
+    "about-4": {
+      "html": "<div class=\"about-why\"><div class=\"about-why-photo\"><img alt=\"__A0__\" src=\"__I0__\"/></div><div class=\"about-why-copy\"><h2>__T0__<br/><span class=\"accent\">__T1__</span></h2><ul><li><span aria-hidden=\"true\">✓</span>__T2__</li><li><span aria-hidden=\"true\">✓</span>__T3__</li><li><span aria-hidden=\"true\">✓</span>__T4__</li><li><span aria-hidden=\"true\">✓</span>__T5__</li><li><span aria-hidden=\"true\">✓</span>__T6__</li><li><span aria-hidden=\"true\">✓</span>__T7__</li></ul></div></div>",
+      "texts": [
+        "Why Choose",
+        "UMA Academy?",
+        "Specialized in Arabic, the Qur’an, and Islamic studies",
+        "For all ages and levels (Kids, Teens, and Adults)",
+        "One-to-one and small group classes",
+        "Qualified male and female teachers",
+        "Structured, step-by-step curriculum",
+        "Flexible scheduling to fit your time zone"
+      ],
+      "links": [],
+      "images": [
+        "/v18/9.webp"
+      ],
+      "alts": [
+        "online classroom with a teacher and learners in a video call"
+      ],
+      "label": "Why Choose"
+    },
+    "programs-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› Our Programs",
+        "Program details",
+        "Learn what you need",
+        "through the right program",
+        "UMA Academy offers a complete range of programs that help students of all ages and backgrounds learn Arabic, read the Qur’an, improve their recitation with Tajweed and study the Islamic sciences in a clear, organised way.",
+        "Take the Placement Test →",
+        "View pricing"
+      ],
+      "ar": [
+        "الرئيسية",
+        "‹ برامجنا",
+        "تفاصيل البرامج",
+        "تعلّم ما تحتاج إليه",
+        "من خلال البرنامج المناسب",
+        "تقدّم UMA Academy مجموعة متكاملة من البرامج التعليمية لمساعدة الطلاب من مختلف الأعمار والخلفيات على تعلّم اللغة العربية، وقراءة القرآن الكريم، وتحسين التلاوة بالتجويد، ودراسة العلوم الإسلامية بطريقة واضحة ومنظمة.",
+        "اطلب تحديد المستوى ←",
+        "عرض الأسعار"
+      ],
+      "links": [
+        "/",
+        "/placement",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/10.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "Our Programs"
+    },
+    "programs-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-programs\"><article class=\"ala-program\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-program-body\"><span class=\"ala-program-tag\">__T2__</span><h3>__T3__</h3><p>__T4__</p><p class=\"ala-program-fit\"><strong>__T5__</strong> __T6__</p><p class=\"ala-program-fit\"><strong>__T7__</strong> __T8__</p><a class=\"btn secondary\" href=\"__L0__\">__T9__</a></div></article><article class=\"ala-program\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-program-body\"><span class=\"ala-program-tag\">__T10__</span><h3>__T11__</h3><p>__T12__</p><p class=\"ala-program-fit\"><strong>__T13__</strong> __T14__</p><p class=\"ala-program-fit\"><strong>__T15__</strong> __T16__</p><a class=\"btn secondary\" href=\"__L1__\">__T17__</a></div></article><article class=\"ala-program\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-program-body\"><span class=\"ala-program-tag\">__T18__</span><h3>__T19__</h3><p>__T20__</p><p class=\"ala-program-fit\"><strong>__T21__</strong> __T22__</p><p class=\"ala-program-fit\"><strong>__T23__</strong> __T24__</p><a class=\"btn secondary\" href=\"__L2__\">__T25__</a></div></article><article class=\"ala-program\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-program-body\"><span class=\"ala-program-tag\">__T26__</span><h3>__T27__</h3><p>__T28__</p><p class=\"ala-program-fit\"><strong>__T29__</strong> __T30__</p><p class=\"ala-program-fit\"><strong>__T31__</strong> __T32__</p><a class=\"btn secondary\" href=\"__L3__\">__T33__</a></div></article><article class=\"ala-program\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-program-body\"><span class=\"ala-program-tag\">__T34__</span><h3>__T35__</h3><p>__T36__</p><a class=\"btn secondary\" href=\"__L4__\">__T37__</a></div></article></div></div>",
+      "texts": [
+        "The academy’s programs",
+        "Choose the right program for your learning journey",
+        "Program one",
+        "Arabic Language Program",
+        "A graded path for non-native speakers that starts with the letters and sounds and grows into conversation, reading, writing and practical grammar.",
+        "Suitable for:",
+        "children, teens and adults, from complete beginners to those who want to improve their skills.",
+        "The student learns:",
+        "the letters, vocabulary, conversation, reading, writing and simple grammar.",
+        "Explore program →",
+        "Program two",
+        "Qur’an Reading Program",
+        "A graded program that starts with the letters and short vowels, then moves on to building words and reading verses more fluently.",
+        "Suitable for:",
+        "children and adults, new Muslims, and anyone who cannot read Arabic or reads it with difficulty.",
+        "The student learns:",
+        "the letters and short vowels, long vowels, sukun and shaddah, building words, the signs of the mushaf, and reading verses and short surahs.",
+        "Explore program →",
+        "Program three",
+        "Tajweed Program",
+        "A practical program for those who can read the Qur’an and want to correct their recitation, improve their pronunciation and apply the rules of Tajweed correctly.",
+        "Suitable for:",
+        "children and adults who can read, those who memorise the Qur’an, and anyone who wants to improve their recitation and study advanced rules.",
+        "The student learns:",
+        "the rules of nun and mim, the long vowels, the articulation points and qualities of the letters, heavy and light letters, stopping and starting, and practical application.",
+        "Explore program →",
+        "Program four · Choose the field you want to study",
+        "Islamic Studies Program",
+        "A flexible program that lets you study creed, fiqh and worship, the Prophet’s biography or hadith, according to your interests and needs.",
+        "Suitable for:",
+        "children, teens and adults, new Muslims, and anyone who wants to study a particular Islamic subject.",
+        "Highlights:",
+        "flexible tracks, a plan that suits the student’s age and level, clear explanations, practical application and live classes with the teacher.",
+        "Explore program →",
+        "Program five",
+        "Qur’anic Arabic Program",
+        "Understand the language of the Qur’an through vocabulary and grammar.",
+        "Explore program →"
+      ],
+      "ar": [
+        "برامج الأكاديمية",
+        "اختر البرنامج المناسب لرحلتك التعليمية",
+        "البرنامج الأول",
+        "برنامج اللغة العربية",
+        "مسار متدرج لغير الناطقين بالعربية، يبدأ بالحروف والأصوات، ويتطور إلى المحادثة والقراءة والكتابة والقواعد العملية.",
+        "يناسب:",
+        "الأطفال والمراهقين والكبار، من المبتدئين إلى من يرغبون في تحسين مهاراتهم.",
+        "يتعلّم الطالب:",
+        "الحروف، المفردات، المحادثة، القراءة، الكتابة، والقواعد المبسطة.",
+        "استكشف البرنامج ←",
+        "البرنامج الثاني",
+        "برنامج قراءة القرآن الكريم",
+        "برنامج متدرج يبدأ بالحروف والحركات، ثم ينتقل إلى بناء الكلمات وقراءة الآيات بطلاقة أكبر.",
+        "يناسب:",
+        "الأطفال والكبار، المسلمين الجدد، ومن لا يقرأ العربية أو يقرأ بصعوبة.",
+        "يتعلّم الطالب:",
+        "الحروف والحركات، المدود والسكون والشدة، بناء الكلمات، علامات المصحف، وقراءة الآيات والسور القصيرة.",
+        "استكشف البرنامج ←",
+        "البرنامج الثالث",
+        "برنامج التجويد",
+        "برنامج عملي لمن يستطيع قراءة القرآن ويريد تصحيح التلاوة، وتحسين النطق، وتطبيق أحكام التجويد بصورة صحيحة.",
+        "يناسب:",
+        "الأطفال والكبار القادرين على القراءة، وحفظة القرآن، ومن يرغبون في تطوير التلاوة ودراسة الأحكام المتقدمة.",
+        "يتعلّم الطالب:",
+        "أحكام النون والميم، المدود، مخارج الحروف وصفاتها، التفخيم والترقيق، الوقف والابتداء، والتطبيق العملي.",
+        "استكشف البرنامج ←",
+        "البرنامج الرابع · اختر المجال الذي ترغب في دراسته",
+        "برنامج الدراسات الإسلامية",
+        "برنامج مرن يتيح لك دراسة العقيدة، أو الفقه والعبادات، أو السيرة النبوية، أو الحديث، وفق اهتماماتك واحتياجاتك.",
+        "يناسب:",
+        "الأطفال والمراهقين والكبار، والمسلمين الجدد، ومن يرغبون في دراسة موضوع إسلامي محدد.",
+        "أبرز المزايا:",
+        "مسارات مرنة، خطة تناسب العمر والمستوى، شرح واضح، تطبيق عملي، وحصص مباشرة مع المعلم.",
+        "استكشف البرنامج ←",
+        "البرنامج الخامس",
+        "برنامج عربية القرآن",
+        "افهم لغة القرآن من خلال المفردات والقواعد.",
+        "استكشف البرنامج ←"
+      ],
+      "links": [
+        "/arabic",
+        "/quran",
+        "/tajweed",
+        "/islamic",
+        "/quranic-arabic"
+      ],
+      "images": [
+        "/v18/2.webp",
+        "/v18/23.webp",
+        "/v18/29.webp",
+        "/v18/5.webp",
+        "/v18/3.webp"
+      ],
+      "alts": [
+        "Arabic Language program",
+        "Qur’an reading program",
+        "Tajweed program",
+        "Islamic Studies program",
+        "Qur’anic Arabic program"
+      ],
+      "label": "Our Programs"
+    },
+    "programs-2": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"wrap ala-strip\"><div><span class=\"ala-mark\">▣</span><strong>__T1__</strong></div><div><span class=\"ala-mark\">◎</span><strong>__T2__</strong></div><div><span class=\"ala-mark\">▤</span><strong>__T3__</strong></div><div><span class=\"ala-mark\">↗</span><strong>__T4__</strong></div><div><span class=\"ala-mark\">▦</span><strong>__T5__</strong></div></div></div>",
+      "texts": [
+        "Program Highlights",
+        "Live & interactive classes",
+        "Male & female teachers",
+        "Structured learning",
+        "Progress tracking",
+        "Flexible scheduling"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Program Highlights"
+    },
+    "programs-3": {
+      "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Start Your Learning Journey Today",
+        "Find the right program with a trial lesson.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Start Your Learning Journey Today"
+    },
+    "arabic-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› Arabic Language",
+        "Program one",
+        "Arabic Language",
+        "Program",
+        "Live online classes for non-native speakers that help children and adults develop listening, speaking, reading and writing, with specialist teachers and a graded path suited to each student's level.",
+        "Book a free placement test →",
+        "View pricing"
+      ],
+      "links": [
+        "/",
+        "/placement",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/11.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "Arabic Language",
+      "ar": [
+        "الرئيسية",
+        "‹ اللغة العربية",
+        "البرنامج الأول",
+        "اللغة العربية",
+        "للناطقين بغيرها",
+        "حصص مباشرة أونلاين للناطقين بغير العربية، تساعد الأطفال والكبار على تطوير مهارات الاستماع والتحدث والقراءة والكتابة، مع معلمين متخصصين ومسار تعليمي متدرج يناسب مستوى كل طالب.",
+        "احجز اختبار تحديد المستوى مجانًا ←",
+        "عرض الأسعار"
+      ]
+    },
+    "arabic-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols4\"><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article></div></div>",
+      "texts": [
+        "The four skills in one program",
+        "Listening",
+        "Understand words, sentences, instructions and conversations suited to the student's level.",
+        "Speaking",
+        "Use vocabulary and sentence structures to express yourself.",
+        "Reading",
+        "Move from recognising letters and sounds to reading words, sentences and texts fluently and with understanding.",
+        "Writing",
+        "Learn to write letters and words, then build correct, well-organised sentences and paragraphs."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Four Language Skills in One Program"
+    },
+    "arabic-2": {
+      "html": "<div class=\"wrap course-overlap\"><div class=\"course-benefits arabic-benefits\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m3 11 21-9 21 9-21 9zM10 15v13c8 7 20 7 28 0V15M44 12v18\"></path></svg><div><strong>__T0__</strong><small>__T1__</small></div></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><circle cx=\"24\" cy=\"12\" r=\"7\"></circle><circle cx=\"8\" cy=\"16\" r=\"5\"></circle><circle cx=\"40\" cy=\"16\" r=\"5\"></circle><path d=\"M12 41V31a12 12 0 0 1 24 0v10M2 38v-9a8 8 0 0 1 9-8M46 38v-9a8 8 0 0 0-9-8\"></path></svg><div><strong>__T2__</strong><small>__T3__</small></div></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"28\" rx=\"2\" width=\"38\" x=\"5\" y=\"5\"></rect><path d=\"M5 33 1 40h46l-4-7\"></path></svg><div><strong>__T4__</strong><small>__T5__</small></div></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m24 2 7 5 8 1 2 8 5 8-5 7-2 9-8 1-7 5-7-5-8-1-2-9-5-7 5-8 2-8 8-1zM14 24l7 7 14-14\"></path></svg><div><strong>__T6__</strong><small>__T7__</small></div></div></div></div>",
+      "texts": [
+        "Structured Curriculum",
+        "Step-by-step for real progress",
+        "All Ages & Levels",
+        "Kids, Teens, and Adults",
+        "Live Online Classes",
+        "Interactive and engaging",
+        "Qualified Teachers",
+        "Experienced and caring"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Structured Curriculum"
+    },
+    "arabic-3": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"course-grid\"><article class=\"course-card arabic-card\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div class=\"course-card-copy\"><div class=\"arabic-card-head\"><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><circle cx=\"24\" cy=\"12\" r=\"7\"></circle><circle cx=\"8\" cy=\"16\" r=\"5\"></circle><circle cx=\"40\" cy=\"16\" r=\"5\"></circle><path d=\"M12 41V31a12 12 0 0 1 24 0v10M2 38v-9a8 8 0 0 1 9-8M46 38v-9a8 8 0 0 0-9-8\"></path></svg><h3>__T1__<small>__T2__</small></h3></div><p>__T3__</p><a class=\"btn secondary\" href=\"__L0__\" style=\"margin:0 auto 10px\">__T4__</a><details><summary>__T5__</summary><p>__T6__</p><p><a class=\"btn secondary\" href=\"__L1__\">__T7__</a></p><a class=\"btn\" href=\"__L2__\">__T8__</a></details></div></article><article class=\"course-card arabic-card\"><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/><div class=\"course-card-copy\"><div class=\"arabic-card-head\"><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m3 11 21-9 21 9-21 9zM10 15v13c8 7 20 7 28 0V15M44 12v18\"></path></svg><h3>__T9__<small>__T10__</small></h3></div><p>__T11__</p><a class=\"btn secondary\" href=\"__L3__\" style=\"margin:auto auto 0\">__T12__</a></div></article><article class=\"course-card arabic-card\"><img alt=\"__A2__\" decoding=\"async\" src=\"__I2__\"/><div class=\"course-card-copy\"><div class=\"arabic-card-head\"><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><circle cx=\"24\" cy=\"12\" r=\"7\"></circle><circle cx=\"8\" cy=\"16\" r=\"5\"></circle><circle cx=\"40\" cy=\"16\" r=\"5\"></circle><path d=\"M12 41V31a12 12 0 0 1 24 0v10M2 38v-9a8 8 0 0 1 9-8M46 38v-9a8 8 0 0 0-9-8\"></path></svg><h3>__T13__<small>(18+)</small></h3></div><p>__T14__</p><a class=\"btn secondary\" href=\"__L4__\" style=\"margin:auto auto 0\">__T15__</a></div></article></div></div>",
+      "texts": [
+        "Our Arabic Programs",
+        "Arabic for Kids",
+        "(Ages 5–7)",
+        "A fun and interactive program that builds a strong foundation in Arabic through stories, games, and activities.",
+        "At-Takallum for Kids (5–7) →",
+        "View Program →",
+        "Build familiarity with sounds, letters and useful everyday words through guided games and stories.",
+        "At-Takallum for Kids (Ages 5–7) →",
+        "Request a Free Placement Test",
+        "Arabic for Teens",
+        "(Ages 13–17)",
+        "A balanced program that develops language skills, confidence, and cultural understanding.",
+        "View Program →",
+        "Arabic for Adults",
+        "Practical Arabic for study, work, travel, and daily life, with flexible and personalized learning paths.",
+        "View Program →"
+      ],
+      "links": [
+        "/attakallum-kids",
+        "/attakallum-kids",
+        "/placement",
+        "/arabic-teens",
+        "/arabic-adults"
+      ],
+      "images": [
+        "/v18/12.webp",
+        "/v18/13.webp",
+        "/v18/14.webp"
+      ],
+      "alts": [
+        "Arabic for Kids learners",
+        "Arabic for Teens learners",
+        "Arabic for Adults learners"
+      ],
+      "label": "Our Arabic Programs"
+    },
+    "arabic-4": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"arabic-levels\"><div><strong>__T1__</strong><span>__T2__</span></div><div><strong>__T3__</strong><span>__T4__</span></div><div><strong>__T5__</strong><span>__T6__</span></div><div><strong>__T7__</strong><span>__T8__</span></div><div><strong>__T9__</strong><span>__T10__</span></div><div><strong>__T11__</strong><span>__T12__</span></div></div><p class=\"course-note\">__T13__</p></div>",
+      "texts": [
+        "Course Levels (CEFR Reference)",
+        "A1",
+        "Beginner",
+        "A2",
+        "Elementary",
+        "B1",
+        "Intermediate",
+        "B2",
+        "Upper Intermediate",
+        "C1",
+        "Advanced",
+        "C2",
+        "Proficient",
+        "CEFR level labels are used as a reference; placement and curriculum alignment are subject to academic review."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Course Levels (CEFR Reference)"
+    },
+    "arabic-5": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"arabic-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M5 27V21a19 19 0 0 1 38 0v6M5 23h7v16H5zM36 23h7v16h-7z\"></path></svg><strong>__T1__</strong><span>__T2__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M6 36 3 45l13-7a22 22 0 1 0-10-2zM14 22h1m9 0h1m9 0h1\"></path></svg><strong>__T3__</strong><span>__T4__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><strong>__T5__</strong><span>__T6__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m7 32-3 12 12-4 27-27-9-9zM29 9l9 9M7 32l9 8\"></path></svg><strong>__T7__</strong><span>__T8__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m2 12 22-10 22 10-22 10zM2 23l22 10 22-10M2 34l22 10 22-10\"></path></svg><strong>__T9__</strong><span>__T10__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"42\" rx=\"4\" width=\"31\" x=\"9\" y=\"3\"></rect><path d=\"M9 35h31M17 14h15M17 23h10\"></path></svg><strong>__T11__</strong><span>__T12__</span></div></div></div>",
+      "texts": [
+        "What You Will Learn",
+        "Listening",
+        "Understand real Arabic",
+        "Speaking",
+        "Communicate with confidence",
+        "Reading",
+        "Read and understand texts",
+        "Writing",
+        "Write clearly and correctly",
+        "Vocabulary",
+        "Build a rich word bank",
+        "Grammar",
+        "Use Arabic accurately"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "What You Will Learn"
+    },
+    "arabic-6": {
+      "html": "<div class=\"wrap course-section\"><div class=\"arabic-method\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><ul class=\"teacher-ticks\"><li>__T1__</li><li>__T2__</li><li>__T3__</li><li>__T4__</li></ul></div></div></div>",
+      "texts": [
+        "How We Teach",
+        "A communicative and hands-on approach",
+        "Real-life situations and practical use",
+        "Rich, interactive learning materials",
+        "Continuous practice and personalized feedback"
+      ],
+      "links": [],
+      "images": [
+        "/v18/15.webp"
+      ],
+      "alts": [
+        "live online classroom"
+      ],
+      "label": "How We Teach"
+    },
+    "arabic-7": {
+      "html": "<div class=\"wrap course-section course-last\"><div class=\"course-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p><a class=\"course-sub\" href=\"__L0__\">__T2__</a></div><a class=\"btn\" href=\"__L1__\">__T3__</a></div></div>",
+      "texts": [
+        "Ready to start your learning journey?",
+        "Join us today and discover a world of outstanding learning opportunities.",
+        "Explore monthly learning plans",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/pricing",
+        "/placement"
+      ],
+      "images": [
+        "/v18/16.webp"
+      ],
+      "alts": [
+        "Decorative mosque architecture at sunset"
+      ],
+      "label": "Start Your Arabic Journey Today",
+      "ar": [
+        "هل أنت مستعد لبدء رحلتك التعليمية؟",
+        "انضم إلينا اليوم واكتشف عالماً من الفرص التعليمية المتميزة",
+        "استكشف الخطط الشهرية",
+        "اطلب تحديد المستوى مجانًا"
+      ]
+    },
+    "arabic-8": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols2\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p><a class=\"btn secondary\" href=\"__L0__\">__T3__</a></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T4__</h3><p>__T5__</p><a class=\"btn secondary\" href=\"__L1__\">__T6__</a></div></article></div></div>",
+      "texts": [
+        "We learn through Al-Arabiyyah Bayna Yadayk",
+        "Structured learning",
+        "The program is built on Al-Arabiyyah Bayna Yadayk, a graded series that helps non-native speakers develop all their language skills together.",
+        "Explore program →",
+        "More than reading the book",
+        "The teacher brings the book to life with clear explanations suited to the student's level, extra exercises in class, speaking and listening activities, direct correction of pronunciation and reading, homework and reviews, and attention to each student's age and needs: an interactive learning experience built on understanding and practice.",
+        "Explore program →"
+      ],
+      "links": [
+        "/arabic-adults",
+        "/methodology"
+      ],
+      "images": [
+        "/v18/17.webp"
+      ],
+      "alts": [
+        "textbook mockups"
+      ],
+      "label": "Learning Through Al-Arabiyyah Bayna Yadayk"
+    },
+    "arabic-9": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-grid cols5\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T2__</h3><p>__T3__</p><a class=\"btn secondary\" href=\"__L0__\">__T4__</a></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><span class=\"ala-pill\">__T17__</span><p>__T6__</p><a class=\"btn secondary\" href=\"__L1__\">__T7__</a></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T8__</h3><span class=\"ala-pill\">__T17__</span><p>__T9__</p><a class=\"btn secondary\" href=\"__L2__\">__T10__</a></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><span class=\"ala-pill\">__T17__</span><p>__T12__</p><a class=\"btn secondary\" href=\"__L3__\">__T13__</a></div></article><article class=\"ala-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-card-body\"><h3>__T14__</h3><span class=\"ala-pill\">__T17__</span><p>__T15__</p><a class=\"btn secondary\" href=\"__L4__\">__T16__</a></div></article></div></div>",
+      "texts": [
+        "Program Stages",
+        "Placement decides where each student starts. After the foundation stage come four main stages; each has two parts (levels 1–4 and levels 5–8), eight levels in all.",
+        "Foundation stage · Arabic Alphabet — Level 0",
+        "For students who do not know the Arabic letters or need stronger basic reading. The student learns: letter shapes and sounds, short vowels, long vowels, telling similar letters apart, building syllables and words, and first reading and spelling.",
+        "Register now →",
+        "Stage One: Beginner",
+        "It focuses on essential vocabulary, simple structures, everyday conversations, and first reading and writing.",
+        "Register now →",
+        "Stage Two: Intermediate",
+        "It helps the student understand conversations and texts, speak more independently and write short paragraphs.",
+        "Register now →",
+        "Stage Three: Advanced",
+        "It focuses on building fluency, understanding varied texts, taking part in discussions and writing connected texts.",
+        "Register now →",
+        "Stage Four: Distinguished",
+        "It develops advanced use of the language, precise expression, understanding of advanced texts and communication in many situations.",
+        "Register now →",
+        "Two parts · Levels 1–4 and 5–8 · 8 levels"
+      ],
+      "links": [
+        "/placement?program=arabic",
+        "/placement?program=arabic",
+        "/placement?program=arabic",
+        "/placement?program=arabic",
+        "/placement?program=arabic"
+      ],
+      "images": [
+        "/v18/18.webp",
+        "/v18/19.webp",
+        "/v18/20.webp",
+        "/v18/21.webp",
+        "/v18/22.webp"
+      ],
+      "alts": [
+        "stage visual",
+        "stage visual",
+        "stage visual",
+        "stage visual",
+        "stage visual"
+      ],
+      "label": "Program Stages",
+      "ar": [
+        "مراحل البرنامج",
+        "يحدّد اختبار تحديد المستوى نقطة البداية لكل طالب. بعد المرحلة التأسيسية تأتي أربع مراحل رئيسية، تتكوّن كل منها من جزأين (المستويات 1–4 والمستويات 5–8)، بإجمالي ثمانية مستويات.",
+        "المرحلة التأسيسية · مرحلة الحروف العربية – المستوى صفر",
+        "مخصصة للطلاب الذين لا يعرفون الحروف العربية أو يحتاجون إلى تقوية مهارات القراءة الأساسية. يتعلّم الطالب: أشكال الحروف وأصواتها، والحركات القصيرة، والمدود، والتمييز بين الحروف المتشابهة، وتركيب المقاطع والكلمات، والقراءة والتهجئة الأولية.",
+        "سجل الآن ←",
+        "المرحلة الأولى: المبتدئة",
+        "تركّز على المفردات الأساسية، والتراكيب البسيطة، والمحادثات اليومية، والقراءة والكتابة الأولية.",
+        "سجل الآن ←",
+        "المرحلة الثانية: المتوسطة",
+        "تساعد الطالب على فهم الحوارات والنصوص، والتحدث بصورة أكثر استقلالًا، وكتابة فقرات قصيرة.",
+        "سجل الآن ←",
+        "المرحلة الثالثة: المتقدمة",
+        "تركّز على تنمية الطلاقة، وفهم نصوص متنوعة، والمشاركة في المناقشات، وكتابة نصوص مترابطة.",
+        "سجل الآن ←",
+        "المرحلة الرابعة: المتميزة",
+        "تهدف إلى تطوير الاستخدام المتقدم للغة، ودقة التعبير، وفهم النصوص المتقدمة، والتواصل في مواقف متعددة.",
+        "سجل الآن ←",
+        "جزآن · المستويات 1–4 و5–8 · 8 مستويات"
+      ]
+    },
+    "quran-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a></div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L2__\">__T6__</a><a class=\"btn secondary\" href=\"__L3__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "Programs",
+        "Program two",
+        "Learn to Read",
+        "the Qur’an",
+        "Live online classes for children and adults who are non-native speakers of Arabic. Start with the letters and short vowels, then move on to reading words, verses and surahs, with specialist teachers and direct correction in class.",
+        "Request a Free Placement Test",
+        "Placement Test"
+      ],
+      "links": [
+        "/",
+        "/programs",
+        "/placement?program=quran",
+        "/placement?program=quran"
+      ],
+      "images": [
+        "/v18/23.webp"
+      ],
+      "alts": [
+        "teacher and learner"
+      ],
+      "label": "Programs",
+      "ar": [
+        "الرئيسية",
+        "البرامج",
+        "البرنامج الثاني",
+        "تعلّم قراءة",
+        "القرآن الكريم",
+        "حصص مباشرة أونلاين للأطفال والكبار من الناطقين بغير العربية، تبدأ بتعلّم الحروف والحركات، ثم تتدرج إلى قراءة الكلمات والآيات والسور، مع معلمين متخصصين وتصحيح مباشر أثناء الحصة.",
+        "اطلب تحديد المستوى مجانًا",
+        "تحديد المستوى"
+      ]
+    },
+    "quran-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols4\"><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T13__</h3><p>__T14__</p></div></article></div></div>",
+      "texts": [
+        "What will the student learn?",
+        "The letters and their sounds",
+        "Recognise the shapes of the Arabic letters and pronounce them correctly in their different positions.",
+        "Short vowels",
+        "Read letters and words with fathah, dammah and kasrah.",
+        "Long vowels",
+        "Tell short vowels from long vowels and apply them while reading.",
+        "Sukun, shaddah and tanween",
+        "Practise the basic features a student needs to read Qur’anic words.",
+        "Building syllables and words",
+        "Move from reading single letters to syllables, then words and sentences.",
+        "Reading verses and surahs",
+        "Apply the skills learned to reading the Qur’an, with correction of mistakes.",
+        "Fluency and confidence",
+        "Pause and hesitate less, and read more continuously step by step."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "What will the student learn?",
+      "ar": [
+        "ماذا سيتعلّم الطالب؟",
+        "الحروف وأصواتها",
+        "التعرّف على أشكال الحروف العربية ونطقها بصورة صحيحة في مواضعها المختلفة.",
+        "الحركات القصيرة",
+        "قراءة الحروف والكلمات بالفتحة والضمة والكسرة.",
+        "المدود",
+        "التمييز بين الحركات القصيرة والمدود وتطبيقها أثناء القراءة.",
+        "السكون والشدة والتنوين",
+        "التدرّب على الظواهر الأساسية التي يحتاج إليها الطالب لقراءة الكلمات القرآنية.",
+        "تركيب المقاطع والكلمات",
+        "الانتقال من قراءة الحروف المنفردة إلى المقاطع، ثم الكلمات والجمل.",
+        "قراءة الآيات والسور",
+        "تطبيق المهارات المكتسبة في قراءة القرآن الكريم مع تصحيح الأخطاء.",
+        "الطلاقة والثقة",
+        "تقليل التوقف والتردد، وتحسين استمرارية القراءة بصورة تدريجية."
+      ]
+    },
+    "quran-2": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-stack\"><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><span> __T2__</span><h3>__T3__</h3></div><div><h4>__T4__</h4><ul class=\"ala-check\"><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li><li>__T9__</li></ul></div><div class=\"ala-outcome\"><strong>__T10__</strong><p>__T11__</p><a class=\"btn\" href=\"__L0__\">__T12__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><span> __T13__</span><h3>__T14__</h3></div><div><h4>__T15__</h4><ul class=\"ala-check\"><li>__T16__</li><li>__T17__</li><li>__T18__</li><li>__T19__</li><li>__T20__</li><li>__T21__</li></ul></div><div class=\"ala-outcome\"><strong>__T22__</strong><p>__T23__</p><a class=\"btn\" href=\"__L1__\">__T24__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><span> __T25__</span><h3>__T26__</h3></div><div><h4>__T27__</h4><ul class=\"ala-check\"><li>__T28__</li><li>__T29__</li><li>__T30__</li><li>__T31__</li><li>__T32__</li></ul></div><div class=\"ala-outcome\"><strong>__T33__</strong><p>__T34__</p><a class=\"btn\" href=\"__L2__\">__T35__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><span> __T36__</span><h3>__T37__</h3></div><div><h4>__T38__</h4><ul class=\"ala-check\"><li>__T39__</li><li>__T40__</li><li>__T41__</li><li>__T42__</li><li>__T43__</li></ul></div><div class=\"ala-outcome\"><strong>__T44__</strong><p>__T45__</p><a class=\"btn\" href=\"__L3__\">__T46__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><span> __T47__</span><h3>__T48__</h3></div><div><h4>__T49__</h4><ul class=\"ala-check\"><li>__T50__</li><li>__T51__</li><li>__T52__</li><li>__T53__</li><li>__T54__</li></ul></div><div class=\"ala-outcome\"><strong>__T55__</strong><p>__T56__</p><a class=\"btn\" href=\"__L4__\">__T57__</a></div></article></div></div>",
+      "texts": [
+        "Stages of the Qur’an Reading Program",
+        "A graded path from the foundations to independent reading",
+        "Stage one",
+        "Letter foundations",
+        "The student learns:",
+        "The shapes of the Arabic letters.",
+        "The sounds of the letters.",
+        "Letters at the start, middle and end of a word.",
+        "Telling similar letters apart.",
+        "Short vowels.",
+        "Expected outcome",
+        "Recognising the letters and reading simple syllables.",
+        "Start now →",
+        "Stage two",
+        "Building words",
+        "The student learns:",
+        "Long vowels.",
+        "Sukun.",
+        "Shaddah.",
+        "Tanween.",
+        "The sun and moon letters.",
+        "Building syllables and words.",
+        "Expected outcome",
+        "Reading words and short sentences more clearly.",
+        "Start now →",
+        "Stage three",
+        "First Qur’an reading",
+        "The student practises:",
+        "Reading Qur’anic words.",
+        "Linking the words within a verse.",
+        "Recognising the basic signs of the mushaf.",
+        "Reading short verses.",
+        "Pausing less between words.",
+        "Expected outcome",
+        "Reading short verses and surahs with the teacher’s help.",
+        "Start now →",
+        "Stage four",
+        "Improving fluency",
+        "The student focuses on:",
+        "Continuous reading.",
+        "A suitable reading speed.",
+        "Correcting letters and vowels.",
+        "Hesitating and repeating less.",
+        "Practising longer surahs and passages.",
+        "Expected outcome",
+        "Smoother, more confident reading with fewer mistakes.",
+        "Start now →",
+        "Stage five",
+        "Independent reading",
+        "The student practises:",
+        "Reading pages of the mushaf.",
+        "Keeping letters and vowels correct.",
+        "Noticing the right places to stop.",
+        "Correcting mistakes themselves with the teacher’s help.",
+        "Reading regularly.",
+        "Expected outcome",
+        "Reading the Qur’an more independently and with clearer confidence.",
+        "Start now →"
+      ],
+      "ar": [
+        "مراحل برنامج قراءة القرآن الكريم",
+        "مسار متدرج من التأسيس إلى القراءة المستقلة",
+        "المرحلة الأولى",
+        "تأسيس الحروف",
+        "يتعلّم الطالب:",
+        "أشكال الحروف العربية.",
+        "أصوات الحروف.",
+        "الحروف في أول الكلمة ووسطها وآخرها.",
+        "التمييز بين الحروف المتشابهة.",
+        "الحركات القصيرة.",
+        "النتيجة المتوقعة",
+        "التعرّف على الحروف وقراءة مقاطع بسيطة.",
+        "ابدأ الآن ←",
+        "المرحلة الثانية",
+        "بناء الكلمات",
+        "يتعلّم الطالب:",
+        "المدود.",
+        "السكون.",
+        "الشدة.",
+        "التنوين.",
+        "اللام الشمسية والقمرية.",
+        "تركيب المقاطع والكلمات.",
+        "النتيجة المتوقعة",
+        "قراءة كلمات وجمل قصيرة بصورة أوضح.",
+        "ابدأ الآن ←",
+        "المرحلة الثالثة",
+        "القراءة القرآنية الأولية",
+        "يتدرّب الطالب على:",
+        "قراءة الكلمات القرآنية.",
+        "ربط الكلمات داخل الآية.",
+        "التعرف على علامات المصحف الأساسية.",
+        "قراءة الآيات القصيرة.",
+        "تقليل التوقف بين الكلمات.",
+        "النتيجة المتوقعة",
+        "قراءة آيات وسور قصيرة مع مساعدة المعلم.",
+        "ابدأ الآن ←",
+        "المرحلة الرابعة",
+        "تحسين الطلاقة",
+        "يركّز الطالب على:",
+        "القراءة المتصلة.",
+        "تحسين السرعة المناسبة.",
+        "تصحيح الحروف والحركات.",
+        "تقليل التردد والتكرار.",
+        "التدريب على سور ونصوص أطول.",
+        "النتيجة المتوقعة",
+        "قراءة أكثر سلاسة وثقة مع أخطاء أقل.",
+        "ابدأ الآن ←",
+        "المرحلة الخامسة",
+        "القراءة المستقلة",
+        "يتدرّب الطالب على:",
+        "قراءة صفحات من المصحف.",
+        "المحافظة على صحة الحروف والحركات.",
+        "ملاحظة مواضع الوقف المناسبة.",
+        "تصحيح الخطأ ذاتيًا بمساعدة المعلم.",
+        "الاستمرار في القراءة بصورة منتظمة.",
+        "النتيجة المتوقعة",
+        "القدرة على قراءة القرآن باستقلال أكبر وثقة أوضح.",
+        "ابدأ الآن ←"
+      ],
+      "links": [
+        "/placement?program=quran",
+        "/placement?program=quran",
+        "/placement?program=quran",
+        "/placement?program=quran",
+        "/placement?program=quran"
+      ],
+      "images": [
+        "/v18/24.webp",
+        "/v18/25.webp",
+        "/v18/26.webp",
+        "/v18/27.webp",
+        "/v18/28.webp"
+      ],
+      "alts": [
+        "reading stage",
+        "reading stage",
+        "reading stage",
+        "reading stage",
+        "reading stage"
+      ],
+      "label": "Stages of the Qur’an Reading Program"
+    },
+    "quran-3": {
+      "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Begin Your Qur’an Journey",
+        "Get guidance from a teacher.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement?program=quran"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Begin Your Qur’an Journey"
+    },
+    "tajweed-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a></div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L2__\">__T6__</a><a class=\"btn secondary\" href=\"__L3__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "Programs",
+        "Program three",
+        "Learn to Recite the Qur’an",
+        "with Tajweed",
+        "A live online program for students who can read the Qur'an and want more accurate recitation: study the rules of Tajweed step by step and practise articulation points, letter characteristics, elongation and stopping and starting, with practical application and direct correction from the teacher.",
+        "Request a Free Placement Test",
+        "Placement Test"
+      ],
+      "links": [
+        "/",
+        "/programs",
+        "/placement?program=tajweed",
+        "/placement?program=tajweed"
+      ],
+      "images": [
+        "/v18/29.webp"
+      ],
+      "alts": [
+        "teacher and learner"
+      ],
+      "label": "Programs",
+      "ar": [
+        "الرئيسية",
+        "البرامج",
+        "البرنامج الثالث",
+        "تعلّم تلاوة القرآن",
+        "بالتجويد",
+        "برنامج مباشر أونلاين للطلاب الذين يستطيعون قراءة القرآن ويرغبون في تحسين دقة التلاوة؛ من خلال دراسة أحكام التجويد تدريجيًا، والتدرّب على المخارج والصفات والمدود والوقف والابتداء، مع تطبيق عملي وتصحيح مباشر من المعلم.",
+        "اطلب تحديد المستوى مجانًا",
+        "تحديد المستوى"
+      ]
+    },
+    "tajweed-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-stack\"><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><span> __T2__</span><h3>__T3__</h3></div><div><h4>__T4__</h4><p>__T5__</p></div><div class=\"ala-outcome\"><strong>__T6__</strong><p>__T7__</p><a class=\"btn\" href=\"__L0__\">__T8__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><span> __T9__</span><h3>__T10__</h3></div><div><h4>__T11__</h4><p>__T12__</p></div><div class=\"ala-outcome\"><strong>__T13__</strong><p>__T14__</p><a class=\"btn\" href=\"__L1__\">__T15__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><span> __T16__</span><h3>__T17__</h3></div><div><h4>__T18__</h4><p>__T19__</p></div><div class=\"ala-outcome\"><strong>__T20__</strong><p>__T21__</p><a class=\"btn\" href=\"__L2__\">__T22__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><span> __T23__</span><h3>__T24__</h3></div><div><h4>__T25__</h4><p>__T26__</p></div><div class=\"ala-outcome\"><strong>__T27__</strong><p>__T28__</p><a class=\"btn\" href=\"__L3__\">__T29__</a></div></article></div></div>",
+      "texts": [
+        "Levels of the Tajweed Program",
+        "A complete path in four levels",
+        "Level one · 20 hours",
+        "Tajweed basics",
+        "What the student studies",
+        "The student learns the rules of nun sakinah and tanween, mim sakinah and lam sakinah, with practice and an oral test.",
+        "Expected outcome",
+        "Applying the basic rules more clearly while reciting.",
+        "Start now →",
+        "Level two · 20 hours",
+        "Long vowels and articulation points",
+        "What the student studies",
+        "The student studies the kinds of long vowels and their lengths, then the articulation points of the letters and correct pronunciation.",
+        "Expected outcome",
+        "Controlling the long vowels and pronouncing the letters from their correct points.",
+        "Start now →",
+        "Level three · 20 hours",
+        "Letter qualities and precise pronunciation",
+        "What the student studies",
+        "The student studies the qualities of the letters, qalqalah, heavy and light letters, and some points of phonetics and the Uthmani script.",
+        "Expected outcome",
+        "Greater precision in pronouncing the letters and telling them apart.",
+        "Start now →",
+        "Level four · 20 hours",
+        "Stopping, starting and advanced topics",
+        "What the student studies",
+        "The student studies the stopping signs, the kinds of stopping and starting, saktah, ishmam, rawm and some advanced topics.",
+        "Expected outcome",
+        "Choosing where to stop and start, and applying the advanced rules with confidence.",
+        "Start now →"
+      ],
+      "ar": [
+        "مستويات برنامج التجويد",
+        "مسار متكامل في أربعة مستويات",
+        "المستوى الأول · 20 ساعة",
+        "أساسيات التجويد",
+        "ماذا يدرس الطالب؟",
+        "يتعلّم الطالب أحكام النون الساكنة والتنوين، والميم الساكنة، واللام الساكنة، مع تطبيقات واختبار شفهي.",
+        "النتيجة المتوقعة",
+        "تطبيق الأحكام الأساسية بصورة أوضح أثناء التلاوة.",
+        "ابدأ الآن ←",
+        "المستوى الثاني · 20 ساعة",
+        "المدود ومخارج الحروف",
+        "ماذا يدرس الطالب؟",
+        "يدرس الطالب أنواع المدود ومقاديرها، ثم مخارج الحروف والتدريب على النطق الصحيح.",
+        "النتيجة المتوقعة",
+        "ضبط المدود وتحسين نطق الحروف من مخارجها الصحيحة.",
+        "ابدأ الآن ←",
+        "المستوى الثالث · 20 ساعة",
+        "صفات الحروف ودقة النطق",
+        "ماذا يدرس الطالب؟",
+        "يدرس الطالب صفات الحروف، والقلقلة، والتفخيم والترقيق، وبعض المسائل الصوتية والرسم العثماني.",
+        "النتيجة المتوقعة",
+        "تحقيق دقة أكبر في نطق الحروف والتمييز بينها.",
+        "ابدأ الآن ←",
+        "المستوى الرابع · 20 ساعة",
+        "الوقف والابتداء والمسائل المتقدمة",
+        "ماذا يدرس الطالب؟",
+        "يدرس الطالب علامات الوقف، وأنواع الوقف والابتداء، والسكت، والإشمام، والروم، وبعض المسائل المتقدمة.",
+        "النتيجة المتوقعة",
+        "اختيار مواضع الوقف والابتداء وتطبيق الأحكام المتقدمة بثقة.",
+        "ابدأ الآن ←"
+      ],
+      "links": [
+        "/placement?program=tajweed",
+        "/placement?program=tajweed",
+        "/placement?program=tajweed",
+        "/placement?program=tajweed"
+      ],
+      "images": [
+        "/v18/30.webp",
+        "/v18/31.webp",
+        "/v18/32.webp",
+        "/v18/33.webp"
+      ],
+      "alts": [
+        "Tajweed level",
+        "Tajweed level",
+        "Tajweed level",
+        "Tajweed level"
+      ],
+      "label": "Levels of the Tajweed Program"
+    },
+    "tajweed-2": {
+      "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Start learning Tajweed",
+        "Choose a level with your teacher.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement?program=tajweed"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Start learning Tajweed"
+    },
+    "attakallum-kids-0": {
+      "html": "<div class=\"course-hero\"><div class=\"course-hero-inner\"><div class=\"course-hero-copy\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a> __T2__</div><h1>__T3__ <span class=\"accent\">__T4__</span></h1><span class=\"kids11-age\">__T5__</span><p>__T6__</p></div><div class=\"course-hero-art\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "⌂ Home",
+        "Arabic Language Courses",
+        "› At-Takallum for Kids",
+        "At-Takallum",
+        "for Kids",
+        "Ages 5–7",
+        "A fun, interactive, and engaging program to build a strong foundation in Arabic."
+      ],
+      "links": [
+        "/",
+        "/arabic"
+      ],
+      "images": [
+        "/v18/34.webp"
+      ],
+      "alts": [
+        "Illustrated young Arabic learners with colorful At-Takallum books"
+      ],
+      "label": "⌂ Home"
+    },
+    "attakallum-kids-1": {
+      "html": "<div class=\"wrap course-overlap\"><div class=\"course-benefits q9-benefits kids11-benefits\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><strong>__T0__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m2 12 22-10 22 10-22 10zM2 23l22 10 22-10M2 34l22 10 22-10\"></path></svg><strong>__T1__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M14 13h20c6 0 8 7 10 17 2 11-3 14-10 5l-4-5H18l-4 5C7 44 2 41 4 30c2-10 4-17 10-17Z M11 23h10m-5-5v10m15-6h.1m6 5h.1\"></path></svg><strong>__T2__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M5 27V21a19 19 0 0 1 38 0v6M5 23h7v16H5zM36 23h7v16h-7z\"></path></svg><strong>__T3__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"14\" rx=\"2\" width=\"9\" x=\"5\" y=\"29\"></rect><rect height=\"26\" rx=\"2\" width=\"9\" x=\"20\" y=\"17\"></rect><rect height=\"38\" rx=\"2\" width=\"9\" x=\"35\" y=\"5\"></rect></svg><strong>__T4__</strong></div></div></div>",
+      "texts": [
+        "Based on At-Takallum Series",
+        "Structured & Step-by-Step",
+        "Stories, Songs & Games",
+        "Listening & Speaking Focus",
+        "Builds Early Reading & Writing"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Based on At-Takallum Series"
+    },
+    "attakallum-kids-2": {
+      "html": "<div class=\"wrap course-section\"><div class=\"kids11-glance\"><div class=\"kids11-photo\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div><div class=\"kids11-details\"><h2>__T0__</h2><ul class=\"kids11-list\"><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T1__</strong> __T2__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T3__</strong> __T4__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T5__</strong> __T6__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T7__</strong> __T8__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T9__</strong> __T10__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T11__</strong> __T12__</div></li></ul></div><div class=\"kids11-books\"><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/></div></div></div>",
+      "texts": [
+        "Program at a Glance",
+        "Target Age:",
+        "5–7 years",
+        "Program:",
+        "At-Takallum for Kids",
+        "Levels:",
+        "4 levels (A1–A1+ reference)",
+        "Books:",
+        "4 Student Books + 4 Exercise Books",
+        "Skills:",
+        "Listening · Speaking · Reading · Writing",
+        "Extras:",
+        "Stories · Songs · Games · Coloring"
+      ],
+      "links": [],
+      "images": [
+        "/v18/35.webp",
+        "/v18/36.webp"
+      ],
+      "alts": [
+        "Illustrated children practicing Arabic together",
+        "At-Takallum student and exercise book covers"
+      ],
+      "label": "Program at a Glance"
+    },
+    "attakallum-kids-3": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"kids11-outcomes\"><article><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><p>__T1__</p></article><article><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/><p>__T2__</p></article><article><img alt=\"__A2__\" decoding=\"async\" src=\"__I2__\"/><p>__T3__</p></article><article><img alt=\"__A3__\" decoding=\"async\" src=\"__I3__\"/><p>__T4__</p></article><article><img alt=\"__A4__\" decoding=\"async\" src=\"__I4__\"/><p>__T5__</p></article><article><img alt=\"__A5__\" decoding=\"async\" src=\"__I5__\"/><p>__T6__</p></article></div></div>",
+      "texts": [
+        "Learning Outcomes",
+        "Listen and understand simple Arabic",
+        "Speak using daily expressions",
+        "Read familiar words and simple sentences",
+        "Write Arabic letters and basic words",
+        "Learn the Arabic letters and their sounds",
+        "Learn numbers from 1 to 10"
+      ],
+      "links": [],
+      "images": [
+        "/v18/37.webp",
+        "/v18/38.webp",
+        "/v18/39.webp",
+        "/v18/40.webp",
+        "/v18/41.webp",
+        "/v18/42.webp"
+      ],
+      "alts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "label": "Learning Outcomes"
+    },
+    "attakallum-kids-4": {
+      "html": "<div class=\"wrap course-section course-last\"><div class=\"course-cta kids11-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div><div class=\"kids11-plan\"><a href=\"__L1__\">__T3__</a></div></div>",
+      "texts": [
+        "Give Your Child a Strong Start in Arabic",
+        "Join At-Takallum for Kids and help your child enjoy learning Arabic in a meaningful and joyful way.",
+        "Request a Free Placement Test",
+        "Explore a learning plan for this program →"
+      ],
+      "links": [
+        "/placement",
+        "/placement"
+      ],
+      "images": [
+        "/v18/43.webp"
+      ],
+      "alts": [
+        "Illustrated mosque and palm trees"
+      ],
+      "label": "Give Your Child a Strong Start in Arabic"
+    },
+    "arabic-teens-0": {
+      "html": "<div class=\"course-hero\"><div class=\"course-hero-inner\"><div class=\"course-hero-copy\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a> __T2__</div><h1>__T3__ <span class=\"accent\">__T4__</span></h1><span class=\"kids11-age\">__T5__</span><p>__T6__</p></div><div class=\"course-hero-art\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "⌂ Home",
+        "Arabic Language Courses",
+        "› Arabic Between Your Hands – Teens",
+        "Arabic Between Your Hands",
+        "for Teens",
+        "Ages 13–17",
+        "A comprehensive Arabic program for young learners (13–17) to build strong language skills and cultural understanding."
+      ],
+      "links": [
+        "/",
+        "/arabic"
+      ],
+      "images": [
+        "/v18/44.webp"
+      ],
+      "alts": [
+        "teen Arabic learners studying together with a laptop and course book"
+      ],
+      "label": "⌂ Home"
+    },
+    "arabic-teens-1": {
+      "html": "<div class=\"wrap course-overlap\"><div class=\"course-benefits q9-benefits kids11-benefits\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><strong>__T0__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m2 12 22-10 22 10-22 10zM2 23l22 10 22-10M2 34l22 10 22-10\"></path></svg><strong>__T1__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><circle cx=\"24\" cy=\"12\" r=\"7\"></circle><circle cx=\"8\" cy=\"16\" r=\"5\"></circle><circle cx=\"40\" cy=\"16\" r=\"5\"></circle><path d=\"M12 41V31a12 12 0 0 1 24 0v10M2 38v-9a8 8 0 0 1 9-8M46 38v-9a8 8 0 0 0-9-8\"></path></svg><strong>__T2__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"28\" rx=\"2\" width=\"38\" x=\"5\" y=\"5\"></rect><path d=\"M5 33 1 40h46l-4-7\"></path></svg><strong>__T3__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"14\" rx=\"2\" width=\"9\" x=\"5\" y=\"29\"></rect><rect height=\"26\" rx=\"2\" width=\"9\" x=\"20\" y=\"17\"></rect><rect height=\"38\" rx=\"2\" width=\"9\" x=\"35\" y=\"5\"></rect></svg><strong>__T4__</strong></div></div></div>",
+      "texts": [
+        "Arabic Between Your Hands Series",
+        "Structured & Progressive",
+        "Language & Culture",
+        "Interactive Learning",
+        "Real Communication"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic Between Your Hands Series"
+    },
+    "arabic-teens-2": {
+      "html": "<div class=\"wrap course-section\"><div class=\"kids11-glance teens12-glance\"><div class=\"kids11-details\"><h2>__T0__</h2><ul class=\"kids11-list\"><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T1__</strong> __T2__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T3__</strong> __T4__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T5__</strong> __T6__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T7__</strong> __T8__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T9__</strong> __T10__</div></li></ul></div><div class=\"kids11-books\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Program at a Glance",
+        "Target Age:",
+        "13–17 years",
+        "Program:",
+        "Arabic Between Your Hands (for Children – Youth Edition)",
+        "Levels:",
+        "3 levels (Levels 1–3)",
+        "Skills:",
+        "Listening · Speaking · Reading · Writing",
+        "Focus:",
+        "Practical Arabic for real-life situations, with cultural and Islamic values"
+      ],
+      "links": [],
+      "images": [
+        "/v18/45.webp"
+      ],
+      "alts": [
+        "covers for levels 1, 2 and 3 of Arabic Between Your Hands for Children"
+      ],
+      "label": "Program at a Glance"
+    },
+    "arabic-teens-3": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"kids11-outcomes teens12-outcomes\"><article><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><p>__T1__</p></article><article><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/><p>__T2__</p></article><article><img alt=\"__A2__\" decoding=\"async\" src=\"__I2__\"/><p>__T3__</p></article><article><img alt=\"__A3__\" decoding=\"async\" src=\"__I3__\"/><p>__T4__</p></article><article><img alt=\"__A4__\" decoding=\"async\" src=\"__I4__\"/><p>__T5__</p></article></div></div>",
+      "texts": [
+        "Learning Outcomes",
+        "Use Arabic confidently in daily life",
+        "Read and understand authentic texts",
+        "Write clear and meaningful sentences",
+        "Learn about Arab and Islamic culture",
+        "Build communication and social skills"
+      ],
+      "links": [],
+      "images": [
+        "/v18/46.webp",
+        "/v18/47.webp",
+        "/v18/48.webp",
+        "/v18/49.webp",
+        "/v18/50.webp"
+      ],
+      "alts": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "label": "Learning Outcomes"
+    },
+    "arabic-teens-4": {
+      "html": "<div class=\"wrap course-section course-last\"><div class=\"course-cta kids11-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div><div class=\"kids11-plan\"><a href=\"__L1__\">__T3__</a></div></div>",
+      "texts": [
+        "Start Your Arabic Journey Today",
+        "Join the Arabic Between Your Hands program for teens and take your Arabic to the next level.",
+        "Request a Free Placement Test",
+        "Explore a learning plan for this program →"
+      ],
+      "links": [
+        "/placement",
+        "/placement"
+      ],
+      "images": [
+        "/v18/51.webp"
+      ],
+      "alts": [
+        "Decorative mosque courtyard and palm trees"
+      ],
+      "label": "Start Your Arabic Journey Today"
+    },
+    "arabic-adults-0": {
+      "html": "<div class=\"course-hero\"><div class=\"course-hero-inner\"><div class=\"course-hero-copy\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a> __T2__</div><h1>__T3__ <span class=\"accent\">__T4__</span></h1><span class=\"kids11-age\">__T5__</span><p>__T6__</p></div><div class=\"course-hero-art\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "⌂ Home",
+        "Arabic Language Courses",
+        "› Arabic Between Your Hands – Adults",
+        "Arabic Between Your Hands",
+        "for Adults",
+        "Ages 18+",
+        "A practical Arabic program for adult learners, designed for real-life communication, study, work, and travel."
+      ],
+      "links": [
+        "/",
+        "/arabic"
+      ],
+      "images": [
+        "/v18/52.webp"
+      ],
+      "alts": [
+        "adult learners studying together with a laptop and course book"
+      ],
+      "label": "⌂ Home"
+    },
+    "arabic-adults-1": {
+      "html": "<div class=\"wrap course-overlap\"><div class=\"course-benefits q9-benefits kids11-benefits\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><strong>__T0__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m2 12 22-10 22 10-22 10zM2 23l22 10 22-10M2 34l22 10 22-10\"></path></svg><strong>__T1__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><circle cx=\"24\" cy=\"12\" r=\"7\"></circle><circle cx=\"8\" cy=\"16\" r=\"5\"></circle><circle cx=\"40\" cy=\"16\" r=\"5\"></circle><path d=\"M12 41V31a12 12 0 0 1 24 0v10M2 38v-9a8 8 0 0 1 9-8M46 38v-9a8 8 0 0 0-9-8\"></path></svg><strong>__T2__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"28\" rx=\"2\" width=\"38\" x=\"5\" y=\"5\"></rect><path d=\"M5 33 1 40h46l-4-7\"></path></svg><strong>__T3__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"14\" rx=\"2\" width=\"9\" x=\"5\" y=\"29\"></rect><rect height=\"26\" rx=\"2\" width=\"9\" x=\"20\" y=\"17\"></rect><rect height=\"38\" rx=\"2\" width=\"9\" x=\"35\" y=\"5\"></rect></svg><strong>__T4__</strong></div></div></div>",
+      "texts": [
+        "Arabic Between Your Hands Series",
+        "Structured & Practical",
+        "For Non-Native Speakers",
+        "Interactive Learning",
+        "Real-Life Communication"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic Between Your Hands Series"
+    },
+    "arabic-adults-2": {
+      "html": "<div class=\"wrap course-section\"><div class=\"kids11-glance teens12-glance\"><div class=\"kids11-details\"><h2>__T0__</h2><ul class=\"kids11-list\"><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T1__</strong> __T2__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T3__</strong> __T4__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T5__</strong> __T6__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T7__</strong> __T8__</div></li><li><span aria-hidden=\"true\" class=\"kids11-check\">✓</span><div><strong>__T9__</strong> __T10__</div></li></ul></div><div class=\"kids11-books\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Program at a Glance",
+        "Target Age:",
+        "18 years and above",
+        "Program:",
+        "Arabic Between Your Hands (for Adults)",
+        "Levels:",
+        "3 levels (Levels 1–3)",
+        "Skills:",
+        "Listening · Speaking · Reading · Writing",
+        "Focus:",
+        "Practical Arabic for daily life, study, work, travel, and cultural understanding"
+      ],
+      "links": [],
+      "images": [
+        "/v18/53.webp"
+      ],
+      "alts": [
+        "covers of three adult Arabic course levels"
+      ],
+      "label": "Program at a Glance"
+    },
+    "arabic-adults-3": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"kids11-outcomes teens12-outcomes\"><article><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><p>__T1__</p></article><article><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/><p>__T2__</p></article><article><img alt=\"__A2__\" decoding=\"async\" src=\"__I2__\"/><p>__T3__</p></article><article><img alt=\"__A3__\" decoding=\"async\" src=\"__I3__\"/><p>__T4__</p></article><article><img alt=\"__A4__\" decoding=\"async\" src=\"__I4__\"/><p>__T5__</p></article></div></div>",
+      "texts": [
+        "Learning Outcomes",
+        "Communicate confidently in everyday situations",
+        "Read and understand useful texts",
+        "Write clear and meaningful Arabic",
+        "Use Arabic for study, work, and travel",
+        "Gain insight into Arab and Islamic culture"
+      ],
+      "links": [],
+      "images": [
+        "/v18/54.webp",
+        "/v18/55.webp",
+        "/v18/56.webp",
+        "/v18/57.webp",
+        "/v18/58.webp"
+      ],
+      "alts": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "label": "Learning Outcomes"
+    },
+    "arabic-adults-4": {
+      "html": "<div class=\"wrap course-section course-last\"><div class=\"course-cta kids11-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div><div class=\"kids11-plan\"><a href=\"__L1__\">__T3__</a></div></div>",
+      "texts": [
+        "Start Your Arabic Journey Today",
+        "Join the Arabic Between Your Hands program for adults and achieve your Arabic goals with qualified teachers.",
+        "Request a Free Placement Test",
+        "Explore a learning plan for this program →"
+      ],
+      "links": [
+        "/placement",
+        "/placement"
+      ],
+      "images": [
+        "/v18/59.webp"
+      ],
+      "alts": [
+        "Decorative mosque and palms"
+      ],
+      "label": "Start Your Arabic Journey Today"
+    },
+    "islamic-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› Islamic Studies Program",
+        "Program four",
+        "Learn, Understand",
+        "and Apply Islam",
+        "Live online classes for children and adults who are non-native speakers of Arabic. Choose to study Islamic creed, fiqh and worship, the Prophet's Seerah or hadith, with a plan suited to your age, level and goals.",
+        "Book a free learning consultation →",
+        "View pricing"
+      ],
+      "links": [
+        "/",
+        "/placement?program=islamic",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/60.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "Islamic Studies Program",
+      "ar": [
+        "الرئيسية",
+        "‹ برنامج الدراسات الإسلامية",
+        "البرنامج الرابع",
+        "تعلّم الإسلام وافهمه",
+        "وطبّقه في حياتك",
+        "حصص مباشرة أونلاين للأطفال والكبار من الناطقين بغير العربية، تتيح للطالب اختيار دراسة العقيدة الإسلامية أو الفقه والعبادات أو السيرة النبوية أو الحديث النبوي، من خلال خطة تناسب عمره ومستواه وأهدافه.",
+        "احجز استشارتك التعليمية مجانًا ←",
+        "عرض الأسعار"
+      ]
+    },
+    "islamic-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-grid cols2\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T2__</h3><p>__T3__</p><p><strong>__T4__</strong> __T5__</p><p class=\"ala-track-outcome\"><strong>__T6__</strong> __T7__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T8__</h3><p>__T9__</p><p><strong>__T10__</strong> __T11__</p><p class=\"ala-track-outcome\"><strong>__T12__</strong> __T13__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T14__</h3><p>__T15__</p><p><strong>__T16__</strong> __T17__</p><p class=\"ala-track-outcome\"><strong>__T18__</strong> __T19__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T20__</h3><p>__T21__</p><p><strong>__T22__</strong> __T23__</p><p class=\"ala-track-outcome\"><strong>__T24__</strong> __T25__</p></div></article></div></div>",
+      "texts": [
+        "Choose your study track",
+        "Four tracks you can study on their own",
+        "Track one: Islamic creed",
+        "Helps the student understand the foundations of faith and connect them with worship and daily life.",
+        "Main topics:",
+        "the pillars of faith, the oneness of Allah, the angels, the books, the messengers, the Last Day, divine decree, and the effect of belief on conduct.",
+        "Expected outcome:",
+        "A clear, balanced understanding of Islamic creed.",
+        "Track two: Fiqh and worship",
+        "Helps the student understand the basic rulings and apply them in worship and daily life.",
+        "Main topics:",
+        "purification, wudu, prayer, fasting, zakah, Hajj and Umrah, and everyday manners and rulings.",
+        "Expected outcome:",
+        "Performing acts of worship correctly and understanding the basic rulings.",
+        "Track three: The Prophet’s biography",
+        "The student learns about the life of the Prophet ﷺ and its lessons in faith, upbringing and conduct.",
+        "Main topics:",
+        "the coming of revelation, the call in Makkah, the Hijrah, building the Muslim community, the main events of the Seerah, and the character of the Prophet ﷺ.",
+        "Expected outcome:",
+        "A deeper knowledge of the Prophet’s ﷺ life, and growing love for him and following his character.",
+        "Track four: Prophetic hadith",
+        "Helps the student understand the Prophet’s hadiths and connect their meanings with conduct and daily life.",
+        "Main topics:",
+        "the standing of the Sunnah, hadiths on faith, worship and character, their meanings, and the lessons drawn from them.",
+        "Expected outcome:",
+        "Understanding selected hadiths and following their guidance in worship and conduct."
+      ],
+      "ar": [
+        "اختر مسارك الدراسي",
+        "أربعة مسارات يمكنك دراستها بصورة مستقلة",
+        "المسار الأول: العقيدة الإسلامية",
+        "يساعد الطالب على فهم أصول الإيمان وربطها بالعبادة والحياة اليومية.",
+        "أبرز الموضوعات:",
+        "أركان الإيمان، توحيد الله، الملائكة، الكتب، الرسل، اليوم الآخر، القدر، وأثر العقيدة في السلوك.",
+        "النتيجة المتوقعة:",
+        "فهم واضح ومتوازن للعقيدة الإسلامية.",
+        "المسار الثاني: الفقه والعبادات",
+        "يساعد الطالب على فهم الأحكام الأساسية وتطبيقها في العبادة والحياة اليومية.",
+        "أبرز الموضوعات:",
+        "الطهارة، الوضوء، الصلاة، الصيام، الزكاة، الحج والعمرة، والآداب والأحكام اليومية.",
+        "النتيجة المتوقعة:",
+        "أداء العبادات بصورة صحيحة وفهم الأحكام الأساسية.",
+        "المسار الثالث: السيرة النبوية",
+        "يتعرّف الطالب على حياة النبي ﷺ، ودروسها الإيمانية والتربوية والسلوكية.",
+        "أبرز الموضوعات:",
+        "نزول الوحي، الدعوة في مكة، الهجرة، بناء المجتمع المسلم، أهم أحداث السيرة، وأخلاق النبي ﷺ.",
+        "النتيجة المتوقعة:",
+        "معرفة أعمق بسيرة النبي ﷺ، وتنمية محبته والاقتداء بأخلاقه.",
+        "المسار الرابع: الحديث النبوي",
+        "يساعد الطالب على فهم الأحاديث النبوية وربط معانيها بالسلوك والحياة اليومية.",
+        "أبرز الموضوعات:",
+        "مكانة السنة، أحاديث الإيمان والعبادات والأخلاق، شرح المعاني، واستخراج الدروس والفوائد.",
+        "النتيجة المتوقعة:",
+        "فهم الأحاديث المختارة وتطبيق هديها في العبادة والسلوك."
+      ],
+      "links": [],
+      "images": [
+        "/v18/61.webp",
+        "/v18/62.webp",
+        "/v18/63.webp",
+        "/v18/64.webp"
+      ],
+      "alts": [
+        "study track",
+        "study track",
+        "study track",
+        "study track"
+      ],
+      "label": "Choose Your Study Track"
+    },
+    "islamic-2": {
+      "html": "<div class=\"wrap course-overlap\"><div class=\"course-benefits q9-benefits i10-benefits\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><div><strong>__T0__</strong><small>__T1__</small></div></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"m2 12 22-10 22 10-22 10zM2 23l22 10 22-10M2 34l22 10 22-10\"></path></svg><div><strong>__T2__</strong><small>__T3__</small></div></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M13 42V32a11 11 0 0 1 22 0v10M2 38v-8a8 8 0 0 1 8-8M46 38v-8a8 8 0 0 0-8-8 M24 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14 M8 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M40 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10\"></path></svg><div><strong>__T4__</strong><small>__T5__</small></div></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M5 5h38v28H5zM5 33 1 40h46l-4-7\"></path></svg><div><strong>__T6__</strong><small>__T7__</small></div></div></div></div>",
+      "texts": [
+        "Authentic Content",
+        "Based on the Qur’an and Sunnah",
+        "Age-Appropriate",
+        "Structured and engaging for every level",
+        "Qualified Teachers",
+        "Experienced in Islamic education",
+        "Live Online Classes",
+        "Interactive and student-centered"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Authentic Content"
+    },
+    "islamic-3": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"course-grid\"><article class=\"course-card q9-card\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div class=\"course-card-copy q9-copy\"><span class=\"q9-pill\">__T1__</span><h3>__T2__</h3><p>__T3__</p><div class=\"q9-skills i10-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><span>__T4__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M7 42V22h34v20zM14 22v-6q10-17 20 0v6M24 1v6M20 42V31q4-5 8 0v11M2 42h44\"></path></svg><span>__T5__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 45V17M24 30C8 30 4 19 4 9c12 0 20 6 20 16M24 24C24 8 34 3 44 3c0 13-7 21-20 21\"></path></svg><span>__T6__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M19 42 8 29 5 14q0-5 4-3l7 14V6q0-4 4-3l3 25M29 42l11-13 3-15q0-5-4-3l-7 14V6q0-4-4-3l-3 25\"></path></svg><span>__T7__</span></div></div><details><summary>__T8__</summary><p>__T9__</p><a class=\"btn\" href=\"__L0__\">__T10__</a><a class=\"course-sub\" href=\"__L1__\">__T11__</a></details></div></article><article class=\"course-card q9-card\"><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/><div class=\"course-card-copy q9-copy\"><span class=\"q9-pill\">__T12__</span><h3>__T13__</h3><p>__T14__</p><div class=\"q9-skills i10-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><span>__T15__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 4v38M10 42h28M5 12h38M10 12 2 29h16zM38 12 30 29h16z\"></path></svg><span>__T16__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M13 42V32a11 11 0 0 1 22 0v10M2 38v-8a8 8 0 0 1 8-8M46 38v-8a8 8 0 0 0-8-8 M24 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14 M8 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M40 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10\"></path></svg><span>__T17__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M7 42V22h34v20zM14 22v-6q10-17 20 0v6M24 1v6M20 42V31q4-5 8 0v11M2 42h44\"></path></svg><span>__T18__</span></div></div><details><summary>__T19__</summary><p>__T20__</p><a class=\"btn\" href=\"__L2__\">__T21__</a><a class=\"course-sub\" href=\"__L3__\">__T22__</a></details></div></article><article class=\"course-card q9-card\"><img alt=\"__A2__\" decoding=\"async\" src=\"__I2__\"/><div class=\"course-card-copy q9-copy\"><span class=\"q9-pill\">__T23__</span><h3>__T24__</h3><p>__T25__</p><div class=\"q9-skills i10-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><span>__T26__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M19 42 8 29 5 14q0-5 4-3l7 14V6q0-4 4-3l3 25M29 42l11-13 3-15q0-5-4-3l-7 14V6q0-4-4-3l-3 25\"></path></svg><span>__T27__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M24 41 5 22C-5 8 13-1 24 12 35-1 53 8 43 22z\"></path></svg><span>__T28__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.4\" viewbox=\"0 0 48 48\"><path d=\"M5 42l3-12L34 4l10 10-26 26zM30 8l10 10M8 30l10 10\"></path></svg><span>__T29__</span></div></div><details><summary>__T30__</summary><p>__T31__</p><a class=\"btn\" href=\"__L4__\">__T32__</a><a class=\"course-sub\" href=\"__L5__\">__T33__</a></details></div></article></div></div>",
+      "texts": [
+        "Our Islamic Programs",
+        "Kids (Ages 5–12)",
+        "Islamic Studies for Kids",
+        "A simple and engaging program to build love for Islam and develop good Islamic values.",
+        "Qur’an Stories",
+        "Pillars of Islam",
+        "Good Manners",
+        "Daily Duas",
+        "View Program →",
+        "Explore age-appropriate stories, everyday manners, foundational worship and simple supplications through guided activities.",
+        "Request a Free Placement Test",
+        "Explore Monthly Plans →",
+        "Teens (Ages 13–17)",
+        "Islamic Studies for Teens",
+        "A structured program that strengthens Islamic knowledge, faith, and character through meaningful study and discussion.",
+        "Aqidah (Belief)",
+        "Fiqh (Worship)",
+        "Islamic Ethics",
+        "Seerah (Prophet’s Life)",
+        "View Program →",
+        "Develop understanding through discussion of beliefs, worship, character and the Prophetic Seerah.",
+        "Request a Free Placement Test",
+        "Explore Monthly Plans →",
+        "Adults (18+)",
+        "Islamic Studies for Adults",
+        "A comprehensive program for adult learners to deepen their understanding of Islam and its practical application in daily life.",
+        "Aqidah (Belief)",
+        "Fiqh (Worship)",
+        "Islamic Ethics",
+        "Seerah & Major Topics",
+        "View Program →",
+        "Explore foundations of Islamic knowledge and practical questions with a teacher, at a suitable starting level.",
+        "Request a Free Placement Test",
+        "Explore Monthly Plans →"
+      ],
+      "links": [
+        "/placement?program=islamic",
+        "/pricing",
+        "/placement?program=islamic",
+        "/pricing",
+        "/placement?program=islamic",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/65.webp",
+        "/v18/66.webp",
+        "/v18/67.webp"
+      ],
+      "alts": [
+        "learner: Islamic Studies for Kids",
+        "learner: Islamic Studies for Teens",
+        "learner: Islamic Studies for Adults"
+      ],
+      "label": "Our Islamic Programs"
+    },
+    "islamic-4": {
+      "html": "<div class=\"wrap course-section course-last\"><div class=\"course-cta i10-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Start Your Islamic Learning Journey Today",
+        "Join our Islamic programs and build a stronger connection with your faith.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement?program=islamic"
+      ],
+      "images": [
+        "/v18/68.webp"
+      ],
+      "alts": [
+        "Mosque architecture at sunset"
+      ],
+      "label": "Start Your Islamic Learning Journey Today"
+    },
+    "quran-tajweed-0": {
+      "html": "<div class=\"course-hero\"><div class=\"course-hero-inner\"><div class=\"course-hero-copy\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a> __T2__</div><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p>__T5__</p></div><div class=\"course-hero-art\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "⌂ Home",
+        "Our Programs",
+        "› Qur’an & Tajweed Courses",
+        "Qur’an & Tajweed",
+        "for All Ages",
+        "Learn to read the Qur’an correctly, beautifully, and with understanding."
+      ],
+      "links": [
+        "/",
+        "/programs"
+      ],
+      "images": [
+        "/v18/69.webp"
+      ],
+      "alts": [
+        "open Qur’an on a wooden stand in a warm study setting"
+      ],
+      "label": "⌂ Home"
+    },
+    "quran-tajweed-1": {
+      "html": "<div class=\"wrap course-overlap\"><div class=\"course-benefits q9-benefits\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><strong>__T0__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M4 20v8m8-15v22m12-31v40m12-31v22m8-15v8\"></path></svg><strong>__T1__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m2 12 22-10 22 10-22 10zM2 23l22 10 22-10M2 34l22 10 22-10\"></path></svg><strong>__T2__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m24 2 7 5 8 1 2 8 5 8-5 7-2 9-8 1-7 5-7-5-8-1-2-9-5-7 5-8 2-8 8-1zM14 24l7 7 14-14\"></path></svg><strong>__T3__</strong></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><rect height=\"28\" rx=\"2\" width=\"38\" x=\"5\" y=\"5\"></rect><path d=\"M5 33 1 40h46l-4-7\"></path></svg><strong>__T4__</strong></div></div></div>",
+      "texts": [
+        "Step-by-Step Learning",
+        "Correct Recitation",
+        "From Basics to Mastery",
+        "Qualified Teachers",
+        "Live Online Classes"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Step-by-Step Learning"
+    },
+    "quran-tajweed-2": {
+      "html": "<div class=\"wrap course-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"course-grid\"><article class=\"course-card q9-card\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div class=\"course-card-copy q9-copy\"><span class=\"q9-pill\">__T1__</span><h3>__T2__</h3><p>__T3__</p><div class=\"q9-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><span>__T4__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M12 10h24c6 0 10 10 11 22 1 9-6 11-11 5l-7-8H19l-7 8C7 43 0 41 1 32 2 20 6 10 12 10zM10 21h12m-6-6v12M32 19h1m7 7h1\"></path></svg><span>__T5__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m24 3 6 14 15 2-11 11 3 15-13-7-13 7 3-15L3 19l15-2z\"></path></svg><span>__T6__</span></div></div><details><summary>__T7__</summary><p>__T8__</p><a class=\"btn\" href=\"__L0__\">__T9__</a><a class=\"course-sub\" href=\"__L1__\">__T10__</a></details></div></article><article class=\"course-card q9-card\"><img alt=\"__A1__\" decoding=\"async\" src=\"__I1__\"/><div class=\"course-card-copy q9-copy\"><span class=\"q9-pill\">__T11__</span><h3>__T12__</h3><p>__T13__</p><div class=\"q9-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><span>__T14__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M5 27V21a19 19 0 0 1 38 0v6M5 23h7v16H5zM36 23h7v16h-7z\"></path></svg><span>__T15__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M3 43h42M6 33h7v10H6zM17 24h7v19h-7zM28 14h7v29h-7zM39 4h6v39h-6z\"></path></svg><span>__T16__</span></div></div><details><summary>__T17__</summary><p>__T18__</p><a class=\"btn\" href=\"__L2__\">__T19__</a><a class=\"course-sub\" href=\"__L3__\">__T20__</a></details></div></article><article class=\"course-card q9-card\"><img alt=\"__A2__\" decoding=\"async\" src=\"__I2__\"/><div class=\"course-card-copy q9-copy\"><span class=\"q9-pill\">__T21__</span><h3>__T22__</h3><p>__T23__</p><div class=\"q9-skills\"><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M24 10C16 4 8 5 2 7v32c8-3 15-2 22 3 7-5 14-6 22-3V7c-6-2-14-3-22 3zM24 10v32\"></path></svg><span>__T24__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"M5 27V21a19 19 0 0 1 38 0v6M5 23h7v16H5zM36 23h7v16h-7z\"></path></svg><span>__T25__</span></div><div><svg aria-hidden=\"true\" class=\"course-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" viewbox=\"0 0 48 48\"><path d=\"m24 3 6 14 15 2-11 11 3 15-13-7-13 7 3-15L3 19l15-2z\"></path></svg><span>__T26__</span></div></div><details><summary>__T27__</summary><p>__T28__</p><a class=\"btn\" href=\"__L4__\">__T29__</a><a class=\"course-sub\" href=\"__L5__\">__T30__</a></details></div></article></div></div>",
+      "texts": [
+        "Our Qur’an Programs",
+        "Kids (Ages 5–12)",
+        "Qur’an for Kids",
+        "A friendly and engaging program to learn Qur’an reading with proper recitation and basic Tajweed.",
+        "Reading Practice",
+        "Interactive Activities",
+        "Motivation & Progress",
+        "View Program →",
+        "Build a foundation in reading and pronunciation through guided practice and age-appropriate activities.",
+        "Request a Free Placement Test",
+        "Explore monthly plans",
+        "Teens (Ages 13–17)",
+        "Qur’an & Tajweed for Teens",
+        "A structured program to improve Qur’an recitation, master Tajweed rules, and build fluency.",
+        "Tajweed Rules",
+        "Recitation Practice",
+        "Fluency & Progress",
+        "View Program →",
+        "Develop recitation accuracy and apply Tajweed rules through practice with a teacher.",
+        "Request a Free Placement Test",
+        "Explore monthly plans",
+        "Adults (18+)",
+        "Qur’an & Tajweed for Adults",
+        "A comprehensive program to read the Qur’an correctly, apply Tajweed with confidence, and improve recitation.",
+        "Tajweed Step by Step",
+        "Recitation with a Teacher",
+        "Revision & Mastery",
+        "View Program →",
+        "Follow a learning pathway based on your starting level and recitation goals.",
+        "Request a Free Placement Test",
+        "Explore monthly plans"
+      ],
+      "links": [
+        "/placement?program=quran",
+        "/pricing",
+        "/placement?program=quran",
+        "/pricing",
+        "/placement?program=quran",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/70.webp",
+        "/v18/71.webp",
+        "/v18/72.webp"
+      ],
+      "alts": [
+        "learner: Qur’an for Kids",
+        "learner: Qur’an & Tajweed for Teens",
+        "learner: Qur’an & Tajweed for Adults"
+      ],
+      "label": "Our Qur’an Programs"
+    },
+    "quran-tajweed-3": {
+      "html": "<div class=\"wrap course-section\"><div class=\"arabic-method q9-gain\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><ul class=\"teacher-ticks\"><li>__T1__</li><li>__T2__</li><li>__T3__</li><li>__T4__</li></ul><a class=\"course-sub\" href=\"__L0__\">__T5__</a></div></div></div>",
+      "texts": [
+        "You Will Gain",
+        "Accurate and confident Qur’an recitation",
+        "A clear understanding and application of Tajweed rules",
+        "Strong reading fluency and pronunciation",
+        "Love and regular connection with the Qur’an",
+        "Explore Tajweed topics →"
+      ],
+      "links": [
+        "/tajweed"
+      ],
+      "images": [
+        "/v18/73.webp"
+      ],
+      "alts": [
+        "Decorative Qur’an cover and prayer beads"
+      ],
+      "label": "You Will Gain"
+    },
+    "quran-tajweed-4": {
+      "html": "<div class=\"wrap course-section course-last\"><div class=\"course-cta q9-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Begin Your Qur’an Journey Today",
+        "Join our Qur’an programs and learn with qualified teachers in a supportive online environment.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement?program=quran"
+      ],
+      "images": [
+        "/v18/74.webp"
+      ],
+      "alts": [
+        "Decorative mosque architecture at sunset"
+      ],
+      "label": "Begin Your Qur’an Journey Today"
+    },
+    "quran-tajweed-5": {
+      "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Explore the full Qur’an curriculum",
+        "Choose the reading pathway or the separate Tajweed pathway.",
+        "Qur’an Reading →"
+      ],
+      "links": [
+        "/quran"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Explore the full Qur’an curriculum"
+    },
+    "quran-tajweed-6": {
+      "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Master Tajweed",
+        "Explore the four progressive levels.",
+        "Explore Tajweed →"
+      ],
+      "links": [
+        "/tajweed"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Master Tajweed"
+    },
+    "pricing-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› Pricing",
+        "Pricing",
+        "Flexible Plans for",
+        "Your Learning Journey",
+        "Choose the learning option that fits your goals, learning style and schedule.",
+        "Take the Placement Test →",
+        "Explore Our Courses"
+      ],
+      "links": [
+        "/",
+        "/placement",
+        "/programs"
+      ],
+      "images": [
+        "/v18/75.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "Pricing"
+    },
+    "pricing-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-grid cols2\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T2__</h3><p>__T3__</p><a class=\"btn secondary\" href=\"__L0__\">__T4__</a></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p><a class=\"btn secondary\" href=\"__L1__\">__T7__</a></div></article></div></div>",
+      "texts": [
+        "Choose Your Learning Option",
+        "Two flexible ways to learn with qualified teachers.",
+        "One-to-One Classes",
+        "Personalized learning and a plan tailored to your goals.",
+        "Explore program →",
+        "Small Groups",
+        "Interactive learning with peers. Group pricing is subject to confirmation.",
+        "Explore program →"
+      ],
+      "links": [
+        "/placement",
+        "/placement"
+      ],
+      "images": [
+        "/v18/76.webp",
+        "/v18/77.webp"
+      ],
+      "alts": [
+        "individual learning",
+        "small group learning"
+      ],
+      "label": "Choose Your Learning Option"
+    },
+    "pricing-2": {
+      "html": "<div class=\"wrap v7-benefit-wrap\"><div class=\"v7-benefits\"><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><rect height=\"16\" rx=\"2\" width=\"18\" x=\"3\" y=\"5\"></rect><path d=\"M7 2v6m10-6v6M3 10h18\"></path></svg><div><strong>__T0__</strong><small>__T1__</small></div></div><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"></circle><path d=\"M6 21v-3a6 6 0 0 1 12 0v3M2 20v-3a4 4 0 0 1 4-4m16 7v-3a4 4 0 0 0-4-4\"></path><circle cx=\"4\" cy=\"8\" r=\"2\"></circle><circle cx=\"20\" cy=\"8\" r=\"2\"></circle></svg><div><strong>__T2__</strong><small>__T3__</small></div></div><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><path d=\"M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M7 12l3 3 7-7\"></path></svg><div><strong>__T4__</strong><small>__T5__</small></div></div><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><path d=\"M3 13v-2a9 9 0 0 1 18 0v2M3 13h3v6H3zM18 13h3v6h-3zM21 19q0 3-8 3\"></path></svg><div><strong>__T6__</strong><small>__T7__</small></div></div></div></div>",
+      "texts": [
+        "Flexible Plans",
+        "Choose your pace and schedule.",
+        "Personalized Learning",
+        "One-to-one or small groups.",
+        "Qualified Teachers",
+        "Guided and supportive lessons.",
+        "Full Support",
+        "Find help with your learning plan."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Flexible Plans"
+    },
+    "pricing-3": {
+      "html": "<div class=\"wrap v7-section\"><h2 class=\"course-title\">__T0__</h2><div class=\"grid\" data-plans=\"\"></div><div class=\"note\">__T1__</div><div class=\"table-scroll\"><table><thead><tr><th>__T2__</th><th>__T3__</th><th>__T4__</th><th>__T5__</th><th>__T6__</th></tr></thead><tbody id=\"compare\"></tbody></table></div><p class=\"muted\">__T7__</p></div>",
+      "texts": [
+        "Our Learning Plans",
+        "Select the hours you need each month to compare costs. Rates are indicative. No payment is taken in preview.",
+        "Plan",
+        "Hours/month",
+        "Monthly total",
+        "Hourly rate",
+        "Monthly savings*",
+        "*Compared with the Starter hourly rate."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Our Learning Plans"
+    },
+    "pricing-4": {
+      "html": "<div class=\"wrap v7-section v7-contact-lower\"><article class=\"v7-panel\"><h2>__T0__</h2><ul class=\"teacher-ticks\"><li>__T1__</li><li>__T2__</li><li>__T3__</li><li>__T4__</li><li>__T5__</li></ul></article><article class=\"v7-panel\"><h2>__T6__</h2><div class=\"v7-faq\"><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details></div></article></div>",
+      "texts": [
+        "All Plans Include",
+        "Live, interactive online classes",
+        "Guided learning with teachers",
+        "Structured, step-by-step curriculum",
+        "Learning materials and resources",
+        "Support and progress updates",
+        "Frequently Asked Questions",
+        "What is the class duration?",
+        "Class duration and scheduling are confirmed with the academy.",
+        "How many hours can I choose?",
+        "Starter: 5–8; Standard: 9–13; Premium: 14–40 hours monthly.",
+        "Can I change my plan later?",
+        "Contact the academy to discuss plan changes and approved terms.",
+        "Do you offer a free trial class?",
+        "Explore our trial request page. Our team will arrange a time.",
+        "Are there discounts for families or groups?",
+        "Contact the academy for approved family or group offers."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "All Plans Include"
+    },
+    "pricing-5": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-table\"><table><thead><tr><th>__T1__</th><th>__T2__</th><th>__T3__</th></tr></thead><tbody><tr><td>__T4__</td><td>✓</td><td>__T5__</td></tr><tr><td>__T6__</td><td>✓</td><td>__T7__</td></tr><tr><td>__T8__</td><td>—</td><td>✓</td></tr><tr><td>__T9__</td><td>—</td><td>✓</td></tr><tr><td>__T10__</td><td>✓</td><td>__T11__</td></tr><tr><td>__T12__</td><td>✓</td><td>✓</td></tr></tbody></table></div></div>",
+      "texts": [
+        "Plan Comparison",
+        "Features",
+        "One-to-One",
+        "Small Groups",
+        "Personalized learning plan",
+        "Group-based",
+        "Full teacher attention",
+        "Shared",
+        "Interactive group activities",
+        "Practice with peers",
+        "Flexible class times",
+        "Subject to availability",
+        "Progress feedback"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Plan Comparison"
+    },
+    "faq-0": {
+      "html": "<div class=\"page-title\"><div class=\"wrap\"><h1>__T0__ <span class=\"accent\">__T1__</span></h1></div></div>",
+      "texts": [
+        "Frequently asked",
+        "questions"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Frequently asked"
+    },
+    "faq-1": {
+      "html": "<div class=\"section\"><div class=\"wrap faq\" id=\"faq-list\"><details><summary>__T0__</summary><p>__T1__</p></details><details><summary>__T2__</summary><p>__T3__</p></details><details><summary>__T4__</summary><p>__T5__</p></details><details><summary>__T6__</summary><p>__T7__</p></details><details><summary>__T8__</summary><p>__T9__</p></details></div></div>",
+      "texts": [
+        "What is the class duration?",
+        "Class duration and scheduling are confirmed with the academy.",
+        "How many hours can I choose?",
+        "Starter: 5–8; Standard: 9–13; Premium: 14–40 hours monthly.",
+        "Can I change my plan later?",
+        "Contact the academy to discuss plan changes and approved terms.",
+        "Do you offer a free trial class?",
+        "Explore our trial request page. Our team will arrange a time.",
+        "Are there discounts for families or groups?",
+        "Contact the academy for approved family or group offers."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "What is the class duration?"
+    },
+    "contact-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› Contact Us",
+        "Contact Us",
+        "We’re Here",
+        "to Help",
+        "Have a question or need guidance? Get in touch with our team."
+      ],
+      "links": [
+        "/"
+      ],
+      "images": [
+        "/v18/78.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "Contact Us"
+    },
+    "contact-1": {
+      "html": "<div class=\"wrap v7-contact-grid\"><article class=\"v7-panel\"><div class=\"v7-panel-head\"><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><rect height=\"14\" rx=\"2\" width=\"18\" x=\"3\" y=\"5\"></rect><path d=\"m3 6 9 7 9-7\"></path></svg><div><h2>__T0__</h2><p>__T1__</p></div></div><form class=\"form\" id=\"contact-form\"></form></article>\n<article class=\"v7-panel\"><h2>__T2__</h2><div class=\"v7-contact-links\"><a href=\"__L0__\">__T3__</a></div></article></div>",
+      "texts": [
+        "Send Us a Message",
+        "Tell us how we can help.",
+        "Get in touch",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Send Us a Message"
+    },
+    "contact-2": {
+      "html": "<div class=\"wrap v7-benefit-wrap\"><div class=\"v7-benefits\"><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><path d=\"M3 13v-2a9 9 0 0 1 18 0v2M3 13h3v6H3zM18 13h3v6h-3zM21 19q0 3-8 3\"></path></svg><div><strong>__T0__</strong><small>__T1__</small></div></div><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"></circle><path d=\"M6 21v-3a6 6 0 0 1 12 0v3M2 20v-3a4 4 0 0 1 4-4m16 7v-3a4 4 0 0 0-4-4\"></path><circle cx=\"4\" cy=\"8\" r=\"2\"></circle><circle cx=\"20\" cy=\"8\" r=\"2\"></circle></svg><div><strong>__T2__</strong><small>__T3__</small></div></div><div><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><path d=\"M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M7 12l3 3 7-7\"></path></svg><div><strong>__T4__</strong><small>__T5__</small></div></div></div></div>",
+      "texts": [
+        "Quick Response",
+        "We aim to respond promptly.",
+        "Friendly Support",
+        "A helpful and caring team.",
+        "Your Privacy",
+        "Share only what is necessary."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Quick Response"
+    },
+    "contact-3": {
+      "html": "<div class=\"wrap v7-section v7-contact-lower\"><article class=\"v7-panel\"><div class=\"v7-panel-head\"><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"10\"></ellipse><path d=\"M2 12h20\"></path></svg><div><h2>__T0__</h2><p>__T1__</p></div></div><div class=\"v7-map\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></article><article class=\"v7-panel\"><div class=\"v7-panel-head\"><svg aria-hidden=\"true\" class=\"v7-icon\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewbox=\"0 0 24 24\"><path d=\"M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.5-5A9 9 0 1 1 21 11Z\"></path></svg><div><h2>__T2__</h2><p>__T3__</p></div></div><div class=\"v7-faq\"><details><summary>__T4__</summary><p>__T5__</p></details><details><summary>__T6__</summary><p>__T7__</p></details><details><summary>__T8__</summary><p>__T9__</p></details><details><summary>__T10__</summary><p>__T11__</p></details><details><summary>__T12__</summary><p>__T13__</p></details></div><a class=\"v7-text-link\" href=\"__L0__\">__T14__</a></article></div>",
+      "texts": [
+        "Our Global Community",
+        "Online learning for students around the world.",
+        "Need Answers?",
+        "Check our most common questions.",
+        "What programs do you offer?",
+        "Arabic Language, Islamic Studies, Qur’anic Arabic and Qur’an & Tajweed.",
+        "How do I join a class?",
+        "Choose a program and contact the academy to arrange your learning plan.",
+        "Do you offer a free trial class?",
+        "You can explore our trial request page. Our team will arrange a time.",
+        "What are the class times?",
+        "Scheduling is arranged with the academy according to availability.",
+        "How can I pay?",
+        "Review your monthly plan on our Pricing page. Online payment is not yet connected.",
+        "View All FAQs →"
+      ],
+      "links": [
+        "/faq"
+      ],
+      "images": [
+        "/v18/79.webp"
+      ],
+      "alts": [
+        "world map showing international learning connections"
+      ],
+      "label": "Our Global Community"
+    },
+    "contact-4": {
+      "html": "<div class=\"wrap v7-section\"><div class=\"v7-cta\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
+      "texts": [
+        "Still Have Questions?",
+        "Explore a free trial class and talk to our academic team.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/placement"
+      ],
+      "images": [
+        "/v18/80.webp"
+      ],
+      "alts": [
+        "Mosque skyline at sunset"
+      ],
+      "label": "Still Have Questions?"
+    },
+    "methodology-0": {
+      "html": "<div class=\"v15-hero\"><div class=\"wrap v15-split\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"v15-kicker\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p></div><img alt=\"__A0__\" class=\"v15-photo\" src=\"__I0__\"/></div></div>",
+      "texts": [
+        "Home",
+        "› Our Methodology",
+        "How we teach",
+        "Our Teaching Methodology",
+        "in Practice",
+        "A structured, communicative approach that makes Arabic and Islamic learning meaningful at every age."
+      ],
+      "links": [
+        "/"
+      ],
+      "images": [
+        "/v18/81.webp"
+      ],
+      "alts": [
+        "online classroom with teacher and learners"
+      ],
+      "label": "How we teach"
+    },
+    "methodology-1": {
+      "html": "<div class=\"v15-body\"><div class=\"wrap\"><h2>__T0__</h2><div class=\"v15-cards v15-four\"><article class=\"v15-card\"><span class=\"v15-icon\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H3zM17 13h4v7h-4z\"></path></svg></span><h3>__T1__</h3><p>__T2__</p></article><article class=\"v15-card\"><span class=\"v15-icon\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M21 11a8 8 0 0 1-8 8H8l-5 3 1-6a8 8 0 1 1 17-5z\"></path><path d=\"M8 11h8\"></path></svg></span><h3>__T3__</h3><p>__T4__</p></article><article class=\"v15-card\"><span class=\"v15-icon\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1zM12 5v15\"></path></svg></span><h3>__T5__</h3><p>__T6__</p></article><article class=\"v15-card\"><span class=\"v15-icon\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4\"></path></svg></span><h3>__T7__</h3><p>__T8__</p></article></div></div></div>",
+      "texts": [
+        "Four connected language skills",
+        "Listening",
+        "Understand spoken Arabic through guided listening.",
+        "Speaking",
+        "Use Arabic in meaningful conversations.",
+        "Reading",
+        "Build comprehension through structured texts.",
+        "Writing",
+        "Express ideas clearly through guided practice."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Four connected language skills"
+    },
+    "methodology-2": {
+      "html": "<div class=\"v15-cycle\"><div class=\"wrap v15-split\"><div><span class=\"v15-kicker\">__T0__</span><h2>__T1__</h2><p>__T2__</p><ol><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li></ol></div><img alt=\"__A0__\" class=\"v15-photo\" src=\"__I0__\"/></div></div>",
+      "texts": [
+        "Our learning cycle",
+        "From understanding to confident use",
+        "Each lesson connects new language to familiar contexts, supported practice and meaningful communication.",
+        "Introduce the language",
+        "Model and explain",
+        "Practice with your teacher",
+        "Apply in a real-life task",
+        "Review and receive feedback"
+      ],
+      "links": [],
+      "images": [
+        "/v18/81.webp"
+      ],
+      "alts": [
+        "live online teaching session"
+      ],
+      "label": "Our learning cycle"
+    },
+    "methodology-3": {
+      "html": "<div class=\"v15-body\"><div class=\"wrap\"><h2>__T0__</h2><div class=\"v15-cards\"><article class=\"v15-card\"><span class=\"v15-icon\">01</span><h3>__T1__</h3><p>__T2__</p><a href=\"__L0__\">__T3__</a></article><article class=\"v15-card\"><span class=\"v15-icon\">02</span><h3>__T4__</h3><p>__T5__</p><a href=\"__L1__\">__T6__</a></article><article class=\"v15-card\"><span class=\"v15-icon\">03</span><h3>__T7__</h3><p>__T8__</p><a href=\"__L2__\">__T9__</a></article></div><div class=\"v15-cta\"><div><h2>__T10__</h2><p>__T11__</p></div><a class=\"btn\" href=\"__L3__\">__T12__</a></div></div></div>",
+      "texts": [
+        "Curricula tailored to each age group",
+        "Ages 5–7",
+        "At-Takallum for Kids · phonics, stories, songs and activities.",
+        "Explore program →",
+        "Ages 13–17",
+        "Al-Arabiyyah Bayna Yadayk for Teens · structured language learning.",
+        "Explore program →",
+        "Adults",
+        "Al-Arabiyyah Bayna Yadayk · practical communication and language development.",
+        "Explore program →",
+        "Ready to Start Learning?",
+        "Choose your program and book a free trial class.",
+        "Request a Free Placement Test"
+      ],
+      "links": [
+        "/attakallum-kids",
+        "/arabic-teens",
+        "/arabic-adults",
+        "/placement"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Curricula tailored to each age group"
+    },
+    "blog-0": {
+      "html": "<div class=\"page-title\"><div class=\"wrap\"><h1>__T0__ <span class=\"accent\">__T1__</span></h1></div></div>",
+      "texts": [
+        "Learning",
+        "resources"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Learning"
+    },
+    "blog-1": {
+      "html": "<div class=\"section\"><div class=\"wrap grid\"><article class=\"card\"><h3>__T0__</h3><p>__T1__</p></article><article class=\"card\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><h3>__T4__</h3><p>__T5__</p></article></div></div>",
+      "texts": [
+        "Building a daily Arabic practice",
+        "Start with short regular sessions. Review familiar vocabulary, listen to clear examples and use new words in simple sentences.",
+        "Preparing for a Quran reading lesson",
+        "Review your previous lesson, prepare your learning materials and note questions for your teacher.",
+        "Making the most of live lessons",
+        "Set a specific goal, participate actively, ask questions and review your teacher's feedback."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Building a daily Arabic practice"
+    },
+    "blog-2": {
+      "html": "<div class=\"wrap ala-section\" id=\"post-list\"></div>",
+      "texts": [],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "blog-2"
+    },
+    "policies-0": {
+      "html": "<div class=\"page-title\"><div class=\"wrap\"><h1>__T0__ <span class=\"accent\">__T1__</span></h1></div></div>",
+      "texts": [
+        "Policies &",
+        "terms"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Policies &"
+    },
+    "policies-1": {
+      "html": "<div class=\"section\"><div class=\"wrap\"><div class=\"note\">__T0__</div><div class=\"grid two\"><article class=\"card\"><h2>__T1__</h2><p>__T2__</p></article><article class=\"card\"><h2>__T3__</h2><p>__T4__</p></article></div></div></div>",
+      "texts": [
+        "Policy placeholders for academy approval. This preview does not establish binding subscription, refund or privacy terms. Only use fictional test data in this preview.",
+        "Privacy and child safeguarding",
+        "Publish approved privacy, parental consent and safeguarding policies before collecting learner information.",
+        "Payment, cancellation and refund",
+        "Publish approved terms, including renewal, cancellation and refund conditions, before enabling transactions."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Policy placeholders for academy approval. This preview does "
+    },
+    "placement-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "FREE PLACEMENT ASSESSMENT",
+        "Find Your",
+        "Learning Path",
+        "Tell us your learning preferences. Our team will contact you to arrange a placement assessment and recommend the right level."
+      ],
+      "links": [],
+      "images": [
+        "/v18/1.webp"
+      ],
+      "alts": [
+        "academy learning scene"
+      ],
+      "label": "FREE PLACEMENT ASSESSMENT"
+    },
+    "placement-1": {
+      "html": "<div class=\"wrap ala-placement-wrap\"><div class=\"card\"><h2>__T0__</h2><p>__T1__</p><form class=\"ala-form-grid\" id=\"placement-form\"></form></div></div>",
+      "texts": [
+        "Request a placement assessment",
+        "Choose your preferred schedule in your local time."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Request a placement assessment"
+    },
+    "book-class-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "LIVE ONLINE CLASS",
+        "Book Your",
+        "Live Class",
+        "Choose the program, day and time that suit you or your child. Our team will contact you to confirm."
+      ],
+      "ar": [
+        "حصة مباشرة أونلاين",
+        "احجز",
+        "حصتك المباشرة",
+        "اختر البرنامج واليوم والوقت المناسب لك أو لطفلك، وسيتواصل معك فريقنا لتأكيد الموعد."
+      ],
+      "links": [],
+      "images": [
+        "/v18/9.webp"
+      ],
+      "alts": [
+        "online classroom with a teacher and learners in a video call"
+      ],
+      "label": "Live class booking: heading"
+    },
+    "book-class-1": {
+      "html": "<div class=\"wrap ala-placement-wrap\"><div class=\"card\"><h2>__T0__</h2><p>__T1__</p><form class=\"ala-form-grid\" id=\"booking-form\"></form></div></div>",
+      "texts": [
+        "Choose your day and time",
+        "Times are in the time zone you select."
+      ],
+      "ar": [
+        "اختر اليوم والوقت",
+        "المواعيد بحسب المنطقة الزمنية التي تختارها."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Live class booking: form"
+    },
+    "book-class-2": {
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T1__</h3><p>__T2__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T3__</h3><p>__T4__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "What happens next?",
+        "Send your request",
+        "Tell us who is learning and when.",
+        "We confirm the time",
+        "Our team contacts you to agree on the class.",
+        "Join your teacher",
+        "Your class is live and online."
+      ],
+      "ar": [
+        "ماذا بعد الحجز؟",
+        "أرسل طلبك",
+        "أخبرنا من سيتعلّم ومتى.",
+        "نؤكد الموعد",
+        "يتواصل معك فريقنا للاتفاق على الحصة.",
+        "التقِ معلّمك",
+        "حصتك مباشرة عبر الإنترنت."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Live class booking: next steps"
+    },
+    "bookstore-0": {
+      "html": "<div class=\"page-title\"><div class=\"wrap\"><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div></div>",
+      "texts": [
+        "ACADEMY LIBRARY",
+        "Books for",
+        "Every Learning Step",
+        "PDF and interactive books you read inside the platform with your account."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "DIGITAL BOOKSTORE"
+    },
+    "bookstore-1": {
+      "html": "<div class=\"wrap ala-section\" id=\"book-list\"></div>",
+      "texts": [],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "bookstore-1"
+    },
+    "quranic-arabic-0": {
+      "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> __T1__</div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L1__\">__T6__</a><a class=\"btn secondary\" href=\"__L2__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Home",
+        "› Qur’anic Arabic",
+        "Program five",
+        "Understand the language",
+        "of the Qur’an",
+        "Explore Quranic vocabulary, grammar and sentence structure through guided study.",
+        "Request a placement assessment",
+        "View pricing"
+      ],
+      "links": [
+        "/",
+        "/placement?program=quranic-arabic",
+        "/pricing"
+      ],
+      "images": [
+        "/v18/3.webp"
+      ],
+      "alts": [
+        "Qur’anic Arabic lesson"
+      ],
+      "label": "Home",
+      "ar": [
+        "الرئيسية",
+        "› عربية القرآن",
+        "البرنامج الخامس",
+        "تعلّم لغة",
+        "القرآن الكريم",
+        "تعرّف على مفردات القرآن وقواعد اللغة وتركيب الجمل مع معلّم يوجّهك خطوة بخطوة.",
+        "اطلب تحديد المستوى",
+        "عرض الأسعار"
+      ]
+    },
+    "top": {
+      "html": "<div class=\"top\">__T0__</div>",
+      "texts": [
+        "LEARN ARABIC · READ THE QURAN · UNDERSTAND ISLAM"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "LEARN ARABIC · READ THE QURAN · UNDERSTAND ISLAM"
+    },
+    "header": {
+      "html": "<header class=\"header\"><div class=\"wrap nav\"><a aria-label=\"UMA Academy home\" class=\"brand\" href=\"__L0__\"><img alt=\"__A0__\" id=\"logo\" src=\"__I0__\"/></a><nav aria-label=\"Main navigation\" class=\"links\" id=\"nav\">__NAV__</nav><div class=\"actions\"><a class=\"switch\" href=\"__LOCALE__\" id=\"locale\">__LANG__</a><a class=\"btn secondary small\" href=\"__L1__\">__T0__</a><a class=\"btn small enroll\" href=\"__L2__\">__T1__</a><button aria-controls=\"nav\" aria-expanded=\"false\" aria-label=\"Open navigation\" class=\"btn secondary small menu\" id=\"menu\">☰</button></div></div></header>",
+      "texts": [
+        "Login",
+        "Free Placement Test"
+      ],
+      "links": [
+        "/",
+        "/login",
+        "/placement"
+      ],
+      "images": [
+        "/v18/logo.png"
+      ],
+      "alts": [
+        "UMA Academy"
+      ],
+      "label": "Login"
+    },
+    "footer": {
+      "html": "<footer><div class=\"wrap\"><div class=\"footer-grid\"><div><div class=\"brand footer-brand\"><img alt=\"__A0__\" src=\"__I0__\"/></div><p>__T0__</p></div><div><h2>__T1__</h2><a href=\"__L0__\">__T2__</a><a href=\"__L1__\">__T3__</a><a href=\"__L2__\">__T4__</a><a href=\"__L3__\">__T5__</a><a href=\"__L4__\">__T6__</a></div><div><h2>__T7__</h2><a href=\"__L5__\">__T8__</a><a href=\"__L6__\">__T9__</a><a href=\"__L7__\">__T10__</a><a href=\"__L8__\">__T11__</a><a href=\"__L14__\">__T19__</a></div><div><h2>__T12__</h2><a href=\"__L9__\">__T13__</a><a href=\"__L10__\">__T14__</a><a href=\"__L11__\">__T15__</a><a href=\"__L12__\">__T16__</a><a href=\"__L13__\">__T17__</a></div></div><div class=\"copyright\">__T18__</div></div></footer>",
+      "texts": [
+        "Learn Arabic, the Qur’an and Islamic Studies in a supportive learning environment.",
+        "Quick links",
+        "Home",
+        "About Us",
+        "Our Methodology",
+        "Placement Test",
+        "Pricing",
+        "Our Programs",
+        "Arabic Language",
+        "Qur’an Reading",
+        "Tajweed",
+        "Islamic Studies",
+        "Support",
+        "Contact Us",
+        "FAQs",
+        "Request a Free Placement Test",
+        "Login",
+        "Policies & terms (draft)",
+        "© 2026 UMA Academy · Website design preview",
+        "Qur’anic Arabic"
+      ],
+      "links": [
+        "/",
+        "/about",
+        "/methodology",
+        "/placement",
+        "/pricing",
+        "/arabic",
+        "/quran",
+        "/tajweed",
+        "/islamic",
+        "/contact",
+        "/faq",
+        "/placement",
+        "/login",
+        "/policies",
+        "/quranic-arabic"
+      ],
+      "images": [
+        "/brand/logo-white-wide.png"
+      ],
+      "alts": [
+        "UMA Academy"
+      ],
+      "label": "Learn Arabic, the Qur’an and Islamic Studies in a supportive",
+      "ar": [
+        "تعلّم العربية والقرآن والدراسات الإسلامية في بيئة مشجّعة.",
+        "روابط سريعة",
+        "الرئيسية",
+        "من نحن",
+        "منهجيتنا",
+        "تحديد المستوى",
+        "الأسعار",
+        "برامجنا",
+        "اللغة العربية",
+        "قراءة القرآن الكريم",
+        "التجويد",
+        "الدراسات الإسلامية",
+        "الدعم",
+        "تواصل معنا",
+        "الأسئلة الشائعة",
+        "اطلب تحديد المستوى مجانًا",
+        "دخول",
+        "السياسات والشروط (مسودة)",
+        "© ٢٠٢٦ أكاديمية أمة · نسخة للمعاينة",
+        "عربية القرآن"
+      ]
+    },
+    "quranic-arabic-1": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols4\"><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article></div></div>",
+      "texts": [
+        "What you’ll study",
+        "Student Book",
+        "Covers the vocabulary of the Qur'an: the meanings of its words, studied in the verses where they appear.",
+        "Workbook",
+        "Covers structured questions that practise and review what you learn in each lesson.",
+        "Grammar Book",
+        "Covers the rules of grammar you need to understand the verses.",
+        "I'rab Book",
+        "Covers the grammatical analysis of the verses: the role of each word in its sentence."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "What you’ll study"
+    },
+    "quranic-arabic-2": {
+      "html": "<div class=\"ref-section\"><div class=\"wrap\"><div class=\"ref-cta\"><img alt=\"__A0__\" class=\"\" loading=\"lazy\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div></div>",
+      "texts": [
+        "Where should you begin?",
+        "Tell us when you can study. The academic team will contact you to assess your level.",
+        "Request an assessment"
+      ],
+      "links": [
+        "/placement?program=quranic-arabic"
+      ],
+      "images": [
+        "/v18/6.webp"
+      ],
+      "alts": [
+        "Decorative mosque architecture"
+      ],
+      "label": "Where should you begin?"
+    },
+    "courses-0": {
+      "html": "<div class=\"page-title\"><div class=\"wrap\"><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div></div>",
+      "texts": [
+        "ACADEMY LIBRARY",
+        "Courses you can",
+        "Start Today",
+        "Self-paced recorded courses from the academy: create your account, join a course and study it at your own pace in your platform."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "COURSES"
+    },
+    "courses-1": {
+      "html": "<div class=\"wrap ala-section\" id=\"course-list\"></div>",
+      "texts": [],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "courses-1"
+    },
+    "signup-0": {
+      "html": "<div class=\"page-title\"><div class=\"wrap\"><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div></div>",
+      "texts": [
+        "CREATE YOUR ACCOUNT",
+        "Start Learning",
+        "With Us",
+        "One account for your courses, live classes, books and progress."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "CREATE YOUR ACCOUNT"
+    },
+    "signup-1": {
+      "html": "<div class=\"wrap ala-section\" id=\"signup-form\"></div>",
+      "texts": [],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "signup-1"
+    },
+    "arabic-intro": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"ala-intro\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-intro-text\"><h2>__T0__</h2><p>__T1__</p><p>__T2__</p><p>__T3__</p></div></div></div>",
+      "texts": [
+        "A complete program for learning Arabic as a non-native speaker",
+        "The Arabic Language Program at UMA Academy helps students acquire the language gradually and in an organised way, from learning the letters and sounds to understanding texts and communicating in Arabic with confidence.",
+        "The program combines live classes, interactive practice, continuous use of the language and individual follow-up, and builds its content and language skills on the Al-Arabiyyah Bayna Yadayk series.",
+        "Each student starts at the right level after a placement test, then moves forward step by step along a clear learning path."
+      ],
+      "links": [],
+      "images": [
+        "/v18/9.webp"
+      ],
+      "alts": [
+        "Live online Arabic class"
+      ],
+      "label": "About the program"
+    },
+    "arabic-who": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols4 ala-audience\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article></div></div>",
+      "texts": [
+        "Who is the program for?",
+        "Children",
+        "Interactive lessons that help children learn letters, words and sentences, and build reading, listening and speaking step by step.",
+        "Adults",
+        "An organised path that helps learners understand Arabic and use it to communicate in everyday situations.",
+        "Complete beginners",
+        "A clear start with the letters, sounds, short vowels and first reading, with no prior knowledge needed.",
+        "New Muslims",
+        "Learn the basic Arabic that helps you understand acts of worship and Islamic terms, and communicate with confidence."
+      ],
+      "links": [],
+      "images": [
+        "/v18/76.webp",
+        "/v18/3.webp",
+        "/v18/18.webp",
+        "/v18/77.webp"
+      ],
+      "alts": [
+        "Children",
+        "Adults",
+        "Complete beginners",
+        "New Muslims"
+      ],
+      "label": "Who is it for?"
+    },
+    "arabic-steps": {
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
+      "texts": [
+        "How do you start?",
+        "Start in three simple steps",
+        "Book a placement test",
+        "Send your details and choose a suitable time for the test.",
+        "Find your stage and level",
+        "We assess your skills and set the right stage and level for you.",
+        "Start your live classes",
+        "Join your teacher and start learning with a clear, organised plan.",
+        "Book a free placement test →"
+      ],
+      "links": [
+        "/placement?program=arabic"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "How to start"
+    },
+    "arabic-faq": {
+      "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details><details><summary>__T17__</summary><p>__T18__</p></details></div></div>",
+      "texts": [
+        "Frequently asked questions",
+        "Is the program suitable for someone who knows no Arabic at all?",
+        "Yes. A student can start from the Arabic Alphabet stage, Level 0.",
+        "Which book does the program use?",
+        "The program is built on the Al-Arabiyyah Bayna Yadayk series, with extra exercises and activities.",
+        "How many stages does the program have?",
+        "A foundation stage, then four main stages: beginner, intermediate, advanced and proficient.",
+        "How many levels are in each stage?",
+        "Each main stage has eight levels in two parts, with four levels in each part.",
+        "Does every student start at Level 0?",
+        "No. The placement test sets the right starting point for each student.",
+        "Is the program suitable for children and adults?",
+        "Yes. Explanations and activities are adapted to each student's age and level.",
+        "Does the student learn grammar?",
+        "Yes. Grammar and sentence structures are taught in a simple, practical way.",
+        "Is there homework and assessment?",
+        "Yes. Students get exercises, reviews and regular assessments.",
+        "Can I choose a male or female teacher?",
+        "We do our best to meet this preference, depending on the teachers and times available."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Frequently asked questions"
+    },
+    "islamic-intro": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"ala-intro\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-intro-text\"><h2>__T0__</h2><p>__T1__</p><p>__T2__</p><ul class=\"ala-list\"><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li></ul><p>__T8__</p></div></div></div>",
+      "texts": [
+        "Learn what you need, following your interests and goals",
+        "The Islamic Studies Program offers four independent tracks, so the student chooses the field to focus on instead of following a general curriculum that does not fit their needs.",
+        "A student can study one track or combine several. The topics and depth of study are set according to:",
+        "The student's age.",
+        "Their previous knowledge.",
+        "Their learning goals.",
+        "The questions they want to understand.",
+        "The time available for study.",
+        "Content is taught in clear language for non-native speakers of Arabic, with Islamic terms explained and knowledge linked to daily life."
+      ],
+      "links": [],
+      "images": [
+        "/v18/64.webp"
+      ],
+      "alts": [
+        "Islamic books and a lantern"
+      ],
+      "label": "About the program"
+    },
+    "islamic-who": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T13__</p></div><div class=\"ala-grid cols3 ala-audience\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><img alt=\"__A5__\" loading=\"lazy\" src=\"__I5__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article></div></div>",
+      "texts": [
+        "Who is the program for?",
+        "Children",
+        "Simple lessons with stories, pictures and activities.",
+        "Teenagers",
+        "Content that strengthens understanding of Islam and Islamic identity.",
+        "Adults",
+        "Organised study of creed, worship, Seerah and hadith.",
+        "New Muslims",
+        "A gradual start to understanding the basics of Islam.",
+        "Muslim families in the West",
+        "Support for understanding the religion and keeping Islamic identity.",
+        "Those with prior knowledge",
+        "A deeper plan to organise knowledge and fill the gaps.",
+        "A flexible program for different needs"
+      ],
+      "links": [],
+      "images": [
+        "/v18/65.webp",
+        "/v18/66.webp",
+        "/v18/72.webp",
+        "/v18/77.webp",
+        "/v18/1.webp",
+        "/v18/28.webp"
+      ],
+      "alts": [
+        "Children",
+        "Teenagers",
+        "Adults",
+        "New Muslims",
+        "Muslim families in the West",
+        "Those with prior knowledge"
+      ],
+      "label": "Who is it for?",
+      "ar": [
+        "لمن يناسب البرنامج؟",
+        "الأطفال",
+        "دروس مبسطة بالقصص والصور والأنشطة.",
+        "المراهقون",
+        "محتوى يعزز فهم الإسلام والهوية الإسلامية.",
+        "الكبار",
+        "دراسة منظمة للعقيدة والعبادات والسيرة والحديث.",
+        "المسلمون الجدد",
+        "بداية تدريجية لفهم أساسيات الإسلام.",
+        "الأسر المسلمة في الغرب",
+        "دعم لفهم الدين والمحافظة على الهوية.",
+        "من لديهم معرفة سابقة",
+        "خطة أعمق لتنظيم المعرفة واستكمال النواقص.",
+        "برنامج مرن يناسب احتياجات مختلفة"
+      ]
+    },
+    "islamic-steps": {
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
+      "texts": [
+        "How do you start?",
+        "Start in three simple steps",
+        "Choose your track",
+        "Choose creed, fiqh, Seerah or hadith, or combine more than one track.",
+        "Book a learning consultation",
+        "We set the student's level and learning goals.",
+        "Start your own plan",
+        "Start your classes with a plan that fits your needs.",
+        "Book a free learning consultation →"
+      ],
+      "links": [
+        "/placement?program=islamic"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "How to start"
+    },
+    "islamic-faq": {
+      "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details><details><summary>__T17__</summary><p>__T18__</p></details><details><summary>__T19__</summary><p>__T20__</p></details><details><summary>__T21__</summary><p>__T22__</p></details></div></div>",
+      "texts": [
+        "Frequently asked questions",
+        "Must the student study all four tracks?",
+        "No. They can choose one track or combine several.",
+        "Are there fixed levels?",
+        "No. The plan is built around the student's age, knowledge and goals.",
+        "Can I study fiqh only?",
+        "Yes. The Fiqh and Worship track can be studied on its own.",
+        "Can Seerah and hadith be combined?",
+        "Yes, they can be combined in one study plan.",
+        "Is the program suitable for children?",
+        "Yes. Topics are taught in a way that suits their age.",
+        "Is it suitable for new Muslims?",
+        "Yes, with a gradual plan that starts with the basics.",
+        "Are the classes live?",
+        "Yes. All classes are live online.",
+        "Can I ask for a specific topic?",
+        "Yes. A plan can be prepared for a particular Islamic topic.",
+        "Is there homework?",
+        "Short reviews or activities may be set, depending on the track.",
+        "How is progress assessed?",
+        "Through discussions, activities and reviews.",
+        "Can I change track after starting?",
+        "Yes. You can change track or add a new one in coordination with the teacher."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Frequently asked questions"
+    },
+    "quran-intro": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"ala-intro\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-intro-text\"><h2>__T0__</h2><p>__T1__</p><p>__T2__</p><p>__T3__</p></div></div></div>",
+      "texts": [
+        "Learn to read from the beginning, clearly and step by step",
+        "The Qur'an Reading Program helps the student move from recognising the Arabic letters and their sounds to reading the Holy Qur'an more clearly and independently.",
+        "The program moves gradually through short vowels, long vowels, sukoon, shaddah and tanween, and building syllables and words, then applies these skills to reading verses and surahs.",
+        "In class the student gets direct practice, organised repetition and continuous correction that helps fix pronunciation and reading mistakes."
+      ],
+      "links": [],
+      "images": [
+        "/v18/69.webp"
+      ],
+      "alts": [
+        "The Qur'an on a stand"
+      ],
+      "label": "About the program"
+    },
+    "quran-who": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols3 ala-audience\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><img alt=\"__A5__\" loading=\"lazy\" src=\"__I5__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article></div></div>",
+      "texts": [
+        "Who is the program for?",
+        "Children",
+        "Simple, interactive lessons that help children learn the letters, read words and move on to reading short verses.",
+        "Adults",
+        "An organised path for anyone who wants to start reading the Qur'an or improve their basic reading.",
+        "Complete beginners",
+        "For those who do not know the Arabic letters or cannot yet read words correctly.",
+        "Those who read with difficulty",
+        "Helps students who often stop, or mix up letters and vowels while reading.",
+        "New Muslims",
+        "A clear start that helps new Muslims learn the letters and read surahs and basic phrases.",
+        "Those who want to read better",
+        "For those who can read but need more fluency, accuracy and confidence."
+      ],
+      "links": [],
+      "images": [
+        "/v18/70.webp",
+        "/v18/67.webp",
+        "/v18/24.webp",
+        "/v18/29.webp",
+        "/v18/77.webp",
+        "/v18/73.webp"
+      ],
+      "alts": [
+        "Children",
+        "Adults",
+        "Complete beginners",
+        "Those who read with difficulty",
+        "New Muslims",
+        "Those who want to read better"
+      ],
+      "label": "Who is it for?"
+    },
+    "quran-faq": {
+      "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details><details><summary>__T17__</summary><p>__T18__</p></details><details><summary>__T19__</summary><p>__T20__</p></details></div></div>",
+      "texts": [
+        "Frequently asked questions",
+        "Is the program suitable for someone who does not know the Arabic letters?",
+        "Yes. The first stage starts with the letters, their sounds and the basic vowels.",
+        "Is the program suitable for children and adults?",
+        "Yes. Teaching style and activity length are adapted to each student's age and level.",
+        "Does the student study Tajweed in this program?",
+        "The student learns what is needed to read correctly; the detailed rules of Tajweed are taught in the Tajweed Program.",
+        "Must the student start at the first stage?",
+        "No. The placement test sets the right stage for each student.",
+        "Are classes one-to-one or in groups?",
+        "That depends on the plans available; the academy team explains the options when you register.",
+        "Are the classes live?",
+        "Yes. Classes are live online, with interaction and instant correction.",
+        "Does the student get homework?",
+        "The student may get a short amount of reading or review between classes.",
+        "How is progress followed?",
+        "The teacher follows the letters, words and skills the student has mastered and the mistakes that still need practice.",
+        "When can the student read from the Mushaf?",
+        "It depends on the starting level, the number of classes, practice and commitment. The student moves to the Mushaf once they master the basic skills needed.",
+        "Can I choose a male or female teacher?",
+        "We do our best to meet the preference of the student or parent, depending on the teachers and times available."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Frequently asked questions"
+    },
+    "tajweed-intro": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"ala-intro\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-intro-text\"><h2>__T0__</h2><p>__T1__</p><p>__T2__</p><ul class=\"ala-list\"><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li></ul><p>__T9__</p></div></div></div>",
+      "texts": [
+        "Learn the rule and apply it as you recite",
+        "The Tajweed Program is for students who can read the Holy Qur'an and want to improve their pronunciation, apply the rules accurately and reduce common recitation mistakes.",
+        "The program does not rely on memorising definitions alone; it combines:",
+        "A clear explanation of each rule.",
+        "Listening to the correct model.",
+        "Practice on selected words and examples.",
+        "Direct application from the Mushaf.",
+        "Individual correction while reading.",
+        "Reviews and practical tests.",
+        "Students move from the basics of Tajweed to elongation and articulation points, then letter characteristics and precise pronunciation, ending with stopping and starting and advanced topics."
+      ],
+      "links": [],
+      "images": [
+        "/v18/26.webp"
+      ],
+      "alts": [
+        "A Qur'anic verse with Tajweed"
+      ],
+      "label": "About the program"
+    },
+    "tajweed-who": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols3 ala-audience\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><img alt=\"__A5__\" loading=\"lazy\" src=\"__I5__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article></div></div>",
+      "texts": [
+        "Who is the program for?",
+        "Beginners in Tajweed",
+        "For students who can read the Qur'an but have not studied the rules in an organised way.",
+        "Those who want to correct their recitation",
+        "For those who read the Qur'an and need to fix mistakes in pronunciation, elongation, ghunnah and heavy and light letters.",
+        "Children ready for Tajweed",
+        "Graded content with simple explanations and practice suited to age and reading level.",
+        "Adults",
+        "An organised path that helps learners understand the rules and apply them correctly.",
+        "Those who memorise the Qur'an",
+        "Improves recitation to the teacher, corrects articulation and fixes the rules during memorisation and review.",
+        "Advanced students",
+        "For those who want to study stopping and starting, the Uthmani script, sakt, ishmam and rawm, and special cases in the narration of Hafs."
+      ],
+      "links": [],
+      "images": [
+        "/v18/60.webp",
+        "/v18/31.webp",
+        "/v18/4.webp",
+        "/v18/72.webp",
+        "/v18/28.webp",
+        "/v18/33.webp"
+      ],
+      "alts": [
+        "Beginners in Tajweed",
+        "Those who want to correct their recitation",
+        "Children ready for Tajweed",
+        "Adults",
+        "Those who memorise the Qur'an",
+        "Advanced students"
+      ],
+      "label": "Who is it for?"
+    },
+    "tajweed-learn": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><ul class=\"ala-topics\"><li>__T1__</li><li>__T2__</li><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li><li>__T9__</li><li>__T10__</li><li>__T11__</li><li>__T12__</li><li>__T13__</li><li>__T14__</li><li>__T15__</li><li>__T16__</li><li>__T17__</li><li>__T18__</li><li>__T19__</li></ul></div>",
+      "texts": [
+        "What will the student learn?",
+        "The meaning of Tajweed and why it matters.",
+        "Types of recitation mistakes.",
+        "Isti'adhah and Basmalah.",
+        "The rules of Noon Sakinah and Tanween.",
+        "The rules of Meem Sakinah.",
+        "The rules of Laam Sakinah.",
+        "Types of Madd and their lengths.",
+        "Articulation points of the letters (Makharij).",
+        "Characteristics of the letters (Sifat).",
+        "Qalqalah.",
+        "Heavy and light letters (Tafkheem and Tarqeeq).",
+        "The rules of Raa'.",
+        "Identical, close and similar letters (Mutamathilain, Mutaqaribain, Mutajanisain).",
+        "Hamzat al-Wasl and the meeting of two sakin letters.",
+        "Selected rules of the Uthmani script.",
+        "Stopping and starting, and the stopping signs.",
+        "Sakt, Ishmam and Rawm.",
+        "Some advanced phonetic topics.",
+        "Applying the rules during recitation."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "What will the student learn?"
+    },
+    "tajweed-steps": {
+      "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
+      "texts": [
+        "How do you start?",
+        "Start in three steps",
+        "Book a placement test",
+        "Send the student's details and choose a suitable time.",
+        "Read to the teacher",
+        "The teacher listens to the recitation and assesses the reading, articulation and the rules the student already knows.",
+        "Start at the right level",
+        "The first, second, third or fourth level is recommended according to the assessment.",
+        "Book a free placement test →"
+      ],
+      "links": [
+        "/placement?program=tajweed"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "How to start"
+    },
+    "tajweed-faq": {
+      "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details><details><summary>__T17__</summary><p>__T18__</p></details><details><summary>__T19__</summary><p>__T20__</p></details><details><summary>__T21__</summary><p>__T22__</p></details></div></div>",
+      "texts": [
+        "Frequently asked questions",
+        "Is the program suitable for someone who cannot read the Qur'an?",
+        "The Tajweed Program is mainly for those who can read words and verses. A beginner in reading starts with the Qur'an Reading Program.",
+        "How many levels does the program have?",
+        "Four graded levels.",
+        "How many hours are in each level?",
+        "Each level has 20 teaching hours.",
+        "How long is the whole program?",
+        "The four levels total 80 teaching hours.",
+        "Must I start at the first level?",
+        "No. The placement test sets the right starting point.",
+        "Is the program theoretical or practical?",
+        "It combines explaining the rules with direct application and correction during recitation.",
+        "Are the articulation points taught?",
+        "Yes. Level 2 covers the articulation points with practical application.",
+        "Does the program include stopping and starting?",
+        "Yes. It is studied in depth in Level 4.",
+        "Is the program suitable for children?",
+        "Yes, as long as the child can read the Qur'an well enough to benefit from the explanation of the rules.",
+        "Are there tests?",
+        "Yes. The levels include reviews and oral and practical tests.",
+        "Can I choose a male or female teacher?",
+        "We do our best to meet the preference, depending on the times and teachers available."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Frequently asked questions"
+    },
+    "programs-intro": {
+      "html": "<div class=\"ala-section wrap\"><div class=\"ala-lead-panel\"><p>__T0__</p><p>__T1__</p></div></div>",
+      "texts": [
+        "You can start by learning the Arabic letters, build your listening, speaking, reading and writing skills, learn to read the Qur’an from the beginning, improve how you pronounce the letters and apply the rules of Tajweed, or choose a particular field of Islamic studies that matches your interests and goals.",
+        "Programs are taught in live online classes with specialist teachers, with plans that suit each student’s level, age and learning needs."
+      ],
+      "ar": [
+        "يمكنك البدء من تعلّم الحروف العربية، أو تطوير مهاراتك في الاستماع والمحادثة والقراءة والكتابة، أو تعلّم قراءة القرآن من البداية، أو تحسين مخارج الحروف وتطبيق أحكام التجويد، أو اختيار مجال محدد في الدراسات الإسلامية وفق اهتماماتك وأهدافك.",
+        "تُقدَّم البرامج من خلال حصص مباشرة أونلاين مع معلمين متخصصين، وخطط تناسب مستوى الطالب وعمره واحتياجاته التعليمية."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "About our programs"
+    },
+    "programs-faq": {
+      "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><p class=\"ala-faq-lead\">__T1__</p><details><summary>__T2__</summary><p>__T3__</p></details><details><summary>__T4__</summary><p>__T5__</p></details><details><summary>__T6__</summary><p>__T7__</p></details><details><summary>__T8__</summary><p>__T9__</p></details><details><summary>__T10__</summary><p>__T11__</p></details><details><summary>__T12__</summary><p>__T13__</p></details><details><summary>__T14__</summary><p>__T15__</p></details></div></div>",
+      "texts": [
+        "Frequently asked questions",
+        "Get in touch, and we will help you choose the program and the right starting point for your level and goal.",
+        "What is the difference between the Arabic program and the Qur’an reading program?",
+        "The Arabic program focuses on communication, reading and writing skills, while the Qur’an reading program focuses on learning to read Qur’anic words and verses.",
+        "Can I start directly with the Tajweed program?",
+        "Yes, if you can read the Qur’an. If you read with difficulty, start with the Qur’an reading program.",
+        "Are the programs suitable for children and adults?",
+        "Yes. Lessons and content are adapted to age, level and needs.",
+        "Can I study more than one program?",
+        "Yes, depending on the time available and the teacher’s recommendation.",
+        "Are the classes live?",
+        "Yes. All classes are live online, with interaction and instant correction.",
+        "Can I choose a male or female teacher?",
+        "We try to meet the request, depending on availability and suitable times.",
+        "Are the programs for native Arabic speakers?",
+        "No. The programs are designed for non-native speakers of Arabic, and explanations can be given in English when needed."
+      ],
+      "ar": [
+        "الأسئلة الشائعة",
+        "تواصل معنا، وسنساعدك على اختيار البرنامج ونقطة البداية المناسبة لمستواك وهدفك.",
+        "ما الفرق بين برنامج اللغة العربية وبرنامج قراءة القرآن؟",
+        "يركّز برنامج اللغة العربية على مهارات التواصل والقراءة والكتابة، بينما يركّز برنامج قراءة القرآن على تعلّم قراءة الكلمات والآيات القرآنية.",
+        "هل يمكنني البدء مباشرة ببرنامج التجويد؟",
+        "نعم، إذا كنت تستطيع قراءة القرآن. أما إذا كنت تقرأ بصعوبة، فابدأ ببرنامج قراءة القرآن.",
+        "هل البرامج مناسبة للأطفال والكبار؟",
+        "نعم، تُكيّف الدروس والمحتوى وفق العمر والمستوى والاحتياج.",
+        "هل يمكن الجمع بين أكثر من برنامج؟",
+        "نعم، وفق الوقت المتاح وتوصية المعلم.",
+        "هل الحصص مباشرة؟",
+        "نعم، جميع الحصص التعليمية مباشرة أونلاين، مع التفاعل والتصحيح الفوري.",
+        "هل يمكن اختيار معلم أو معلمة؟",
+        "نحاول تلبية الطلب وفق التوافر والمواعيد المناسبة.",
+        "هل البرامج مناسبة للناطقين بالعربية؟",
+        "لا، البرامج مخصصة لغير الناطقين بالعربية، ويمكن تقديم الشرح بالإنجليزية عند الحاجة."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Frequently asked questions"
+    }
+  }
+}

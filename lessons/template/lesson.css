@@ -1,0 +1,151 @@
+:root{--ivory:#FBF7EF;--paper:#fffdf8;--teal:#0E4F55;--teal2:#0a3d42;--turq:#1FA2A6;--gold:#C9A24A;--char:#2B2B2B;--muted:#5f6b6b;--line:#e8dfcd;--ok:#1f7a3d;--bad:#b3261e;--verb:#0E4F55;--noun:#A87720;--particle:#7a4fa0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--ivory);color:var(--char);font:16px/1.65 Arial,Helvetica,sans-serif}
+.ar{font-family:Arial,Helvetica,sans-serif;font-size:1.05em;unicode-bidi:isolate}
+button{font-family:inherit}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#14646b 0%,var(--teal) 45%,var(--teal2) 100%);color:#fff;padding:24px clamp(18px,4vw,44px);display:flex;gap:26px;align-items:center}
+.hero::after{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M30 4l7.6 18.4L56 30l-18.4 7.6L30 56l-7.6-18.4L4 30l18.4-7.6z'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.seal{position:relative;z-index:1;flex:none;width:140px;height:140px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(160deg,#f6ead0,#e3cb94);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 6px rgba(255,255,255,.35)}
+.seal span{font-family:"Amiri Quran","Amiri",serif;font-size:2.8rem;color:var(--teal2);line-height:1;margin-top:-14px}
+.seal small{position:absolute;bottom:14px;font-size:.68rem;letter-spacing:.16em;color:var(--teal);font-weight:700}
+.hero-text{position:relative;z-index:1}
+.hero .brand{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#cfe9ea}
+.hero h1{margin:6px 0 4px;font-size:clamp(1.4rem,3vw,2rem)}
+.hero h1 .ar{color:#f3e3b8}
+.hero .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hero .facts span{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.13);font-size:.85rem}
+.hero .facts .book{background:var(--gold);color:var(--teal2);font-weight:700}
+.hero .sub{margin:10px 0 0;color:#cfe9ea;font-size:.88rem}
+/* Tabs */
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;padding:8px clamp(12px,3vw,40px);background:rgba(255,253,248,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(14,79,85,.05);scrollbar-width:thin}
+nav.tabs button{flex:none;border:0;background:none;padding:9px 15px;border-radius:99px;font-size:.92rem;color:var(--char);cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{background:#f1ebdd}
+nav.tabs button.on{background:var(--teal);color:#fff}
+nav.tabs button.seen:not(.on)::after{content:" ✓";color:var(--turq)}
+main{max-width:1060px;margin:0 auto;padding:22px clamp(12px,3vw,28px) 40px}
+main section{display:none;animation:in .25s ease}
+main section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{margin:6px 0 16px;color:var(--teal);font-size:1.45rem}
+h3{margin:26px 0 10px;color:var(--teal2);font-size:1.1rem}
+h2 .sep,h3 .sep{color:var(--gold)}
+/* Verse */
+.verse{margin:0 0 14px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(14,79,85,.06);overflow:hidden}
+.ayah{padding:24px 20px 16px;text-align:center;font-family:"Amiri Quran","Amiri",serif;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:2.2;color:var(--teal2);background:linear-gradient(180deg,#fffdf8,#f8f1e1)}
+.ayah .w,.ayah .end{font:inherit;color:inherit;background:none;border:0;padding:0 3px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s}
+.ayah .w:hover{background:#f3e3b8}
+.ayah .w.live{background:var(--gold);color:#fff}
+.ayah .end{color:var(--gold);font-size:.72em}
+.ayah .end:hover{color:var(--teal)}
+.verse .trans{margin:0;padding:12px 20px;background:var(--teal);color:#e9f4f4;text-align:center;font-size:1.04rem}
+.audio-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#fbf8f1}
+.audio-row small{color:var(--muted)}
+.surah-bar{border-radius:14px;margin:0 0 12px;border:1px solid var(--line)}
+button.play,.btn,.check,.check-fill,.show-fill,.reset{font-size:.9rem;padding:7px 14px;border-radius:99px;border:1px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+button.play:hover,.btn:hover,.check:hover,.check-fill:hover,.show-fill:hover,.reset:hover{background:var(--teal);color:#fff}
+button.play.playing{background:var(--turq);border-color:var(--turq);color:#fff}
+.chips{position:sticky;top:52px;z-index:10;display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:8px 0;background:var(--ivory)}
+.chips a{padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--teal);text-decoration:none;font-size:.85rem}
+.chips a:hover{border-color:var(--turq);background:#eef7f7}
+.video{margin:16px 0;border-radius:18px;overflow:hidden;background:#0a3d42;aspect-ratio:16/9;max-height:460px;width:100%}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block}
+.video:has(.video-soon){aspect-ratio:auto;height:170px}
+.video-soon{height:100%;display:grid;place-content:center;justify-items:center;gap:6px;color:#cfe9ea}
+.video-soon span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:1.4rem}
+.video-soon b{color:#fff}
+/* Tables */
+.tbl{overflow-x:auto;margin:8px 0 16px;border-radius:16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse}
+th{background:var(--teal);color:#fff;text-align:start;padding:11px 14px;font-size:.88rem;font-weight:600}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even) td{background:#fcfaf5}
+tbody tr:hover td{background:#fdf3d7}
+.qw{font-family:"Amiri Quran","Amiri",serif;font-size:1.55rem;color:var(--teal2);background:none;border:0;padding:2px 8px;border-radius:10px;line-height:1.7}
+button.qw{cursor:pointer}
+button.qw:hover{background:#f3e3b8}
+button.qw::after{content:" 🔊";font-size:.5em;opacity:.45;font-family:Arial}
+button.qw.live{background:var(--gold);color:#fff}
+/* Cards */
+.card-x{margin:14px 0;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--gold);scroll-margin-top:110px}
+.card-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h h3{margin:0;flex:1}
+.card-h .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f3e3b8;color:var(--teal2)}
+.card-x p{margin:10px 0 0}
+.speak{border:1px solid var(--line);background:#fbf8f1;border-radius:99px;padding:5px 12px;font-size:.82rem;cursor:pointer;color:var(--teal)}
+.speak:hover,.speak.on{background:var(--teal);color:#fff}
+/* Word map */
+.wordmap{margin:10px 0 18px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{min-width:124px;padding:10px 12px 12px;border-radius:16px;text-align:center;display:grid;gap:3px;border:2px solid;background:#fff}
+.tile.verb{border-color:var(--verb);background:#eaf3f3}
+.tile.noun{border-color:var(--noun);background:#fbf4e4}
+.tile.particle{border-color:var(--particle);background:#f3edf8}
+.tile .qw.big{font-size:1.9rem;padding:0 6px}
+.tile .kind{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tile.verb .kind{color:var(--verb)}.tile.noun .kind{color:var(--noun)}.tile.particle .kind{color:var(--particle)}
+.tile .role{font-size:.95rem}
+.tile .role-en{font-size:.78rem;color:var(--muted)}
+.legend{display:flex;gap:14px;justify-content:center;margin:12px 0 4px;font-size:.8rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.legend .verb::before{background:var(--verb)}.legend .noun::before{background:var(--noun)}.legend .particle::before{background:var(--particle)}
+.relations{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.relations li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:#fbf8f1;margin:0}
+.relations .rel-a,.relations .rel-b{font-family:"Amiri Quran","Amiri",serif;font-size:1.3rem;color:var(--teal2)}
+.relations .arrow{color:var(--gold);font-weight:700}
+.relations small{color:var(--muted);font-size:.86rem}
+ul{padding-inline-start:22px}
+li{margin:4px 0}
+.note{margin:12px 0;padding:12px 14px;border-radius:12px;background:#eef7f7;border-inline-start:4px solid var(--turq)}
+.note b{color:var(--teal)}
+.lead{font-size:1.04rem}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+/* Exercises */
+.mcq{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.mcq .q{margin:0 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcq.row .opts{grid-template-columns:repeat(3,1fr)}
+.opt{font-size:1rem;text-align:start;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fbf8f1;cursor:pointer}
+.opt:hover{border-color:var(--turq)}
+.opt.right{background:#e6f4ea;border-color:var(--ok)}
+.opt.wrong{background:#fbe9e7;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-weight:600;min-height:1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{position:sticky;bottom:10px;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--teal);color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score .reset{border-color:#fff;color:#fff;background:transparent}
+.written{margin:14px 0}
+.written .q{margin:0 0 6px}
+textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical}
+details.model{margin-top:6px}
+details.model summary{cursor:pointer;color:var(--teal);font-weight:600}
+details.model p{margin:6px 0;padding:10px 12px;border-radius:10px;background:#f1f8f1}
+.classify{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;align-items:center}
+.cls-row{padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;gap:8px;align-items:center}
+.cls-row .qw{font-size:1.3rem}
+.cls-row select{margin-inline-start:auto;font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line)}
+.classify .check{grid-column:1/-1;justify-self:start}
+.mark{font-weight:700;margin-inline-start:4px}
+.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+.fill input{width:100%;font:inherit;font-size:1.1rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{perspective:800px;height:110px;cursor:pointer;border:0;background:none;padding:0;font:inherit}
+.card .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;backface-visibility:hidden;padding:8px;text-align:center}
+.card .f{background:#fff;border:1px solid var(--line);font-family:"Amiri Quran","Amiri",serif;font-size:1.7rem;color:var(--teal2)}
+.card .b{background:var(--teal);color:#fff;transform:rotateY(180deg)}
+.check-list label{display:block;padding:6px 0}
+.refs a{color:var(--teal);word-break:break-all}
+.toggle{display:block;margin:6px 0 12px}
+.hide-irab .irab{filter:blur(6px);cursor:pointer}
+.hide-irab .irab.show{filter:none}
+.model-ayah{margin:0 0 14px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);text-align:center}
+.model-ayah .ayah{font-size:clamp(1.7rem,4vw,2.3rem)}
+.model-ayah figcaption{padding:8px;color:var(--muted);font-size:.9rem}
+footer{max-width:1060px;margin:0 auto 30px;padding:0 20px;color:var(--muted);font-size:.8rem}
+@media(max-width:700px){.hero{gap:14px;padding:16px}.seal{width:84px;height:84px;border-radius:16px}.seal span{font-size:1.7rem;margin:0}.seal small{display:none}.hero .sub{display:none}.opts,.mcq.row .opts{grid-template-columns:1fr}.chips{top:50px}.tile{min-width:96px}}
+
+/* In the platform's reader the contents are at its side, so the row of sections hides. */
+body.hosted nav.tabs{display:none}

@@ -1,0 +1,40 @@
+---
+description: UMA Academy — how this project works and what must never happen
+alwaysApply: true
+---
+
+# UMA Academy (website + LMS)
+
+Next.js 16 (App Router, webpack), React 19, TypeScript. Data in Supabase
+(`public.academy_records`: id, kind, data, position). Hosted on Vercel.
+Read `ARCHITECTURE.md`, `SECURITY.md` and `DATABASE_SCHEMA.md` before large changes.
+
+## Where things are
+- Domain rules and every action: `lib/domain.ts` (`operate()`, `view()`, `guardianView()`); the server checks every action.
+- Dashboards (admin, teacher, student, parent): `ui/Portal.tsx` (`nav` per role) and `ui/*.tsx`.
+- Arabic UI strings: `ui/i18n.ts` (`tx("English key")`; add the Arabic beside it).
+- Public website pages: `app/[[...path]]/route.ts`, `lib/site.ts`, `lib/storefront.ts`, `lib/reader.ts`; scripts in `public/*.js`, styles in `public/website.css`.
+- Dashboard styles: `app/portal.css` (the build generates `app/dark.css` and `public/dark-site.css` from it).
+- Lesson board: `board/`. Interactive surah lessons: `lessons/` (template, build, check, upload: see `lessons/README.md`).
+- Book studio player: `lib/ebook.ts`.
+
+## Commands
+- `npm run build` · `npm run check` (types) · `npm test` (unit) · `npx playwright test --trace off` (e2e, local data only).
+- Local run with test data, no real database: `ACADEMY_LOCAL=1 ACADEMY_SESSION_SECRET=<random> SUPABASE_URL= PREVIEW_ADMIN=<pw> PREVIEW_TEACHER=<pw> PREVIEW_STUDENT=<pw> npm start`.
+
+## Never
+- The preview deployment uses the PRODUCTION database: never save fake data, fake keys or test settings there. After any direct database write, bump `academy_private.version.revision`.
+- Do not deploy to production without the owner's explicit approval.
+- Never commit secrets or put keys in code, chat or files; keys live in Vercel env or the Integrations page (write-only, never sent to the browser).
+- The old site uma-academy.example is read-only (GET only).
+- No model IDs in code or commits.
+
+## Content rules
+- Qur'an text verbatim from verified sources only; keep the required attributions; recitation is Muhammad Siddiq Al-Minshawi.
+- Islamic content: never depict prophets.
+- Change only what was asked; keep approved designs, images and wording.
+
+## Quality bar (Workframe 2027)
+- All four dashboards pass axe WCAG 2.2 AA with zero violations: keep it so (contrast ≥ 4.5:1, labels on every control, one h1, no skipped heading levels, targets ≥ 24px, no layout shift).
+- Strict CSP with a per-request nonce (`proxy.ts`, `lib/csp.ts`): no inline scripts or handlers; a preview in an iframe `srcdoc` must carry the page nonce (`ui/nonce.ts`). `CSP_ENFORCE=1` enforces it (on for Vercel preview deployments; production still report-only).
+- Every user input validated on the server; rate limits on sign-in and forms.

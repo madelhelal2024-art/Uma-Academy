@@ -1,0 +1,2 @@
+# Scheduling architecture
+The App Router serves the existing role portals. Calendar owns the date range and ICS export. Portal renders session actions and Support decisions. The academy API resolves the caller before dispatch to lib/domain.ts. requestTime adds a ticket without modifying the session. reviewTime routes approval through the existing reschedule operation. Reports derive hours from session intervals. No external reminder service is started.

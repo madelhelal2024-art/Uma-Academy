@@ -1,0 +1,16 @@
+.next/
+.env*
+!.env.example
+node_modules/
+.vercel/
+*.tsbuildinfo
+.test-state*
+test-results/
+playwright-report/
+supabase/.temp/
+next-env.d.ts
+__pycache__/
+*.pyc
+public/board/quran/
+.test-board*
+.lighthouseci/
