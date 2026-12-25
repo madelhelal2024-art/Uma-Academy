@@ -182,14 +182,15 @@ const freshPassword = () => {
   return [...crypto.getRandomValues(new Uint32Array(14))].map((n) => set[n % set.length]).join("");
 };
 // Registering a learner: the learner, the parent and the group in one step.
-export function RegisterStudent({ rows, users, admin, busy, send }: Base & { admin: boolean; busy: boolean; send: Send }) {
+// From an inquiry, the form starts with what the family already said.
+export function RegisterStudent({ rows, users, admin, busy, send, lead }: Base & { admin: boolean; busy: boolean; send: Send; lead?: Row }) {
   const empty = () => ({ name: "", email: "", phone: "", password: freshPassword() });
-  const [learner, setLearner] = useState(empty);
-  const [parent, setParent] = useState(empty);
+  const [learner, setLearner] = useState(() => ({ ...empty(), name: lead?.title || "" }));
+  const [parent, setParent] = useState(() => ({ ...empty(), name: lead?.guardian || "", phone: lead?.phone || "", email: lead?.email || "" }));
   const [mode, setMode] = useState("new");
   const [existing, setExisting] = useState("");
   const [course, setCourse] = useState("");
-  const [about, setAbout] = useState({ program: programs[0], born: "", country: "" });
+  const [about, setAbout] = useState({ program: lead?.program || programs[0], born: "", country: lead?.country || "" });
   const [done, setDone] = useState<{ name: string; email: string; password: string }[]>([]);
   const parents = users.filter((u) => u.role === "parent" && u.enabled !== false);
   const groups = groupsOf(rows);
@@ -244,6 +245,7 @@ export function RegisterStudent({ rows, users, admin, busy, send }: Base & { adm
             student: learner,
             parent: mode === "new" ? parent : mode === "existing" ? { id: existing } : undefined,
             course: (admin && course) || undefined,
+            lead: lead?.id,
             ...about,
           });
           if (!ok) return;

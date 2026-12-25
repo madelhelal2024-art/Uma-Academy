@@ -77,5 +77,5 @@ test("a learner who came late came, and a class belongs to a shift by Cairo's cl
   const [k] = teacherClasses(x.s, x.teacher.id, cairoDay(start).slice(0, 7));
   assert.deepEqual([k.marked, k.present], [1, 1]);
   assert.throws(() => x.run(x.teacher, { action: "create", kind: "attendance", course: x.course.id, student: x.kid.id, ref: c.id, status: "Slept" }));
-  assert.deepEqual(["2026-01-05T07:00:00Z", "2026-01-05T12:59:00Z", "2026-01-05T13:00:00Z", "2026-01-05T22:30:00Z"].map(shiftOf), ["Morning", "Morning", "Evening", "Morning"]);
+  assert.deepEqual(["2026-01-05T07:00:00Z", "2026-01-05T13:59:00Z", "2026-01-05T14:00:00Z", "2026-01-05T22:30:00Z"].map(shiftOf), ["Morning", "Morning", "Evening", "Morning"]);
 });

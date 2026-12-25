@@ -167,11 +167,14 @@ const filePages: Record<string, { roles: Role[]; Page: any }> = {
   "Learner follow-up": { roles: ["admin", "teacher", "secretary", "head", "parent"], Page: later(() => import("./Followup").then((m) => m.default)) },
   "My follow-up": { roles: ["student"], Page: later(() => import("./Followup").then((m) => m.default)) },
   "Monthly attendance": { roles: ["admin", "teacher", "secretary", "head"], Page: later(() => import("./Sheet").then((m) => m.default)) },
+  Inquiries: { roles: ["admin", "secretary"], Page: later(() => import("./Reception").then((m) => m.Inquiries)) },
+  "Book reservations": { roles: ["admin", "secretary", "accountant"], Page: later(() => import("./Reception").then((m) => m.BookOrders)) },
   "Learner file": { roles: ["student", "parent"], Page: later(() => admission().then((m) => m.MyFile)) },
 };
 const accountPages: Record<string, any> = {
   "Student fees": later(() => accounts().then((m) => m.StudentFees)),
   Invoices: later(() => accounts().then((m) => m.Invoices)),
+  "Monthly subscriptions": later(() => accounts().then((m) => m.Subscriptions)),
   "Overdue fees": later(() => accounts().then((m) => m.OverdueFees)),
   Payroll: later(() => accounts().then((m) => m.Payroll)),
   "Extras and deductions": later(() => accounts().then((m) => m.Adjustments)),
@@ -209,6 +212,8 @@ type Section = [string, any, string[]];
 // notices sent before this existed lead there too). The first page of the
 // list that the reader's menu has is used.
 const NOTICE_PAGES: [RegExp, string[], string][] = [
+  [/^Inquiry to follow/i, ["Inquiries"], "Open the inquiries"],
+  [/^Invoice issued/i, ["Invoices"], "Open the invoices"],
   [/^New class booking/i, ["Class bookings"], "Open the class bookings"],
   [/· (Absent|Late|Present|Excused)$/i, ["Attendance"], "Open the attendance"],
   [/^(Class link|New classes?|Classroom|Rescheduled|New time|Enrolled|Scheduled|Cancelled)\b/i, ["Class schedule"], "Open the class schedule"],
@@ -245,8 +250,8 @@ const officeTail: Section = [
 const nav: Record<Role, Section[]> = {
   // The secretariat registers learners and follows classes and attendance.
   secretary: [
-    ["Student registration", UserPlus, ["Register a student", "Learner files", "Data change requests", "Enrollments", "Guardian links"]],
-    ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms today", "Class schedule"]],
+    ["Student registration", UserPlus, ["Inquiries", "Register a student", "Learner files", "Data change requests", "Enrollments", "Guardian links"]],
+    ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms today", "Class schedule", "Book reservations"]],
     officeTail,
   ],
   // A head of department follows the teachers of their department.
@@ -256,7 +261,7 @@ const nav: Record<Role, Section[]> = {
   ],
   // The accountant: learners' fees and teachers' pay by contract.
   accountant: [
-    ["Fees", Receipt, ["Student fees", "Invoices", "Overdue fees"]],
+    ["Fees", Receipt, ["Student fees", "Invoices", "Monthly subscriptions", "Overdue fees", "Book reservations"]],
     ["Salaries", Banknote, ["Payroll", "Extras and deductions", "Advances", "Teacher contracts"]],
     ["Fees setup", Settings, ["Fee items", "Fee plans", "Scholarships"]],
     officeTail,
@@ -265,7 +270,7 @@ const nav: Record<Role, Section[]> = {
     [
       "Supervision",
       ClipboardCheck,
-      ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
+      ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms", "Inquiries", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
     ],
     [
       "People Management",
@@ -344,7 +349,7 @@ const nav: Record<Role, Section[]> = {
         "Affiliate links",
       ],
     ],
-    ["Fees", Receipt, ["Student fees", "Invoices", "Overdue fees"]],
+    ["Fees", Receipt, ["Student fees", "Invoices", "Monthly subscriptions", "Overdue fees", "Book reservations"]],
     ["Salaries", Banknote, ["Payroll", "Extras and deductions", "Advances", "Teacher contracts"]],
     ["Fees setup", Settings, ["Fee items", "Fee plans", "Scholarships"]],
     [

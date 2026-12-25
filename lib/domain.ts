@@ -21,6 +21,7 @@ export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
 import { admissionActions, admissionOperate, bornOn, learnerFile, mayPlace, officeFiles, safetyFor } from "./admission.ts";
+import { closeLead, leadStaff, receptionActions, receptionOperate, receptionRows, websiteLead } from "./reception.ts";
 import { followActions, followOperate, followRows, learnerNotes } from "./followup.ts";
 import { accountActions, accountantView, accountsOperate, contractFor, learnerFees, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
@@ -112,6 +113,14 @@ export type Row = {
   emergency?: string;
   pickup?: string;
   health?: string;
+  // An inquiry (see lib/reception.ts): the guardian's name, the learner's
+  // age and how they heard of the academy. A book reservation's quantity
+  // and, for the secretariat, whether its invoice is paid.
+  guardian?: string;
+  age?: number;
+  source?: string;
+  quantity?: number;
+  settled?: string;
   gross?: number;
   short?: number;
   pay?: PayLine[];
@@ -684,7 +693,7 @@ export const came = (r: Row) => r.status === "Present" || r.status === "Late";
 // The academy's two shifts, by the hour a class starts in Cairo.
 export const SHIFTS = ["Morning", "Evening"];
 export const shiftOf = (start: string) =>
-  SHIFTS[Number(new Date(start).toLocaleString("en-US", { timeZone: "Africa/Cairo", hour: "2-digit", hourCycle: "h23" })) < 15 ? 0 : 1];
+  SHIFTS[Number(new Date(start).toLocaleString("en-US", { timeZone: "Africa/Cairo", hour: "2-digit", hourCycle: "h23" })) < 16 ? 0 : 1];
 // A teacher's past classes in a month (not cancelled), with how many
 // learners were marked and present. Classes older than the archive window
 // are no longer in the live state.
@@ -1130,6 +1139,10 @@ function officeView(s: State, u: User) {
   for (const r of [...officeFiles(s, u), ...followRows(s, u)]) {
     rows.push(r);
     for (const id of [r.author, r.student, r.teacher]) if (id) people.add(id);
+  }
+  if (!head) {
+    rows.push(...receptionRows(s));
+    for (const x of leadStaff(s.users)) people.add(x.id);
   }
   for (const c of rows)
     if (c.kind === "course") for (const id of [c.teacher, ...(c.team || [])]) if (id) people.add(id);
@@ -1637,6 +1650,8 @@ export function publicRequest(s: State, p: any) {
         }),
       );
   }
+  const made = s.rows.find((r) => r.kind === p.kind);
+  if (p.kind !== "contact" && made) websiteLead(s, made);
 }
 // Who receives placement requests: the chosen administrator, if still active.
 export function placementOwner(s: State) {
@@ -1647,6 +1662,7 @@ export function operate(s: State, u: User, p: any): void {
   check(u?.enabled);
   // A learner's file: each action there checks who may take it.
   if (admissionActions.includes(p?.action)) return admissionOperate(s, u, p);
+  if (receptionActions.includes(p?.action)) return receptionOperate(s, u, p);
   if (followActions.includes(p?.action)) return followOperate(s, u, p);
   // Parents follow their children's learning and change nothing, except
   // their part in the community and reading their own notices.
@@ -4552,6 +4568,8 @@ export type Registration = {
   parent?: { id?: string; name: string; email: string; password: string; phone: string };
   course?: string;
   about: { program: string; born?: string; country: string };
+  // The inquiry it came from.
+  lead?: string;
 };
 export function readRegistration(s: State, u: User, p: any): Registration {
   check(u?.enabled && (u.role === "admin" || u.role === "secretary"), "Access denied", 403);
@@ -4586,7 +4604,7 @@ export function readRegistration(s: State, u: User, p: any): Registration {
     check(c?.status === "Published", "Course unavailable", 409);
     roomFor(s, course, "new");
   }
-  return { student, parent, course, about };
+  return { student, parent, course, about, lead: p.lead ? String(p.lead) : undefined };
 }
 export function finishRegistration(
   s: State,
@@ -4612,6 +4630,7 @@ export function finishRegistration(
       ...r.about,
     }),
   );
+  closeLead(s, r.lead, ids.student);
 }
 
 // The website's identity. Fonts are ones every device already has, so pages

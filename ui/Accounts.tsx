@@ -259,6 +259,81 @@ function Statement({ person, rows, me, busy, send, back }: { person: Person; row
     </div>
   );
 }
+// Monthly subscriptions: an invoice each month until they are stopped.
+export function Subscriptions({ rows, users, busy, send }: Props) {
+  const [form, setForm] = useState<"new" | Row | null>(null);
+  const [show, setShow] = useState("Active");
+  const [find, setFind] = useState("");
+  const all = rows.filter((r) => r.kind === "subscription");
+  const active = all.filter((r) => r.status === "Active");
+  const word = find.trim().toLowerCase();
+  const list = all.filter((r) => (!show || r.status === show) && (!word || nameIn(users, r.student).toLowerCase().includes(word))).sort((a, b) => nameIn(users, a.student).localeCompare(nameIn(users, b.student)));
+  const learners = users.filter((u) => u.role === "student" && u.enabled !== false).sort(byName);
+  const groups = rows.filter((r) => r.kind === "course" && rows.some((e) => e.kind === "enrollment" && e.course === r.id && e.status === "Active"));
+  const days: Field = { k: "days", label: "Payment due on day", type: "number", min: 1, max: 28, step: "1", hint: "Of each month, from 1 to 28." };
+  const end: Field = { k: "end", label: "Last month", type: "month", optional: true, hint: "Empty: it goes on until you stop it." };
+  const fee: Field = { k: "amount", label: "Monthly amount", type: "number", min: 0.01 };
+  const close = () => setForm(null);
+  const move = (r: Row, status: string) => send({ action: "subscriptionStatus", id: r.id, status });
+  return (
+    <div className="stack">
+      <Tiles items={[["Active subscriptions", active.length], ["Expected each month", <Money n={active.reduce((n, r) => n + r.amount!, 0)} />], ["Paused", all.filter((r) => r.status === "Paused").length]]} />
+      {form === "new" && (
+        <section className="panel">
+          <Form
+            title="New subscription" busy={busy} cancel={close} init={{ title: tx("Monthly subscription"), start: thisMonth(), days: 5 }}
+            fields={[
+              { k: "who", label: "For", type: "select", options: [...groups.map((g): [string, string] => ["course:" + g.id, tx("Everyone in the group") + ": " + g.title]), ...learners.map((u): [string, string] => ["student:" + u.id, u.name])] },
+              { k: "title", label: "Description" }, fee, { k: "start", label: "First month", type: "month", min: thisMonth() }, days, end,
+            ]}
+            save={({ who, ...v }) => { const [kind, id] = String(who).split(":"); return send({ action: "subscriptionSave", [kind]: id, ...v }); }}
+          />
+        </section>
+      )}
+      {form && form !== "new" && (
+        <section className="panel stack">
+          <h2 dir="auto">{nameIn(users, form.student)} · {form.title}</h2>
+          <Form key={form.id} title="Edit the subscription" busy={busy} cancel={close} init={form} fields={[fee, days, end]} save={(v) => send({ action: "subscriptionSave", id: form.id, ...v })} />
+          <small className="muted">{tx("The change applies from the next invoice.")}</small>
+        </section>
+      )}
+      <section className="panel stack">
+        <div className="row between">
+          <h2>{tx("Monthly subscriptions")}</h2>
+          <div className="row file-filter">
+            <Search value={find} set={setFind} label="Search for a learner" />
+            <select aria-label={tx("Status")} value={show} onChange={(e) => setShow(e.target.value)}>
+              <option value="">{tx("All statuses")}</option>
+              {["Active", "Paused", "Ended"].map((x) => <option key={x} value={x}>{tx(x)}</option>)}
+            </select>
+            <button type="button" className="primary" disabled={!learners.length} onClick={() => setForm("new")}><Plus /> {tx("New subscription")}</button>
+          </div>
+        </div>
+        <small className="muted">{tx("Each invoice is issued when the month begins, and the family is told. Months of a pause are not invoiced.")}</small>
+        <Table
+          head={["Learner", "Description", "Monthly amount", "Due day", "Next invoice", "Last month", "Status", "Actions"]} empty="No subscriptions here"
+          rows={list.slice(0, 200).map((r) => {
+            const name = " · " + nameIn(users, r.student);
+            return {
+              key: r.id,
+              cells: [
+                <b dir="auto">{nameIn(users, r.student)}</b>, <span dir="auto">{r.title}</span>, <Money n={r.amount} />, r.days, r.status === "Active" ? monthText(r.month) : "—", monthText(r.end), <Status v={r.status} />,
+                r.status === "Ended" ? "—" : (
+                  <span className="row lead-actions">
+                    <button type="button" aria-label={tx("Edit") + name} onClick={() => setForm(r)}><Pencil /></button>
+                    <button type="button" disabled={busy} aria-label={tx(r.status === "Paused" ? "Resume it" : "Pause it") + name} onClick={() => move(r, r.status === "Paused" ? "Active" : "Paused")}>{tx(r.status === "Paused" ? "Resume it" : "Pause it")}</button>
+                    {r.status === "Paused" && <button type="button" disabled={busy} aria-label={tx("Stop it for good") + name} onClick={() => move(r, "Ended")}><Ban /> {tx("Stop it for good")}</button>}
+                  </span>
+                ),
+              ],
+            };
+          })}
+        />
+        {list.length > 200 && <small className="muted">{tx("The first 200 are shown. Search to find others.")}</small>}
+      </section>
+    </div>
+  );
+}
 type Invoice = { r: Row } & ReturnType<typeof invoiceState>;
 function InvoiceTable({ list, users, busy, send, named }: { list: Invoice[]; users: Person[]; busy: boolean; send: Send; named?: boolean }) {
   const [open, setOpen] = useState<{ id: string; what: "pay" | "cancel" } | null>(null);

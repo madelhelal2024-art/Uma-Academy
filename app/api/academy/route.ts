@@ -55,6 +55,7 @@ import {
   PAY_CURRENCY,
 } from "../../../lib/domain";
 import { SECRET_NAMES, PUBLIC_NAMES, canStoreSecrets, fromPage, seal, secret } from "../../../lib/secrets";
+import { billSubscriptions } from "../../../lib/accounts";
 import { reports } from "../../../lib/reports";
 import { NextRequest, after } from "next/server";
 export const dynamic = "force-dynamic";
@@ -63,12 +64,21 @@ const skips = (req: NextRequest) => (req.headers.get("x-skip") || "").split(",")
 export async function GET(req: NextRequest) {
   try {
     const clock = stopwatch();
-    const snapshot = await load(),
-      { state } = snapshot;
+    let snapshot = await load();
     clock.mark("load");
-    const u = await identify(state);
+    let u = await identify(snapshot.state);
     clock.mark("identify");
     check(u, "Please sign in", 401);
+    // A new month's subscription invoices, saved before anyone sees them. If
+    // someone else saved first, theirs are read instead.
+    if (billSubscriptions(snapshot.state)) {
+      const id = u.id;
+      await save(snapshot).catch(() => {});
+      snapshot = await load();
+      u = snapshot.state.users.find((x) => x.id === id && x.enabled);
+      check(u, "Please sign in", 401);
+    }
+    const { state } = snapshot;
     await personal(snapshot, u);
     clock.mark("personal");
     const body = compactView(state, u, skips(req));

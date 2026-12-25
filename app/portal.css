@@ -6092,3 +6092,7 @@ td .row.tight button { white-space: nowrap; padding: 6px 10px; }
 .follow-up table bdi, .follow-up table button, .follow-up table .day { white-space: nowrap; }
 .follow-up th, .follow-up td { padding-inline: 8px; }
 .follow-up td { min-width: 96px; overflow-wrap: normal; word-break: normal; }
+.lead-actions { flex-wrap: nowrap; gap: 6px; }
+.lead-actions button { white-space: nowrap; }
+.lead-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lead-log li { border-inline-start: 3px solid #c89b3c; padding: 4px 12px; }

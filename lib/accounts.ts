@@ -45,7 +45,7 @@ const money = (v: unknown, min = 0.01) => {
   check(v !== "" && v != null && Number.isFinite(n) && n >= min && n <= 9_999_999, "Enter a valid amount", 400);
   return cents(n);
 };
-const whole = (v: unknown, min: number, max: number) => {
+export const whole = (v: unknown, min: number, max: number) => {
   const n = Number(v);
   check(Number.isInteger(n) && n >= min && n <= max, "Enter a valid number", 400);
   return n;
@@ -55,7 +55,7 @@ const monthOf = (v: unknown) => {
   check(/^20\d{2}-(0[1-9]|1[0-2])$/.test(m), "Choose a month", 400);
   return m;
 };
-const dayValue = (v: unknown) => {
+export const dayValue = (v: unknown) => {
   const d = str(v, 10, true);
   check(/^20\d{2}-\d{2}-\d{2}$/.test(d) && new Date(d + "T12:00:00Z").toISOString().slice(0, 10) === d, "Choose a date", 400);
   return d;
@@ -118,6 +118,50 @@ export function statement(rows: Row[], student: string, today = cairoDay()) {
     left: cents(owed.reduce((n, o) => n + o.left, 0)),
     late: cents(ages[1] + ages[2] + ages[3] + ages[4]),
   };
+}
+// Gives fees one invoice, numbered in the year's order.
+export function issueInvoice(s: State, author: string, who: string, charges: Row[], due: string) {
+  const prefix = "INV-" + cairoDay().slice(0, 4) + "-";
+  const last = s.rows
+    .filter((r) => r.kind === "invoice" && r.title.startsWith(prefix))
+    .reduce((n, r) => Math.max(n, Number(r.title.slice(prefix.length)) || 0), 0);
+  const r = record("invoice", prefix + String(last + 1).padStart(5, "0"), "Issued", author, { student: who, due });
+  s.rows.unshift(r);
+  for (const c of charges) Object.assign(c, { invoice: r.id, updated: new Date().toISOString() });
+  return r;
+}
+export function cancelInvoice(s: State, r: Row, why: string) {
+  check(r.status === "Issued", "The invoice is already cancelled", 409);
+  check(invoiceState(s.rows, r).paid === 0, "Refund the invoice's payments first", 409);
+  const updated = new Date().toISOString();
+  for (const c of s.rows) if (c.kind === "charge" && c.invoice === r.id) Object.assign(c, { invoice: undefined, updated });
+  Object.assign(r, { status: "Cancelled", response: why, updated });
+}
+// Monthly subscriptions (kind "subscription"): "month" is the next month to
+// bill. Each month's invoice is issued when the month begins, due on the
+// chosen day, the first time anyone opens the platform in it; months missed
+// that way are billed too. A stopped account is not billed.
+export function billSubscriptions(s: State, today = cairoDay()): boolean {
+  const now = today.slice(0, 7);
+  let changed = false;
+  for (const sub of s.rows.filter((r) => r.kind === "subscription" && r.status === "Active" && r.month! <= now)) {
+    changed = true;
+    const live = s.users.some((x) => x.id === sub.student && x.enabled);
+    for (; sub.month! <= now && (!sub.end || sub.month! <= sub.end); sub.month = addMonths(sub.month + "-01", 1).slice(0, 7)) {
+      if (!live) continue;
+      const due = sub.month + "-" + String(sub.days).padStart(2, "0");
+      const charge = record("charge", sub.title + " · " + sub.month, "Active", sub.author, {
+        student: sub.student, category: "Tuition", amount: sub.amount, due, plan: sub.id,
+      });
+      s.rows.unshift(charge);
+      const invoice = issueInvoice(s, sub.author, sub.student!, [charge], due);
+      const family = [sub.student!, ...s.rows.filter((r) => r.kind === "guardian" && r.student === sub.student && r.status === "Active").map((r) => r.ref!)];
+      for (const id of family) s.rows.unshift(record("notice", "Invoice issued · " + invoice.title, "Unread", sub.author, { ref: id, body: charge.title }));
+    }
+    if (sub.end && sub.month! > sub.end) sub.status = "Ended";
+    sub.updated = new Date().toISOString();
+  }
+  return changed;
 }
 // How a plan divides: other fees fall on the first date; tuition is split
 // equally, the last part taking the remaining piastres.
@@ -281,7 +325,7 @@ export function learnerFees(rows: Row[], student: string): Row[] {
     }));
 }
 // ── What the accountant reads ─────────────────────────────────────────────
-const ACCOUNT_KINDS = ["fee", "feeplan", "scholarship", "charge", "invoice", "payment", "contract", "adjustment", "advance"];
+const ACCOUNT_KINDS = ["fee", "feeplan", "scholarship", "charge", "invoice", "payment", "contract", "adjustment", "advance", "subscription", "bookorder"];
 export function accountantView(s: State, u: User) {
   const rows: Row[] = [];
   for (const r of s.rows) {
@@ -328,7 +372,7 @@ export const accountActions = [
   "feeSave", "planSave", "scholarshipSave", "chargeAdd", "chargeCancel", "planAssign", "scholarshipApply",
   "invoiceIssue", "invoiceCancel", "feePay", "contractSave", "contractEnd", "adjustAdd", "adjustCancel",
   "advanceAdd", "advanceStatus", "payrollPrepare", "payrollSubmit", "payrollApprove", "payrollReturn",
-  "payrollPay", "payrollDefer",
+  "payrollPay", "payrollDefer", "subscriptionSave", "subscriptionStatus",
 ];
 export function accountsOperate(s: State, u: User, p: any): void {
   check(u.enabled && (u.role === "accountant" || u.role === "admin"), "Access denied", 403);
@@ -367,15 +411,7 @@ export function accountsOperate(s: State, u: User, p: any): void {
     check(list.every((c) => c.student === who && c.status === "Active" && !c.invoice), "Choose fees that are not invoiced yet", 409);
     return list;
   };
-  const issue = (who: string, charges: Row[], due: string) => {
-    const prefix = "INV-" + cairoDay().slice(0, 4) + "-";
-    const last = s.rows
-      .filter((r) => r.kind === "invoice" && r.title.startsWith(prefix))
-      .reduce((n, r) => Math.max(n, Number(r.title.slice(prefix.length)) || 0), 0);
-    const r = add("invoice", prefix + String(last + 1).padStart(5, "0"), "Issued", { student: who, due });
-    for (const c of charges) patch(c, { invoice: r.id });
-    return r;
-  };
+  const issue = (who: string, charges: Row[], due: string) => issueInvoice(s, u.id, who, charges, due);
   const grant = (who: string, g: Row, charges: Row[]) => {
     check(g.status === "Active", "This scholarship is closed", 409);
     const mine = s.rows.some((r) => r.kind === "charge" && r.grant === g.id && r.student === who && r.status === "Active");
@@ -454,6 +490,44 @@ export function accountsOperate(s: State, u: User, p: any): void {
       });
       return;
     }
+    // A monthly subscription, for one learner or everyone in a group.
+    case "subscriptionSave": {
+      const now = cairoDay().slice(0, 7);
+      const end = p.end ? monthOf(p.end) : undefined;
+      const fields = { amount: money(p.amount), days: whole(p.days, 1, 28), end };
+      if (p.id) {
+        const old = find(p.id, "subscription");
+        check(old.status !== "Ended", "This subscription has ended", 409);
+        check(!end || end >= addMonths(old.month + "-01", -1).slice(0, 7), "The end comes before a month already invoiced", 400);
+        patch(old, { ...fields, status: end && old.month! > end ? "Ended" : old.status });
+        return;
+      }
+      const title = str(p.title, 100, true),
+        month = monthOf(p.start);
+      check(month >= now, "Start with this month or a later one", 400);
+      check(!end || end >= month, "The end comes after the start", 400);
+      const course = p.course ? find(p.course, "course") : undefined;
+      const learners = course
+        ? s.users.filter((x) => x.role === "student" && x.enabled && s.rows.some((r) => r.kind === "enrollment" && r.course === course.id && r.student === x.id && r.status === "Active"))
+        : [student()];
+      const has = (id: string) => s.rows.some((r) => r.kind === "subscription" && r.student === id && r.title === title && r.status !== "Ended");
+      const fresh = learners.filter((x) => !has(x.id));
+      check(learners.length, "This group has no learners", 409);
+      check(fresh.length, "The learner already has this subscription", 409);
+      for (const x of fresh) add("subscription", title, "Active", { student: x.id, start: month, month, course: course?.id, ...fields });
+      billSubscriptions(s);
+      return;
+    }
+    case "subscriptionStatus": {
+      const r = find(p.id, "subscription");
+      check(r.status !== "Ended", "This subscription has ended", 409);
+      const status = choice(p.status, ["Active", "Paused", "Ended"]);
+      const now = cairoDay().slice(0, 7);
+      // The months of a pause are not billed.
+      patch(r, { status, ...(status === "Active" && r.status === "Paused" && r.month! < now ? { month: now } : {}) });
+      billSubscriptions(s);
+      return;
+    }
     // A learner's fees.
     case "chargeAdd":
       add("charge", str(p.title, 160, true), "Active", {
@@ -505,10 +579,7 @@ export function accountsOperate(s: State, u: User, p: any): void {
     }
     case "invoiceCancel": {
       const r = find(p.id, "invoice");
-      check(r.status === "Issued", "The invoice is already cancelled", 409);
-      check(invoiceState(s.rows, r).paid === 0, "Refund the invoice's payments first", 409);
-      for (const c of s.rows) if (c.kind === "charge" && c.invoice === r.id) patch(c, { invoice: undefined });
-      patch(r, { status: "Cancelled", response: str(p.body, 300, true) });
+      cancelInvoice(s, r, str(p.body, 300, true));
       return;
     }
     case "feePay": {

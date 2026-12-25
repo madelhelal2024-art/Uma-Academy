@@ -302,6 +302,39 @@ const sections: Section[] = [
       {
         roles: ["admin", "secretary"],
         en: [
+          "Follow an inquiry",
+          "Inquiries holds every family that asked about joining; placement and class requests from the website arrive there too. Record each contact with the next follow-up date. Register opens the registration form with the family's details, and closes the inquiry.",
+        ],
+        ar: [
+          "متابعة استفسار",
+          "«الاستفسارات» تجمع كل أسرة سألت عن الالتحاق، وتصل إليها أيضًا طلبات تحديد المستوى وحجز الحصص من الموقع. سجّل كل تواصل مع موعد المتابعة التالية. وزر «تسجيل» يفتح نموذج التسجيل ببيانات الأسرة ثم يغلق الاستفسار.",
+        ],
+      },
+      {
+        roles: ["admin", "secretary", "accountant"],
+        en: [
+          "Reserve a book for a learner",
+          "Book reservations offers the fee items of the type Books. Confirming a reservation issues its invoice; hand the books over from the same page. The accountant records the payment.",
+        ],
+        ar: [
+          "حجز كتاب لطالب",
+          "«حجوزات الكتب» تعرض بنود الرسوم من نوع الكتب. تأكيد الحجز يصدر فاتورته، ومن الصفحة نفسها يُسجَّل التسليم. ويسجّل المحاسب الدفع.",
+        ],
+      },
+      {
+        roles: ["admin", "accountant"],
+        en: [
+          "Set up a monthly subscription",
+          "In Monthly subscriptions choose a learner or a whole group, the amount and the day it is due. An invoice is issued each month by itself until the subscription is paused, stopped or reaches its last month.",
+        ],
+        ar: [
+          "إعداد اشتراك شهري",
+          "من «الاشتراكات الشهرية» اختر طالبًا أو مجموعة كاملة والمبلغ ويوم الاستحقاق. تصدر فاتورة كل شهر تلقائيًا حتى يتوقف الاشتراك مؤقتًا أو نهائيًا أو يصل إلى شهره الأخير.",
+        ],
+      },
+      {
+        roles: ["admin", "secretary"],
+        en: [
           "Register a student",
           "Register a student creates the learner's and the parent's accounts and links them. In Learner files, upload the documents, record the level test, and for a learner under 18 write the emergency contact, who may collect the child and any health alert. After the head of department approves the level, place the learner in a group with a free seat.",
         ],
