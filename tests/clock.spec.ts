@@ -14,7 +14,16 @@ const sign = async (page: Page, email: string, password: string) => {
   await page.evaluate(() => localStorage.setItem("ala-lms-lang", "en"));
   await page.locator("[name=email]").fill(email);
   await page.locator("[name=password]").fill(password);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const enter = () => page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await enter();
+  // The per-account limit (10 sign-ins a minute) is real: wait it out once.
+  const limited = page.getByRole("alert").filter({ hasText: "Too many" });
+  await expect(limited.or(page.locator("aside nav")).first()).toBeVisible({ timeout: 10000 });
+  if (await limited.isVisible()) {
+    test.info().setTimeout(test.info().timeout + 75000);
+    await page.waitForTimeout(61000);
+    await enter();
+  }
   await expect(page).toHaveURL(/\/lms\//);
   await page.waitForLoadState("networkidle");
 };
