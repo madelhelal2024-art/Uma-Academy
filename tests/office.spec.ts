@@ -1,7 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 const base = "http://127.0.0.1:" + (process.env.E2E_PORT || 3215);
 const act = async (page: Page, p: any, expected = 200) => {
-  const r = await page.request.post("/api/academy", { headers: { Origin: base, "X-Academy": "1" }, data: p });
+  const post = () => page.request.post("/api/academy", { headers: { Origin: base, "X-Academy": "1" }, data: p });
+  let r = await post();
+  // An open page may save at the same moment; the server asks to try again.
+  for (let i = 0; i < 3 && r.status() === 409 && expected !== 409; i++) r = await post();
   const d = await r.json();
   expect(r.status(), JSON.stringify(d.error)).toBe(expected);
   return d;

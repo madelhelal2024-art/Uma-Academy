@@ -236,8 +236,30 @@ test("the accountant reads money only, and does nothing else; others do not read
   for (const u of [x.t1, x.t2, x.ann, x.parent, x.secretary]) {
     assert.throws(() => x.run(u, { action: "chargeAdd", student: x.ann.id, title: "x", category: "Other", amount: 1, due: cairoDay() }));
     const rows = view(x.s, u).rows;
-    assert.ok(!rows.some((r) => ["charge", "adjustment", "advance", "fee", "scholarship"].includes(r.kind)));
+    assert.ok(!rows.some((r) => ["charge", "invoice", "adjustment", "advance", "fee", "scholarship"].includes(r.kind)));
     assert.equal(rows.filter((r) => r.kind === "contract").length, u === x.t1 ? 1 : 0);
   }
   assert.ok(view(x.s, x.admin).rows.some((r) => r.kind === "charge"));
+});
+
+test("invoices: the learner and their own parent read them, without the office's notes; nobody else does", () => {
+  const x = setup();
+  const own = (u) => view(x.s, u).rows.filter((r) => ["invoice", "charge"].includes(r.kind));
+  x.s.rows.push(record("guardian", "x", "Active", x.admin.id, { ref: x.parent.id, student: x.ann.id }));
+  for (const who of [x.ann, x.ben]) {
+    x.run(x.acc, { action: "chargeAdd", student: who.id, title: "Books", category: "Books", amount: 300, due: cairoDay() });
+    assert.equal(own(who).length, 0); // not invoiced yet
+    x.run(x.acc, { action: "invoiceIssue", student: who.id, charges: [x.last("charge").id] });
+  }
+  for (const u of [x.ann, x.parent]) {
+    assert.equal(own(u).length, 2);
+    assert.ok(own(u).every((r) => r.student === x.ann.id && !r.author));
+    assert.equal(statement(view(x.s, u).rows, x.ann.id).left, 300);
+    assert.throws(() => x.run(u, { action: "feePay", id: own(u).find((r) => r.kind === "invoice").id, amount: 300 }));
+  }
+  for (const u of [x.t1, x.secretary]) assert.equal(own(u).length, 0);
+  const inv = x.all("invoice").find((r) => r.student === x.ann.id);
+  x.run(x.acc, { action: "invoiceCancel", id: inv.id, body: "private reason" });
+  assert.equal(own(x.ann).length, 0);
+  assert.ok(!JSON.stringify(view(x.s, x.parent)).includes("private reason"));
 });

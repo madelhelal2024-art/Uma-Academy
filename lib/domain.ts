@@ -20,7 +20,7 @@ import {
 export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
-import { accountActions, accountantView, accountsOperate, contractFor, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
+import { accountActions, accountantView, accountsOperate, contractFor, learnerFees, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
 export type Row = {
   id: string;
@@ -1368,7 +1368,8 @@ export function view(s: State, u: User) {
           ? { ...r, questions: undefined }
           : r,
     )
-    .map(withoutSealed);
+    .map(withoutSealed)
+    .concat(u.role === "student" ? learnerFees(s.rows, u.id) : []);
   // People who wrote in a course's discussions or reviews are named there.
   const named = new Set(peers);
   for (const r of rows)

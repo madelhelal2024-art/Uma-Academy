@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { tx } from "./i18n";
 import { api } from "./api";
-import type { Row, User } from "../lib/domain";
+import { PAY_CURRENCY, type Row, type User } from "../lib/domain";
 import { organize } from "./CourseBuilder";
 import { RichView } from "./RichText";
 import {
@@ -72,7 +72,7 @@ export function coursePayload(c: Row, units: Unit[], status = c.status) {
     cover: c.file || "",
     video: c.video || "",
     amount: c.amount ? String(c.amount) : "",
-    currency: c.currency || "USD",
+    currency: c.currency || (c.amount ? "USD" : PAY_CURRENCY),
     salePrice: c.salePrice != null ? String(c.salePrice) : "",
     saleStart: c.saleStart || "",
     saleEnd: c.saleEnd || "",

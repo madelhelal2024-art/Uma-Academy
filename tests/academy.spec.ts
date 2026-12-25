@@ -936,7 +936,7 @@ test("Subscription delivery, payment confirmation, notifications, messages and r
   ).toBe("Read");
   await act(page, { action: "paymentStatus", id: payment.id, status: "Refunded" });
   await page.reload();
-  await expect(page.locator(".metrics")).toContainText("$0.00");
+  await expect(page.locator(".metrics")).toContainText("0 EGP");
   const message = await add("message", {
     ref: learner,
     title: "Class update",
@@ -2183,14 +2183,14 @@ test("Bundles and learning paths: admin builds them, learners buy or join and ar
     .locator("input")
     .check();
   await expect(page.locator(".offer-order li")).toHaveCount(2);
-  await expect(page.locator(".notice.teal")).toContainText("60 USD");
+  await expect(page.locator(".notice.teal")).toContainText("60 EGP");
   await page.getByLabel("Original price").fill("60");
   await page.getByLabel("Price after discount").fill("45");
   await page.getByLabel("Activate bundle").check();
   await page.getByRole("button", { name: "Save bundle" }).click();
   const card = page.locator(".offer-card", { hasText: "Two levels bundle" });
-  await expect(card).toContainText("45 USD");
-  await expect(card).toContainText("Learners save 15 USD");
+  await expect(card).toContainText("45 EGP");
+  await expect(card).toContainText("Learners save 15 EGP");
 
   await page
     .locator("nav")
@@ -2226,10 +2226,10 @@ test("Bundles and learning paths: admin builds them, learners buy or join and ar
   const bundle = learner.locator(".offer-pub", {
     hasText: "Two levels bundle",
   });
-  await expect(bundle).toContainText("You save 15 USD");
+  await expect(bundle).toContainText("You save 15 EGP");
   await bundle.locator("[data-add]").click();
   await learner.goto("/library/cart");
-  await expect(learner.locator("#totals")).toContainText("45 USD");
+  await expect(learner.locator("#totals")).toContainText("45 EGP");
   await learner.locator("#pay").click();
   await expect(learner).toHaveURL(/library\/order\//);
   const order = learner.url().match(/order\/([0-9a-f-]{36})/)![1];

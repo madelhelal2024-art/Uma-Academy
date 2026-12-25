@@ -8,7 +8,7 @@ import { personLink } from "./links";
 import { useMemo, useState } from "react";
 import { FileDown, Send, Plus, Receipt, X, CheckCircle } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
-import { PAYMENT_METHODS, currencies, programs, type Row, type User } from "../lib/domain";
+import { PAYMENT_METHODS, PAY_CURRENCY, currencies, programs, type Row, type User } from "../lib/domain";
 import { a4Sheet, esc, pdfFromElement, saveBlob } from "./payslip";
 import { api } from "./api";
 
@@ -263,7 +263,7 @@ function PaymentForm({ users, busy, send, done }: { users: Person[]; busy: boole
     months: "1",
     start: new Date().toISOString().slice(0, 10),
     amount: "",
-    currency: "USD",
+    currency: PAY_CURRENCY,
     method: "Bank transfer",
     reference: "",
     paidAt: new Date().toISOString().slice(0, 10),

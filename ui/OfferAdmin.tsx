@@ -19,7 +19,7 @@ import {
 import { tx } from "./i18n";
 import { api } from "./api";
 import RichText from "./RichText";
-import { currencies, type Row } from "../lib/domain";
+import { PAY_CURRENCY, currencies, type Row } from "../lib/domain";
 import { priceOf } from "../lib/store";
 
 type Mode = "Bundle" | "Path";
@@ -199,7 +199,7 @@ function OfferEditor({
     banner: b?.banner || "",
     free: b ? !b.amount : false,
     amount: b?.amount ? String(b.amount) : "",
-    currency: b?.currency || "USD",
+    currency: b?.currency || (b?.amount ? "USD" : PAY_CURRENCY),
     salePrice: b?.salePrice != null ? String(b.salePrice) : "",
     start: localDate(b?.start),
     end: localDate(b?.end),

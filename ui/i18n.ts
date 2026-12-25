@@ -3270,6 +3270,9 @@ const ar: Record<string, string> = {
   "Readers switch between the interactive lesson and these pages.": "ينتقل القارئ بين الدرس التفاعلي وهذه الصفحات.",
   "Upload the book pages as a PDF file": "ارفع صفحات الكتاب كملف PDF",
   // The accountant: fees and pay by contract.
+  "Fees and payments": "الرسوم والمدفوعات",
+  "See the invoices": "عرض الفواتير",
+  "Fees are paid at the academy. Receipts are on the Payments page.": "تُدفع الرسوم في الأكاديمية. الإيصالات في صفحة المدفوعات.",
   "Paid so far": "المدفوع",
   "Payment due": "تاريخ الاستحقاق",
   "This teacher is paid by contract, from the payroll page": "هذا المعلم يتقاضى راتبه حسب العقد، من صفحة مسيّر الرواتب",

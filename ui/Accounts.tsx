@@ -469,6 +469,35 @@ export function Invoices({ rows, users, busy, send }: Props) {
     </section>
   );
 }
+// The learner's own invoices, or each child's for a parent: read only.
+export function MyInvoices({ rows, users }: { rows: Row[]; users: Person[] }) {
+  const all = useStatements(rows.filter((r) => r.kind !== "payment" || r.invoice));
+  const list = [...all].filter(([, x]) => x.invoices.length);
+  if (!list.length) return <section className="panel"><p className="empty">{tx("No invoices yet")}</p></section>;
+  return (
+    <div className="stack">
+      {list.map(([id, x]) => (
+        <section className="panel stack" key={id}>
+          <h2 dir="auto">{nameIn(users, id)}</h2>
+          <Tiles items={[["Fees", <Money n={x.net} />], ["Paid so far", <Money n={x.paid} />], ["Left", <Money n={x.left} />], ["Overdue", <Money n={x.late} />]]} />
+          <Table
+            head={["Invoice", "Fees", "Payment due", "Total", "Paid so far", "Left", "Status", "File"]}
+            empty="No invoices yet"
+            rows={[...x.invoices].sort((a, b) => a.r.due!.localeCompare(b.r.due!)).map((i) => ({
+              key: i.r.id,
+              cells: [
+                <bdi dir="ltr">{i.r.title}</bdi>, <span dir="auto">{i.charges.map((c) => c.title).join(" + ")}</span>, dayText(i.r.due), <Money n={i.total} />, <Money n={i.paid} />, <b><Money n={i.left} /></b>,
+                <span><Status v={i.status} />{i.late && <small className="under">{i.days} {tx("days late")}</small>}</span>,
+                <button type="button" onClick={() => invoiceFile(i, nameIn(users, id))} aria-label={"PDF " + i.r.title}><FileDown /> PDF</button>,
+              ],
+            }))}
+          />
+        </section>
+      ))}
+      <small className="muted">{tx("Fees are paid at the academy. Receipts are on the Payments page.")}</small>
+    </div>
+  );
+}
 const AGES = ["Not due yet", "1–30 days", "31–60 days", "61–90 days", "Over 90 days"];
 export function OverdueFees({ rows, users }: Props) {
   const all = useStatements(rows);

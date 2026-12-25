@@ -245,6 +245,17 @@ export function monthlySummary(rows: Row[], months = 12) {
   });
 }
 
+// What a learner, and their parents, read of the learner's fees: issued
+// invoices and the fees in them. Fees not invoiced yet stay with the office,
+// as do its own notes (who recorded a fee, a scholarship's or plan's record).
+export function learnerFees(rows: Row[], student: string): Row[] {
+  const issued = new Set(rows.filter((r) => r.kind === "invoice" && r.student === student && r.status === "Issued").map((r) => r.id));
+  return rows
+    .filter((r) => r.student === student && ((r.kind === "invoice" && issued.has(r.id)) || (r.kind === "charge" && r.status === "Active" && issued.has(r.invoice!))))
+    .map(({ id, kind, title, status, created, updated, student, category, amount, discount, due, invoice }) => ({
+      id, kind, title, status, created, updated, author: "", student, category, amount, discount, due, invoice,
+    }));
+}
 // ── What the accountant reads ─────────────────────────────────────────────
 const ACCOUNT_KINDS = ["fee", "feeplan", "scholarship", "charge", "invoice", "payment", "contract", "adjustment", "advance"];
 export function accountantView(s: State, u: User) {

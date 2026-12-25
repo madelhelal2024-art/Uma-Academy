@@ -57,7 +57,7 @@ import {
   type Role,
   PAY_CURRENCY,
 } from "../lib/domain";
-import { SETTLED, monthlySummary, slipPaid, statement } from "../lib/accounts";
+import { SETTLED, invoiceState, monthlySummary, slipPaid, statement } from "../lib/accounts";
 import { api, skipping } from "./api";
 import Needs, { Heavy } from "./Needs";
 import dynamic from "next/dynamic";
@@ -155,6 +155,7 @@ const Departments = later(() => import("./Office").then((m) => m.Departments));
 const HeadTeachers = later(() => import("./Office").then((m) => m.HeadTeachers));
 const accounts = () => import("./Accounts");
 const AccountHome = later(() => accounts().then((m) => m.AccountHome));
+const MyInvoices = later(() => accounts().then((m) => m.MyInvoices));
 const accountPages: Record<string, any> = {
   "Student fees": later(() => accounts().then((m) => m.StudentFees)),
   Invoices: later(() => accounts().then((m) => m.Invoices)),
@@ -416,7 +417,7 @@ const nav: Record<Role, Section[]> = {
       ],
     ],
     ["My books", LibraryBig, ["My library", "Books", "Orders"]],
-    ["Billing", Wallet, ["Subscriptions", "Payments"]],
+    ["Fees and payments", Wallet, ["Invoices", "Subscriptions", "Payments"]],
     [
       "Communication",
       MessageSquare,
@@ -451,7 +452,7 @@ const nav: Record<Role, Section[]> = {
         "Lesson board",
       ],
     ],
-    ["Billing", Wallet, ["Subscriptions", "Payments"]],
+    ["Fees and payments", Wallet, ["Invoices", "Subscriptions", "Payments"]],
     [
       "Communication",
       MessageSquare,
@@ -1532,6 +1533,9 @@ export default function Portal({
     ? users.filter((x) => x.role === "student").map((x) => statement(feeRows.get(x.id) || [], x.id))
     : [];
   const egp = (n: number) => Math.round(n).toLocaleString("en-US") + " " + tx(PAY_CURRENCY);
+  // Late invoices, for the learner and the parents.
+  const overdue =
+    student || parent ? by("invoice").reduce((n, r) => { const x = invoiceState(rows, r); return n + (x.late ? x.left : 0); }, 0) : 0;
   const stats: [string, string | number, any, string][] = accountant
     ? [
         ["Left to collect", egp(fees.reduce((n, x) => n + x.left, 0)), Receipt, "Student fees"],
@@ -1554,7 +1558,7 @@ export default function Portal({
     ? [
         ["Total users", users.length, Users, "Users"],
         ["Total courses", by("course").length, BookOpen, "Courses"],
-        ["Confirmed payments", income || "$0.00", Wallet, "Payments"],
+        ["Confirmed payments", income || "0 " + tx(PAY_CURRENCY), Wallet, "Payments"],
         [
           "Enrollments",
           by("enrollment").filter((x) => x.status === "Active").length,
@@ -2389,6 +2393,12 @@ export default function Portal({
             ))}
           </div>
         </section>
+      )}
+      {overdue > 0 && (
+        <p className="notice-line">
+          <Receipt /> {tx("Overdue fees")}: <bdi>{egp(overdue)}</bdi>
+          <button type="button" onClick={() => go("Invoices")}>{tx("See the invoices")}</button>
+        </p>
       )}
       {accountant ? (
         <AccountHome rows={rows} go={go} />
@@ -3237,6 +3247,8 @@ export default function Portal({
                   update={update}
                 />
               </Needs>
+            ) : page === "Invoices" && (student || parent) ? (
+              <MyInvoices rows={rows.filter(forChild)} users={users} />
             ) : page === "Payments" ? (
               <PaymentsPage rows={rows} users={d.users} me={me} busy={busy} send={send} />
             ) : page === "Subscriptions" ? (

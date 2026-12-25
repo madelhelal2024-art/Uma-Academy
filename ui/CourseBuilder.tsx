@@ -61,6 +61,7 @@ import {
   programs,
   type Row,
   type User,
+  PAY_CURRENCY,
 } from "../lib/domain";
 import { CourseCard } from "./CourseGallery";
 import RichText, { RichView, textOf } from "./RichText";
@@ -446,7 +447,7 @@ function start(c: Row | null, me: string, admin: boolean): Info {
     video: c?.video || "",
     paid: !!c?.amount,
     amount: c?.amount ? String(c.amount) : "",
-    currency: c?.currency || "USD",
+    currency: c?.currency || (c?.amount ? "USD" : PAY_CURRENCY),
     salePrice: c?.salePrice != null ? String(c.salePrice) : "",
     saleStart: localDate(c?.saleStart),
     saleEnd: localDate(c?.saleEnd),

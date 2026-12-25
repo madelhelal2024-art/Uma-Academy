@@ -17,7 +17,7 @@ import {
 import { activeLocale, tx } from "./i18n";
 import { readBook, type Ebook } from "../lib/ebook";
 import { api } from "./api";
-import { currencies, defaultShelves, type Row } from "../lib/domain";
+import { PAY_CURRENCY, currencies, defaultShelves, type Row } from "../lib/domain";
 import { ageGroups, couponUses, priceOf } from "../lib/store";
 
 const money = (n: number, c = "USD") =>
@@ -245,7 +245,7 @@ function BookEditor({
     file: b?.file || "",
     url: b?.url || "",
     amount: b?.amount ? String(b.amount) : "",
-    currency: b?.currency || "USD",
+    currency: b?.currency || (b?.amount ? "USD" : PAY_CURRENCY),
     salePrice: b?.salePrice != null ? String(b.salePrice) : "",
     saleStart: localDate(b?.saleStart),
     saleEnd: localDate(b?.saleEnd),
@@ -1260,7 +1260,7 @@ function CouponForm({
     amount: editing?.amount != null ? String(editing.amount) : "",
     cap: editing?.cap != null ? String(editing.cap) : "",
     min: editing?.min != null ? String(editing.min) : "",
-    currency: editing?.currency || "USD",
+    currency: editing ? editing.currency || "USD" : PAY_CURRENCY,
     start: localDate(editing?.start),
     end: localDate(editing?.end),
     limit: editing?.limit != null ? String(editing.limit) : "",

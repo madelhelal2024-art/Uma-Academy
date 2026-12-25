@@ -1,7 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 const base = "http://127.0.0.1:" + (process.env.E2E_PORT || 3215);
 const act = async (page: Page, p: any, expected = 200) => {
-  const r = await page.request.post("/api/academy", { headers: { Origin: base, "X-Academy": "1" }, data: p });
+  const post = () => page.request.post("/api/academy", { headers: { Origin: base, "X-Academy": "1" }, data: p });
+  let r = await post();
+  // An open page may save at the same moment; the server asks to try again.
+  for (let i = 0; i < 3 && r.status() === 409 && expected !== 409; i++) r = await post();
   const d = await r.json();
   expect(r.status(), JSON.stringify(d.error)).toBe(expected);
   return d;
@@ -76,6 +79,14 @@ test("Accountant: fees from the plan to the receipt, and pay from the contract t
   await acc.getByRole("button", { name: "Record and issue a receipt" }).click();
   await expect(acc.locator("table tr", { hasText: /UMA-\d{4}-\d{5}/ })).toContainText("100");
   await expect(acc.locator(".account-tiles")).toContainText("1,300");
+
+  // The learner reads the invoices and what is left of them.
+  const learner = await tab();
+  await sign(learner, "fee-learner@example.test", "Fee-learner-2026");
+  await open(learner, "student", "Invoices");
+  await expect(learner.locator(".account-tiles")).toContainText("1,300");
+  await expect(learner.locator("table tr", { hasText: "Term tuition 1/2" })).toContainText("INV-");
+  await expect(learner.getByRole("button", { name: /Record a payment/ })).toHaveCount(0);
 
   // The month's payroll: calculated by the accountant, approved by the
   // administration, then paid. The month's last classes may still be ahead
