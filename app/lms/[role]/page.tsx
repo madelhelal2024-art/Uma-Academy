@@ -25,7 +25,7 @@ export default async function Dashboard({
     pick(jar.get("ala-lang")?.value) ||
     pick(jar.get("ala-site-lang")?.value) ||
     (/^ar\b/i.test((await headers()).get("accept-language") || "") ||
-    ["admin", "teacher", "secretary", "head"].includes(me.role)
+    ["admin", "teacher", "secretary", "head", "accountant"].includes(me.role)
       ? "ar"
       : "en");
   // One person's or class's page, opened in its own tab (ui/links.ts).

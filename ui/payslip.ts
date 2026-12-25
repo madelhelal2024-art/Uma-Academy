@@ -3,6 +3,7 @@
 // left), captured as an image, and placed on an A4 PDF page.
 import type { Row } from "../lib/domain";
 import { PAY_CURRENCY } from "../lib/domain";
+import { translate } from "./i18n";
 
 export const esc = (v: unknown) =>
   String(v ?? "").replace(
@@ -33,6 +34,17 @@ function sheet(slip: Row, teacher: string) {
         `<tr><td>${i + 1}</td><td dir="ltr">${day(c.start)} · ${time(c.start)}</td><td dir="auto">${esc(c.course || c.title)}</td><td>${c.minutes}</td><td>${c.present}/${c.marked}</td></tr>`,
     )
     .join("");
+  // By contract: the basis, then every addition and deduction to the net.
+  const ar = (t: string) => {
+    const [name, times] = t.split(" × ");
+    return translate("ar", name) + (times ? " × " + times : "");
+  };
+  const lines = slip.contract
+    ? `<table style="margin-top:18px"><tbody>
+        <tr><td>الأجر الأساسي · Basic pay</td><td dir="ltr">${slip.gross} ${PAY_CURRENCY}</td></tr>
+        ${(slip.pay || []).map((l) => `<tr><td>${esc(ar(l.title))} · <span dir="ltr">${esc(l.title)}</span></td><td dir="ltr">${l.type === "bonus" ? "+" : "−"} ${l.amount} ${PAY_CURRENCY}</td></tr>`).join("")}
+      </tbody></table>`
+    : "";
   const el = a4Sheet();
   el.innerHTML = `
   <style>
@@ -58,13 +70,14 @@ function sheet(slip: Row, teacher: string) {
     <div><small>المعلم · Teacher</small><b dir="auto">${esc(teacher)}</b></div>
     <div><small>الشهر · Month</small><b dir="ltr">${esc(slip.month)}</b></div>
     <div><small>الساعات · Hours</small><b dir="ltr">${slip.hours}</b></div>
-    <div><small>سعر الساعة · Rate</small><b dir="ltr">${slip.rate} ${PAY_CURRENCY}</b></div>
+    <div><small>${slip.contract ? esc(ar(slip.mode!)) + " · " + esc(slip.mode) : "سعر الساعة · Rate"}</small><b dir="ltr">${slip.rate} ${PAY_CURRENCY}</b></div>
   </div>
   <table>
     <thead><tr><th>#</th><th>التاريخ · Date</th><th>الدورة · Course</th><th>دقائق · Min</th><th>حضور · Present</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>
-  <div class="ps-total"><div>الإجمالي <span dir="ltr">${slip.amount} ${PAY_CURRENCY}</span> · <span dir="ltr">Total</span></div></div>
+  ${lines}
+  <div class="ps-total"><div>${slip.contract ? "الصافي" : "الإجمالي"} <span dir="ltr">${slip.amount} ${PAY_CURRENCY}</span> · <span dir="ltr">${slip.contract ? "Net" : "Total"}</span></div></div>
   ${slip.body ? `<p class="ps-foot" dir="auto">${esc(slip.body)}</p>` : ""}
   <p class="ps-foot">صدر هذا الكشف بعد مراجعة الإدارة واعتمادها${slip.respondedAt ? " بتاريخ " + day(slip.respondedAt) : ""}. · Issued after the administration's review.</p>`;
   return el;

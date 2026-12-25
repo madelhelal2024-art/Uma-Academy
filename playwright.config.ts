@@ -7,7 +7,7 @@ const vars: Record<string, string> = {
   SUPABASE_URL: "",
   ACADEMY_RUN: "spec-" + randomBytes(8).toString("hex"),
 };
-for (let role of ["ADMIN", "STUDENT", "TEACHER", "SECRETARY", "HEAD"])
+for (let role of ["ADMIN", "STUDENT", "TEACHER", "SECRETARY", "HEAD", "ACCOUNTANT"])
   vars["PREVIEW_" + role] =
     process.env["PREVIEW_" + role] || randomBytes(24).toString("hex");
 Object.assign(process.env, vars);

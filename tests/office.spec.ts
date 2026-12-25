@@ -31,11 +31,15 @@ test("Office: classrooms, registration, the day's follow-up, class visits, and t
   await admin.getByRole("button", { name: "Save", exact: true }).click();
   await expect(admin.locator(".room-card", { hasText: "Classroom 31" })).toContainText("2 seats");
   const d = await (await admin.request.get("/api/academy")).json();
+  // Its own teacher: the shared one may have a class now from another test.
+  await act(admin, { action: "account", name: "Office teacher", email: "office-teacher@example.test", password: "Office-teacher-2026", role: "teacher" });
+  d.users = (await (await admin.request.get("/api/academy")).json()).users;
+  const teacher = d.users.find((u: any) => u.name === "Office teacher").id;
   const id = (role: string) => d.users.find((u: any) => u.role === role).id;
   const room = d.rows.find((r: any) => r.kind === "room" && r.title === "31").id;
   const at = (m: number) => new Date(Date.now() + m * 60000).toISOString();
   await act(admin, {
-    action: "planGroup", teacher: id("teacher"), title: "Office group", program: "Speaking", students: [id("student")],
+    action: "planGroup", teacher, title: "Office group", program: "Speaking", students: [id("student")],
     slots: [{ start: at(0.02), end: at(50) }], name: "Office class", room,
   });
   await act(admin, { action: "saveDepartment", title: "Speaking", ref: id("head"), items: ["Speaking"] });

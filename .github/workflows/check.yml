@@ -39,7 +39,7 @@ jobs:
       - name: Lighthouse
         run: |
           export ACADEMY_RUN=lighthouse
-          for v in ACADEMY_SESSION_SECRET PREVIEW_ADMIN PREVIEW_TEACHER PREVIEW_STUDENT PREVIEW_SECRETARY PREVIEW_HEAD; do export $v=$(openssl rand -hex 42); done
+          for v in ACADEMY_SESSION_SECRET PREVIEW_ADMIN PREVIEW_TEACHER PREVIEW_STUDENT PREVIEW_SECRETARY PREVIEW_HEAD PREVIEW_ACCOUNTANT; do export $v=$(openssl rand -hex 42); done
           npx --yes @lhci/cli@0.18.0 autorun
       - uses: actions/upload-artifact@v4
         if: always()

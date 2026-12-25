@@ -19,6 +19,7 @@ for (const [role, name] of [
   ["student", "Demo Learner"],
   ["secretary", "Demo Secretary"],
   ["head", "Demo Head"],
+  ["accountant", "Demo Accountant"],
 ]) {
   const email = role + "@academy.test",
     password = process.env["PREVIEW_" + role.toUpperCase()];

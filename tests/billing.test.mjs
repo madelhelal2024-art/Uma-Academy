@@ -30,7 +30,7 @@ test("a confirmed payment gets a receipt number and opens its class hours", () =
   });
   const pay = s.rows.find((r) => r.kind === "payment");
   assert.equal(pay.status, "Confirmed");
-  assert.match(pay.receipt, /^ALA-\d{4}-00001$/);
+  assert.match(pay.receipt, /^UMA-\d{4}-00001$/);
   assert.equal(pay.title, "Arabic Language · Level 2 · Standard plan · 12 h");
   const sub = s.rows.find((r) => r.kind === "subscription" && r.id === pay.ref);
   assert.equal(sub.hours, 12);

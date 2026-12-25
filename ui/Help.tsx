@@ -5,10 +5,10 @@ import { useContext, useState } from "react";
 import { BookOpen, Search, LifeBuoy } from "lucide-react";
 import { LangContext, tx } from "./i18n";
 
-type Role = "admin" | "teacher" | "student" | "parent" | "secretary" | "head";
+type Role = "admin" | "teacher" | "student" | "parent" | "secretary" | "head" | "accountant";
 type Guide = { roles: Role[]; en: [string, string]; ar: [string, string] };
 type Section = { en: string; ar: string; guides: Guide[] };
-const all: Role[] = ["admin", "teacher", "student", "parent", "secretary", "head"];
+const all: Role[] = ["admin", "teacher", "student", "parent", "secretary", "head", "accountant"];
 const staff: Role[] = ["admin", "teacher"];
 
 const sections: Section[] = [

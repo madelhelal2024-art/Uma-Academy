@@ -6050,3 +6050,20 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 .day-board td button { white-space: nowrap; padding: 6px 10px; }
 .day-board td .row.tight { gap: 6px; }
 .day-board .tag { gap: 5px; white-space: nowrap; }
+
+/* The accountant's pages. */
+.money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.account-tiles b { font-size: 19px; }
+.account-form { padding: 16px; border: 1px solid #d5ddd8; border-radius: 14px; background: #f8f9f6; }
+.account-form h3 { margin: 0; }
+.account-form label > small { display: block; margin-top: 4px; font-weight: 400; }
+.account-search { width: min(100%, 260px); }
+.notice-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #fdf0e6; color: #8a3a10; font-weight: 600; }
+.notice-line svg { width: 17px; height: 17px; flex: none; }
+.slip-details { padding: 16px; border: 1px solid #d5ddd8; border-radius: 14px; }
+.plan-lines { border: 1px solid #d5ddd8; border-radius: 12px; padding: 14px; margin: 0; }
+.plan-lines input[type="number"] { width: 140px; }
+td .under { display: block; margin-top: 4px; min-width: max-content; }
+td .under[dir="auto"] { min-width: 0; }
+td .row.tight { flex-wrap: wrap; min-width: 0; }
+td .row.tight button { white-space: nowrap; padding: 6px 10px; }

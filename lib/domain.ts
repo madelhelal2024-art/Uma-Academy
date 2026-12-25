@@ -1,6 +1,6 @@
 // "secretary" registers learners and follows whether classes and attendance
 // take place; "head" follows the teachers of her department.
-export type Role = "admin" | "teacher" | "student" | "parent" | "secretary" | "head";
+export type Role = "admin" | "teacher" | "student" | "parent" | "secretary" | "head" | "accountant";
 export type User = {
   id: string;
   role: Role;
@@ -20,6 +20,7 @@ import {
 export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
+import { accountActions, accountantView, accountsOperate, contractFor, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
 export type Row = {
   id: string;
@@ -86,6 +87,25 @@ export type Row = {
   // classes counted and the hourly rate used.
   month?: string;
   classes?: PayClass[];
+  // Fees (see lib/accounts.ts): a charge's or payment's invoice, due date,
+  // plan and scholarship; a plan's installments; a scholarship's percentage.
+  invoice?: string;
+  due?: string;
+  plan?: string;
+  grant?: string;
+  parts?: number;
+  percent?: number;
+  // Pay by contract: fines per class, and a statement's parts.
+  contract?: string;
+  lateFine?: number;
+  absentFine?: number;
+  gross?: number;
+  short?: number;
+  pay?: PayLine[];
+  skipped?: SkippedClass[];
+  advance?: { id: string; amount: number };
+  paidParts?: PaidPart[];
+  submitted?: boolean;
   // A payment's receipt number (given when confirmed) and the transfer or
   // transaction reference the learner gave.
   receipt?: string;
@@ -1176,6 +1196,7 @@ export function view(s: State, u: User) {
   check(u?.enabled);
   if (u.role === "parent") return guardianView(s, u);
   if (u.role === "secretary" || u.role === "head") return officeView(s, u);
+  if (u.role === "accountant") return accountantView(s, u);
   let admin = u.role === "admin",
     teacher = u.role === "teacher";
   const courses = s.rows
@@ -1221,7 +1242,8 @@ export function view(s: State, u: User) {
         return r.teacher === u.id;
       // Pay statements: the teacher's own, once approved.
       if (r.kind === "payslip")
-        return r.teacher === u.id && r.status !== "Draft";
+        return r.teacher === u.id && r.status !== "Draft" && !(r.contract && r.status === "Submitted");
+      if (r.kind === "contract") return r.teacher === u.id;
       // Teachers see their own learners' profiles, for contact and time zone.
       if (r.kind === "profile")
         return (
@@ -1591,9 +1613,16 @@ export function operate(s: State, u: User, p: any): void {
     (u.role === "admin" && officeActions.includes(p?.action))
   )
     return officeOperate(s, u, p);
+  if (
+    (u.role === "accountant" && p?.action !== "saveProfile") ||
+    (u.role === "admin" && accountActions.includes(p?.action))
+  )
+    return accountsOperate(s, u, p);
   let admin = u.role === "admin",
     teacher = u.role === "teacher",
     student = u.role === "student";
+  const byHour = (id: string, month: string) =>
+    check(!contractFor(s.rows, id, month), "This teacher is paid by contract, from the payroll page", 409);
   const find = (id: string, kind?: string) => {
     let r = s.rows.find((x) => x.id === id && (!kind || x.kind === kind));
     check(r, "Record not found", 404);
@@ -3462,9 +3491,9 @@ export function operate(s: State, u: User, p: any): void {
   const confirmPayment = (r: Row) => {
     const year = new Date().getFullYear();
     const used = s.rows.filter(
-      (x) => x.kind === "payment" && x.receipt?.startsWith("ALA-" + year + "-"),
+      (x) => x.kind === "payment" && x.receipt?.startsWith("UMA-" + year + "-"),
     ).length;
-    r.receipt = "ALA-" + year + "-" + String(used + 1).padStart(5, "0");
+    r.receipt = "UMA-" + year + "-" + String(used + 1).padStart(5, "0");
     r.paidAt ||= new Date().toISOString();
     if (r.hours && r.end) {
       const sub = add("subscription", r.title, "Active", {
@@ -3557,6 +3586,7 @@ export function operate(s: State, u: User, p: any): void {
     check(admin);
     const t = account(p.teacher, "teacher");
     const month = str(p.month, 7, true);
+    byHour(t.id, month);
     const { classes, rate } = payDraft(s, u, t.id, month);
     check(cairoMonth(Date.now()) >= month, "Choose a month that has started", 400);
     const chosen = new Set(
@@ -3591,6 +3621,7 @@ export function operate(s: State, u: User, p: any): void {
     const month = str(p.month, 7, true);
     check(/^\d{4}-(0[1-9]|1[0-2])$/.test(month), "Choose a month", 400);
     check(cairoMonth(Date.now()) >= month, "Choose a month that has started", 400);
+    byHour(u.id, month);
     const classes = teacherClasses(s, u.id, month);
     check(classes.length, "No classes in this month", 400);
     const rate = payRate(s, u.id);
@@ -3610,6 +3641,7 @@ export function operate(s: State, u: User, p: any): void {
   if (p.action === "payPaid") {
     check(admin);
     const r = find(p.id, "payslip");
+    check(!r.contract, "This teacher is paid by contract, from the payroll page", 409);
     check(r.status === "Approved", "Approve the statement first", 400);
     patch(r, { status: "Paid", paidAt: new Date().toISOString(), response: str(p.note, 300) });
     notify(r.teacher!, "Pay statement · Paid", r.month + " · " + r.amount + " " + PAY_CURRENCY + (p.note ? " · " + str(p.note, 300) : ""));
@@ -3618,6 +3650,7 @@ export function operate(s: State, u: User, p: any): void {
   if (p.action === "payApprove" || p.action === "payDiscard") {
     check(admin);
     const r = find(p.id, "payslip");
+    check(!r.contract, "This teacher is paid by contract, from the payroll page", 409);
     check(["Draft", "Submitted"].includes(r.status), "This statement was already approved", 400);
     if (p.action === "payDiscard") {
       s.rows.splice(s.rows.indexOf(r), 1);

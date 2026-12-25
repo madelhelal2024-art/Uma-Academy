@@ -44,6 +44,8 @@ import {
   MessagesSquare,
   UserPlus,
   Building2,
+  Banknote,
+  Receipt,
 } from "lucide-react";
 import {
   pagedKinds,
@@ -53,7 +55,9 @@ import {
   type User,
   type Row,
   type Role,
+  PAY_CURRENCY,
 } from "../lib/domain";
+import { SETTLED, monthlySummary, slipPaid, statement } from "../lib/accounts";
 import { api, skipping } from "./api";
 import Needs, { Heavy } from "./Needs";
 import dynamic from "next/dynamic";
@@ -149,6 +153,20 @@ const RegisterStudent = later(() => import("./Office").then((m) => m.RegisterStu
 const SecretariatWork = later(() => import("./Office").then((m) => m.SecretariatWork));
 const Departments = later(() => import("./Office").then((m) => m.Departments));
 const HeadTeachers = later(() => import("./Office").then((m) => m.HeadTeachers));
+const accounts = () => import("./Accounts");
+const AccountHome = later(() => accounts().then((m) => m.AccountHome));
+const accountPages: Record<string, any> = {
+  "Student fees": later(() => accounts().then((m) => m.StudentFees)),
+  Invoices: later(() => accounts().then((m) => m.Invoices)),
+  "Overdue fees": later(() => accounts().then((m) => m.OverdueFees)),
+  Payroll: later(() => accounts().then((m) => m.Payroll)),
+  "Extras and deductions": later(() => accounts().then((m) => m.Adjustments)),
+  Advances: later(() => accounts().then((m) => m.Advances)),
+  "Teacher contracts": later(() => accounts().then((m) => m.Contracts)),
+  "Fee items": later(() => accounts().then((m) => m.FeeItems)),
+  "Fee plans": later(() => accounts().then((m) => m.FeePlans)),
+  Scholarships: later(() => accounts().then((m) => m.Scholarships)),
+};
 const HeadVisits = later(() => import("./Office").then((m) => m.HeadVisits));
 const LiveCourses = later(() => import("./LiveCourses").then((m) => m.LiveCourses));
 const FileStorage = later(() => import("./Storage").then((m) => m.FileStorage));
@@ -180,6 +198,10 @@ const NOTICE_PAGES: [RegExp, string[], string][] = [
   [/^New class booking/i, ["Class bookings"], "Open the class bookings"],
   [/· (Absent|Late|Present|Excused)$/i, ["Attendance"], "Open the attendance"],
   [/^(Class link|New classes?|Classroom|Rescheduled|New time|Enrolled|Scheduled|Cancelled)\b/i, ["Class schedule"], "Open the class schedule"],
+  [/^Pay statement returned/i, ["Payroll"], "Open the payroll"],
+  [/^Payroll/i, ["Payroll"], "Open the payroll"],
+  [/^Advance paid/i, ["Earnings"], "Open your earnings"],
+  [/^Advance/i, ["Advances"], "Open the advances"],
   [/^Pay statement/i, ["Earnings"], "Open your earnings"],
   [/^Teacher invoice/i, ["Payout requests"], "Open the teacher invoices"],
   [/^(Course assigned|You were added to a course|New learner)\b/i, ["Courses", "My courses", "Groups", "Enrollments"], "Open the course"],
@@ -211,6 +233,13 @@ const nav: Record<Role, Section[]> = {
   // A head of department follows the teachers of their department.
   head: [
     ["My department", Building2, ["Department teachers", "Classes and attendance", "Class visits", "Class schedule"]],
+    officeTail,
+  ],
+  // The accountant: learners' fees and teachers' pay by contract.
+  accountant: [
+    ["Fees", Receipt, ["Student fees", "Invoices", "Overdue fees"]],
+    ["Salaries", Banknote, ["Payroll", "Extras and deductions", "Advances", "Teacher contracts"]],
+    ["Fees setup", Settings, ["Fee items", "Fee plans", "Scholarships"]],
     officeTail,
   ],
   admin: [
@@ -296,6 +325,9 @@ const nav: Record<Role, Section[]> = {
         "Affiliate links",
       ],
     ],
+    ["Fees", Receipt, ["Student fees", "Invoices", "Overdue fees"]],
+    ["Salaries", Banknote, ["Payroll", "Extras and deductions", "Advances", "Teacher contracts"]],
+    ["Fees setup", Settings, ["Fee items", "Fee plans", "Scholarships"]],
     [
       "Reports & Analytics",
       BarChart3,
@@ -726,7 +758,7 @@ function Form({
     by = (k: string) => data.rows.filter((x) => x.kind === k);
   const opts = (v: string[]) => v.map((x) => [x, x]);
   const spec: Record<string, string[][]> = {
-    role: opts(["teacher", "student", "parent", "secretary", "head", "admin"]),
+    role: opts(["teacher", "student", "parent", "secretary", "head", "accountant", "admin"]),
     room: openRooms(data.rows).map((x) => [
       x.id,
       tx("Classroom") + " " + roomLabel(x) + " (" + x.capacity + " " + tx("seats") + ")",
@@ -1347,7 +1379,8 @@ export default function Portal({
     parent = me.role === "parent",
     secretary = me.role === "secretary",
     head = me.role === "head",
-    office = secretary || head,
+    accountant = me.role === "accountant",
+    office = secretary || head || accountant,
     staff = admin || teacher,
     sections = nav[me.role];
   const person = users.find((x) => x.id === memberId);
@@ -1441,9 +1474,11 @@ export default function Portal({
     const x = rows.find((y) => y.id === r.ref);
     return v + (x?.start && x.end ? (Date.parse(x.end) - Date.parse(x.start)) / 36e5 : 0);
   }, 0);
-  const income = by("payment")
-    .filter((x) => x.status === "Confirmed")
-    .reduce((v, x) => v + (x.amount || 0), 0);
+  // Kept apart per currency: fees are in pounds, older payments may not be.
+  const sums = new Map<string, number>();
+  for (const x of by("payment"))
+    if (x.status === "Confirmed") sums.set(x.currency || "USD", (sums.get(x.currency || "USD") || 0) + (x.amount || 0));
+  const income = [...sums].map(([c, n]) => (c === "USD" ? "$" + n.toFixed(2) : Math.round(n).toLocaleString("en-US") + " " + tx(c))).join(" · ");
   const upcoming = by("session")
     .filter((x) => x.status === "Scheduled" && Date.parse(x.end!) >= today)
     .sort((a, b) => a.start!.localeCompare(b.start!));
@@ -1477,6 +1512,11 @@ export default function Portal({
   const alerts = by("notice").filter(
     (x) => x.ref === me.id && x.status === "Unread",
   );
+  const feeRows = new Map<string, Row[]>();
+  if (accountant)
+    for (const r of rows)
+      if (["charge", "invoice", "payment"].includes(r.kind) && r.student)
+        feeRows.get(r.student)?.push(r) || feeRows.set(r.student, [r]);
   // The day's classes, for the office's first figures.
   const todays = by("session").filter(
     (x) => x.status !== "Cancelled" && !x.archived && x.start && dayOf(new Date(x.start)) === dayOf(new Date(today)),
@@ -1487,7 +1527,19 @@ export default function Portal({
       !attend.some((a) => a.ref === x.id) &&
       rows.some((e) => e.kind === "enrollment" && e.course === x.course && e.status === "Active"),
   );
-  const stats: [string, string | number, any, string][] = office
+  // Fees by learner, for the accountant's first figures.
+  const fees = accountant
+    ? users.filter((x) => x.role === "student").map((x) => statement(feeRows.get(x.id) || [], x.id))
+    : [];
+  const egp = (n: number) => Math.round(n).toLocaleString("en-US") + " " + tx(PAY_CURRENCY);
+  const stats: [string, string | number, any, string][] = accountant
+    ? [
+        ["Left to collect", egp(fees.reduce((n, x) => n + x.left, 0)), Receipt, "Student fees"],
+        ["Overdue", egp(fees.reduce((n, x) => n + x.late, 0)), Clock3, "Overdue fees"],
+        ["Collected this month", egp(monthlySummary(rows, 1)[0].collected), Wallet, "Invoices"],
+        ["Salaries to pay", egp(by("payslip").filter((x) => x.contract && SETTLED.includes(x.status)).reduce((n, x) => n + x.amount! - slipPaid(x), 0)), Banknote, "Payroll"],
+      ]
+    : office
     ? [
         ["Classes today", todays.length, CalendarDays, "Classes and attendance"],
         ["Attendance not taken", unmarked.length, ClipboardCheck, "Classes and attendance"],
@@ -1502,7 +1554,7 @@ export default function Portal({
     ? [
         ["Total users", users.length, Users, "Users"],
         ["Total courses", by("course").length, BookOpen, "Courses"],
-        ["Confirmed payments", "$" + income.toFixed(2), Wallet, "Payments"],
+        ["Confirmed payments", income || "$0.00", Wallet, "Payments"],
         [
           "Enrollments",
           by("enrollment").filter((x) => x.status === "Active").length,
@@ -1556,6 +1608,7 @@ export default function Portal({
           ["Certificates", by("certificate").length, FileBadge, "Certificates"],
         ];
   const kind = kinds[page];
+  const AccountPage = accountPages[page];
   const allowed = (action: string) => !d.blocked.includes(action);
   // Only administrators build courses; teachers see theirs read-only.
   const author = admin;
@@ -2264,7 +2317,7 @@ export default function Portal({
               {admin
                 ? tx("Academy administration")
                 : office
-                ? tx(secretary ? "Student registration and daily follow-up" : "Your department's teachers and classes")
+                ? tx(accountant ? "Learners' fees and teachers' pay" : secretary ? "Student registration and daily follow-up" : "Your department's teachers and classes")
                 : teacher
                   ? tx("Your courses and class activity")
                   : parent
@@ -2275,7 +2328,7 @@ export default function Portal({
         </div>
         {office ? (
         <div className="row">
-          {(secretary ? ["Register a student", "Classes and attendance"] : ["Class visits", "Department teachers"]).map((x) => (
+          {(accountant ? ["Student fees", "Payroll"] : secretary ? ["Register a student", "Classes and attendance"] : ["Class visits", "Department teachers"]).map((x) => (
             <button key={x} onClick={() => go(x)}>
               {tx(x)} <ArrowUpRight />
             </button>
@@ -2337,7 +2390,9 @@ export default function Portal({
           </div>
         </section>
       )}
-      {office ? (
+      {accountant ? (
+        <AccountHome rows={rows} go={go} />
+      ) : office ? (
         <DayBoard rows={rows} users={users} attendance={attend} busy={busy} send={send} act={secretary} home />
       ) : (
       <>
@@ -3276,7 +3331,9 @@ export default function Portal({
                 users={users}
                 me={me}
               />
-            ) : page === "Classes and attendance" && (admin || office) ? (
+            ) : accountPages[page] && (admin || accountant) ? (
+              <AccountPage rows={rows} users={users} me={me} busy={busy} send={send} />
+            ) : page === "Classes and attendance" && (admin || (office && !accountant)) ? (
               <DayBoard rows={rows} users={users} attendance={attendanceLog.rows} busy={busy} send={send} act={admin || secretary} />
             ) : page === "Classrooms" && admin ? (
               <Rooms rows={rows} users={users} busy={busy} send={send} />
@@ -3628,6 +3685,7 @@ export default function Portal({
                           <option value="parent">{tx("Parent")}</option>
                           <option value="secretary">{tx("Secretary")}</option>
                           <option value="head">{tx("Head of department")}</option>
+                          <option value="accountant">{tx("Accountant")}</option>
                           <option value="admin">{tx("Administrator")}</option>
                         </select>
                       )}
@@ -3856,6 +3914,7 @@ const sectionsForRoles = [
   ["teacher", "Assigned courses, enrolled learners, grading and attendance"],
   ["student", "Own enrollments, submissions, progress and library"],
   ["secretary", "Registering learners, classes, attendance and teachers' arrival; no money, exams or messages"],
+  ["accountant", "Learners' fees, invoices and payments, and teachers' pay by contract; no marks, exams or messages"],
   ["head", "The teachers and classes of their department, and class visits"],
   [
     "parent",

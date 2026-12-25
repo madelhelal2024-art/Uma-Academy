@@ -49,10 +49,10 @@ function demo(): State {
   return {
     version: 0,
     rows: [],
-    users: (["admin", "teacher", "student", "secretary", "head"] as Role[]).map((role, i) => ({
+    users: (["admin", "teacher", "student", "secretary", "head", "accountant"] as Role[]).map((role, i) => ({
       id: "00000000-0000-4000-8000-00000000000" + (i + 1),
       role,
-      name: ["Platform Admin", "Demo Teacher", "Demo Learner", "Demo Secretary", "Demo Head"][i],
+      name: ["Platform Admin", "Demo Teacher", "Demo Learner", "Demo Secretary", "Demo Head", "Demo Accountant"][i],
       email: role + "@academy.test",
       enabled: true,
       epoch: 1,
@@ -374,6 +374,7 @@ export async function createUser(s: State, p: any) {
       "admin",
       "parent",
       "secretary",
+      "accountant",
       "head",
     ]) as Role,
     name = str(p.name, 90, true),

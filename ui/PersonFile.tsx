@@ -25,6 +25,7 @@ import {
 import { activeLocale, tx } from "./i18n";
 import { api } from "./api";
 import Member from "./Member";
+import { contractFor } from "../lib/accounts";
 import { downloadPayslip, payslipPdf } from "./payslip";
 import { PAY_CURRENCY, cairoMonth, type PayClass, type Row, type User } from "../lib/domain";
 
@@ -481,6 +482,9 @@ function TeacherFile({
         ]}
       />}
       <section className="panel stack">
+        {contractFor(rows, person.id, month) && (
+          <p className="hint">{tx("This teacher is paid by contract, from the payroll page")}</p>
+        )}
         <div className="row between">
           <h2>{tx("Teaching hours and pay")}</h2>
           <form
@@ -569,7 +573,7 @@ function TeacherFile({
                   {tx("Note on the statement (optional)")}
                   <input dir="auto" maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
                 </label>
-                <button className="primary" disabled={busy || !counted.length || !savedRate}>
+                <button className="primary" disabled={busy || !counted.length || !savedRate || !!contractFor(rows, person.id, month)}>
                   {current ? tx("Update draft") : tx("Save as draft")}
                 </button>
               </form>
@@ -606,7 +610,7 @@ function TeacherFile({
                     </td>
                     <td>
                       <div className="row">
-                        {s.status === "Draft" ? (
+                        {s.status === "Draft" && !s.contract ? (
                           <>
                             <button className="primary" disabled={busy} onClick={() => approve(s)}>
                               {tx("Approve and send")}
@@ -647,13 +651,15 @@ export function MyPayslips({ rows, me, busy, send }: { rows: Row[]; me: Person; 
     d.setMonth(d.getMonth() - 1);
     return d.toISOString().slice(0, 7);
   });
+  // By contract, the accountant prepares the statement: no invoice to send.
+  const contract = contractFor(rows, me.id, cairoMonth(Date.now()));
   const [note, setNote] = useState("");
   const [sent, setSent] = useState("");
   const label: Record<string, string> = { Submitted: "Waiting for approval", Approved: "Approved · to be paid", Paid: "Paid" };
   return (
     <section className="panel stack pay-invoices">
       <h2>{tx("Monthly invoices")}</h2>
-      {send && (
+      {send && !contract && (
         <form
           className="row pay-invoice-form"
           onSubmit={async (e) => {
@@ -679,7 +685,7 @@ export function MyPayslips({ rows, me, busy, send }: { rows: Row[]; me: Person; 
           {sent && <span role="status" className="muted">{sent}</span>}
         </form>
       )}
-      <small className="muted">{tx("The invoice counts every class you gave in the month at your hourly rate. The administration approves it, then pays it to the account in your payment settings.")}</small>
+      <small className="muted">{tx(contract ? "Your pay follows your contract. The accounts office prepares each month's statement and it appears here once approved." : "The invoice counts every class you gave in the month at your hourly rate. The administration approves it, then pays it to the account in your payment settings.")}</small>
       {slips.map((s) => (
         <div key={s.id} className="entry">
           <span dir="ltr">{s.month}</span>
@@ -699,7 +705,7 @@ export function MyPayslips({ rows, me, busy, send }: { rows: Row[]; me: Person; 
 // The administration's list of teachers' monthly invoices: approve, then
 // mark paid (with a reference), each to the teacher's payment account.
 export function TeacherInvoices({ rows, users, busy, send }: { rows: Row[]; users: { id: string; name: string }[]; busy: boolean; send: (p: any) => Promise<boolean | unknown> }) {
-  const slips = rows.filter((r) => r.kind === "payslip" && ["Submitted", "Approved", "Paid"].includes(r.status)).sort((a, b) => b.updated.localeCompare(a.updated));
+  const slips = rows.filter((r) => r.kind === "payslip" && !r.contract && ["Submitted", "Approved", "Paid"].includes(r.status)).sort((a, b) => b.updated.localeCompare(a.updated));
   const [notes, setNotes] = useState<Record<string, string>>({});
   const name = (id?: string) => users.find((u) => u.id === id)?.name || "—";
   const payTo = (id?: string) => rows.find((r) => r.kind === "profile" && r.ref === id);

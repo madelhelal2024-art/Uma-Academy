@@ -925,7 +925,7 @@ test("Subscription delivery, payment confirmation, notifications, messages and r
   await act(page, { action: "paymentStatus", id: payment.id, status: "Confirmed" });
   const confirmed = (await read(student)).rows.find((r: any) => r.id === payment.id);
   expect(confirmed.status).toBe("Confirmed");
-  expect(confirmed.receipt).toMatch(/^ALA-\d{4}-\d{5}$/);
+  expect(confirmed.receipt).toMatch(/^UMA-\d{4}-\d{5}$/);
   const notification = (await read(student)).rows.find(
     (r: any) => r.kind === "notice" && r.title.includes("Payment confirmed"),
   );
