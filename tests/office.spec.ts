@@ -70,7 +70,7 @@ test("Office: classrooms, registration, the learner's file and level, the day's 
   // The learner's file: the passport, then the level test with its paper.
   const pdf = (name: string) => ({ name, mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n%%EOF") });
   await secretary.goto("/lms/secretary#Learner%20files");
-  await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText("File incomplete");
+  await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText(/Not tested yet.*File incomplete/);
   await secretary.getByRole("button", { name: "Open the file · New learner" }).click();
   await expect(secretary.getByText("The group opens after the head of department approves the level.")).toBeVisible();
   await secretary.locator("[name=paper]").setInputFiles(pdf("passport.pdf"));
@@ -99,6 +99,7 @@ test("Office: classrooms, registration, the learner's file and level, the day's 
 
   // The secretary places the learner in the last seat.
   await secretary.reload();
+  await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText(/Took the test.*Level 3/);
   await secretary.getByRole("button", { name: "Open the file · New learner" }).click();
   await secretary.getByLabel(/^Group/).selectOption({ label: "Office group · Classroom 31 · 1/2" });
   await secretary.getByRole("button", { name: "Place in the group" }).click();

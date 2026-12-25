@@ -16,6 +16,8 @@ const GOOD = ["Active", "Approved", "Graduated"], BAD = ["Suspended", "Withdrawn
 const LABEL: Record<string, string> = { Submitted: "Waiting for approval", Returned: "New test asked for", Registered: "In study" };
 const Stage = ({ v }: { v: string }) => <span className={"tag " + (GOOD.includes(v) ? "ok" : BAD.includes(v) ? "off" : "Pending")}>{tx(LABEL[v] || v)}</span>;
 const phoneOf = (rows: Row[], id?: string) => rows.find((r) => r.kind === "profile" && r.ref === id)?.phone || "";
+// Whether the learner took the level test, by the newest result.
+const tested = (a: Admission) => tx(!a.tests.length ? "Not tested yet" : a.tests[0].mode === TEST_MODES[1] ? TEST_MODES[1] : "Took the test");
 const today = () => new Date().toLocaleDateString("en-CA");
 const FileLink = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <a className="button" href={"/api/files/" + id} target="_blank" rel="noreferrer">
@@ -92,13 +94,14 @@ export function LearnerFiles({ rows, users, me, busy, send }: Props) {
           </div>
         </div>
         <Table
-          head={["Learner", "Program", "Approved level", "Stage", "Still missing", "Actions"]}
+          head={["Learner", "Program", "Level test", "Approved level", "Stage", "Still missing", "Actions"]}
           empty="No learners in this list"
           rows={shown.map((a) => ({
             key: a.reg.id,
             cells: [
               <b dir="auto">{nameIn(users, a.reg.student)}</b>,
               tx(a.reg.program || "—"),
+              tested(a),
               tx(a.reg.level || "—"),
               <Stage v={a.stage} />,
               a.missing.length ? <small>{a.missing.map((x) => tx(x)).join(activeLocale().startsWith("ar") ? "، " : ", ")}</small> : <Check aria-label={tx("Complete")} />,
@@ -254,7 +257,7 @@ function Tests({ a, users }: { a: Admission; users: Person[] }) {
           dayText(t.start), t.score != null ? <bdi dir="ltr">{t.score}/100</bdi> : tx("Without a test"), tx(t.level!),
           <span><Stage v={t.status} />{t.approved && <small className="under">{tx(t.approved)}</small>}</span>,
           t.respondedAt ? <span dir="auto">{nameIn(users, t.teacher)}<small className="under">{dayText(t.respondedAt)}</small></span> : "—",
-          <span dir="auto">{t.body}{t.response && <small className="under">{t.response}</small>}</span>,
+          <span dir="auto">{t.body || (!t.response && "—")}{t.response && <small className="under">{t.response}</small>}</span>,
           t.file ? <FileLink id={t.file}>{tx("Test paper")}</FileLink> : "—",
         ],
       }))}

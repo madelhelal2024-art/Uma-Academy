@@ -3295,6 +3295,8 @@ const ar: Record<string, string> = {
   "Previous certificate": "شهادة سابقة",
   "Level test": "اختبار تحديد المستوى",
   "Without a test": "بدون اختبار",
+  "Took the test": "أدّى الاختبار",
+  "Not tested yet": "لم يُختبر بعد",
   "New test asked for": "مطلوب اختبار جديد",
   "In study": "في الدراسة",
   "Declined": "مرفوض",
