@@ -88,6 +88,18 @@ export const dayOf = (d: Date) => d.getFullYear() + "-" + pad(d.getMonth() + 1) 
 export const hour = (v?: string) =>
   v ? new Date(v).toLocaleTimeString(activeLocale(), { hour: "numeric", minute: "2-digit" }) : "";
 // The day a board shows, a day back and forward.
+// The open groups, each with the classroom of its next class and its seats.
+export const groupsOf = (rows: Row[]) =>
+  rows
+    .filter((r) => r.kind === "course" && r.status === "Published" && !r.archived)
+    .map((c) => {
+      const next = rows
+        .filter((s) => s.kind === "session" && s.course === c.id && s.status === "Scheduled" && Date.parse(s.end!) > Date.now())
+        .sort((a, b) => a.start!.localeCompare(b.start!))[0];
+      const room = roomOf(rows, next?.room);
+      const taken = new Set(rows.filter((r) => r.kind === "enrollment" && r.course === c.id && r.status === "Active").map((r) => r.student)).size;
+      return { c, room, taken, full: !!room?.capacity && taken >= room.capacity };
+    });
 export function DayPicker({ day, set }: { day: string; set: (d: string) => void }) {
   const move = (n: number) => {
     const d = new Date(day + "T12:00:00");

@@ -263,3 +263,21 @@ test("invoices: the learner and their own parent read them, without the office's
   assert.equal(own(x.ann).length, 0);
   assert.ok(!JSON.stringify(view(x.s, x.parent)).includes("private reason"));
 });
+
+test("a missed class costs what the administration chose in the contract", () => {
+  const cut = (props) => {
+    const x = setup();
+    x.contract(x.t1, props);
+    x.lesson(x.t1, 2, { minutes: 90 });
+    x.lesson(x.t1, 3, { minutes: 60 });
+    x.lesson(x.t1, 4, { minutes: 90, came: "Absent" });
+    return payrollFigures(x.s, x.t1.id, x.month).pay.find((l) => l.title.startsWith("Absences"))?.amount;
+  };
+  const monthly = { mode: "Monthly salary", amount: 4000 };
+  assert.equal(cut({ ...monthly, absentMode: "No deduction", absentFine: 50 }), undefined);
+  assert.equal(cut({ ...monthly, absentMode: "Fixed amount per class", absentFine: 50 }), 50);
+  assert.equal(cut({ ...monthly, absentMode: "Fixed amount per hour", absentFine: 50 }), 75);
+  assert.equal(cut({ ...monthly, absentMode: "Share of the salary" }), 1500); // 90 of 240 minutes
+  assert.throws(() => cut({ absentMode: "Share of the salary" }), /monthly salaries only/);
+  assert.throws(() => cut({ ...monthly, absentMode: "Fixed amount per class" }), /valid amount/);
+});

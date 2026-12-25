@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BellRing, Building2, CheckCircle2, ClipboardCheck, Clock3, Pencil, Plus, UserCheck, UserPlus, UserX, X } from "lucide-react";
 import { activeLocale, tx } from "./i18n";
 import { programs, roomLabel, type Row } from "../lib/domain";
-import { DayPicker, RoomTag, dayOf, hour, roomOf } from "./Rooms";
+import { DayPicker, RoomTag, dayOf, groupsOf, hour } from "./Rooms";
 
 type Person = { id: string; name: string; role: string; email?: string; enabled?: boolean };
 type Send = (p: any) => Promise<boolean>;
@@ -176,25 +176,17 @@ const freshPassword = () => {
   return [...crypto.getRandomValues(new Uint32Array(14))].map((n) => set[n % set.length]).join("");
 };
 // Registering a learner: the learner, the parent and the group in one step.
-export function RegisterStudent({ rows, users, busy, send }: Base & { busy: boolean; send: Send }) {
+export function RegisterStudent({ rows, users, admin, busy, send }: Base & { admin: boolean; busy: boolean; send: Send }) {
   const empty = () => ({ name: "", email: "", phone: "", password: freshPassword() });
   const [learner, setLearner] = useState(empty);
   const [parent, setParent] = useState(empty);
   const [mode, setMode] = useState("new");
   const [existing, setExisting] = useState("");
   const [course, setCourse] = useState("");
+  const [about, setAbout] = useState({ program: programs[0], born: "", country: "" });
   const [done, setDone] = useState<{ name: string; email: string; password: string }[]>([]);
   const parents = users.filter((u) => u.role === "parent" && u.enabled !== false);
-  const groups = rows
-    .filter((r) => r.kind === "course" && r.status === "Published" && !r.archived)
-    .map((c) => {
-      const next = rows
-        .filter((s) => s.kind === "session" && s.course === c.id && s.status === "Scheduled" && Date.parse(s.end!) > Date.now())
-        .sort((a, b) => a.start!.localeCompare(b.start!))[0];
-      const room = roomOf(rows, next?.room);
-      const taken = activeLearners(rows, c.id).size;
-      return { c, room, taken, full: !!room?.capacity && taken >= room.capacity };
-    });
+  const groups = groupsOf(rows);
   const recent = rows
     .filter((r) => r.kind === "registration")
     .sort((a, b) => b.created.localeCompare(a.created))
@@ -245,7 +237,8 @@ export function RegisterStudent({ rows, users, busy, send }: Base & { busy: bool
             action: "registerStudent",
             student: learner,
             parent: mode === "new" ? parent : mode === "existing" ? { id: existing } : undefined,
-            course: course || undefined,
+            course: (admin && course) || undefined,
+            ...about,
           });
           if (!ok) return;
           setDone(mode === "new" ? [learner, parent] : [learner]);
@@ -253,11 +246,30 @@ export function RegisterStudent({ rows, users, busy, send }: Base & { busy: bool
           setParent(empty());
           setExisting("");
           setCourse("");
+          setAbout({ program: programs[0], born: "", country: "" });
         }}
       >
         <section className="panel stack">
           <h2>1 · {tx("The learner")}</h2>
           {fields(learner, setLearner, "Learner's name")}
+          <div className="columns">
+            <label>
+              {tx("Program")}
+              <select value={about.program} onChange={(e) => setAbout({ ...about, program: e.target.value })}>
+                {programs.map((x) => (
+                  <option key={x} value={x}>{tx(x)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {tx("Date of birth")} {tx("(optional)")}
+              <input type="date" dir="ltr" max={new Date().toLocaleDateString("en-CA")} value={about.born} onChange={(e) => setAbout({ ...about, born: e.target.value })} />
+            </label>
+            <label>
+              {tx("Nationality")} {tx("(optional)")}
+              <input dir="auto" maxLength={80} value={about.country} onChange={(e) => setAbout({ ...about, country: e.target.value })} />
+            </label>
+          </div>
         </section>
         <section className="panel stack">
           <h2>2 · {tx("The parent")}</h2>
@@ -287,6 +299,7 @@ export function RegisterStudent({ rows, users, busy, send }: Base & { busy: bool
             </label>
           )}
         </section>
+        {admin ? (
         <section className="panel stack">
           <h2>3 · {tx("The group")}</h2>
           <label>
@@ -303,6 +316,9 @@ export function RegisterStudent({ rows, users, busy, send }: Base & { busy: bool
             </select>
           </label>
         </section>
+        ) : (
+          <p className="notice-line">{tx("Next, from Learner files: the documents and the level test. The group opens after the head of department approves the level.")}</p>
+        )}
         <div className="row">
           <button className="primary" disabled={busy}>
             <UserPlus /> {tx("Register the student")}
@@ -361,6 +377,8 @@ export function SecretariatWork({ rows, users, attendance }: Base & { attendance
   const log = [
     ...recent("classcheck").map((r) => ({ r, what: "Teacher's arrival", detail: nameIn(users, r.teacher) + " · " + tx(r.status === "Absent" ? "Did not come" : r.status) })),
     ...recent("reminder").map((r) => ({ r, what: "Reminder to a teacher", detail: nameIn(users, r.teacher) })),
+    ...recent("leveltest").filter((r) => team.some((u) => u.id === r.author)).map((r) => ({ r, what: "Level test", detail: r.title })),
+    ...recent("document").filter((r) => team.some((u) => u.id === r.author)).map((r) => ({ r, what: "Document", detail: nameIn(users, r.student) + " · " + tx(r.category!) })),
     ...recent("registration").map((r) => ({ r, what: "Student registration", detail: r.title })),
   ].sort((a, b) => b.r.updated.localeCompare(a.r.updated));
   return (

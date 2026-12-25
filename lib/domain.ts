@@ -20,6 +20,7 @@ import {
 export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
+import { admissionActions, admissionOperate, bornOn, learnerFile, mayPlace, officeFiles } from "./admission.ts";
 import { accountActions, accountantView, accountsOperate, contractFor, learnerFees, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
 export type Row = {
@@ -99,6 +100,13 @@ export type Row = {
   contract?: string;
   lateFine?: number;
   absentFine?: number;
+  absentMode?: string;
+  // A learner's file (see lib/admission.ts): date of birth, where the file
+  // stands, and the details a family asks to correct.
+  born?: string;
+  stage?: string;
+  approved?: string;
+  changes?: Record<string, string>;
   gross?: number;
   short?: number;
   pay?: PayLine[];
@@ -1087,7 +1095,7 @@ function officeView(s: State, u: User) {
       (r.kind === "enrollment" && inScope) ||
       (["attendance", "classcheck", "reminder"].includes(r.kind) && inScope && r.updated >= since) ||
       (head && r.kind === "visit" && r.author === u.id) ||
-      (!head && (r.kind === "guardian" || r.kind === "registration"))
+      (!head && r.kind === "guardian")
     ) {
       rows.push(r);
       for (const id of [r.author, r.teacher, inScope ? r.student : undefined]) if (id) people.add(id);
@@ -1096,6 +1104,10 @@ function officeView(s: State, u: User) {
       const { id, kind, title, status, created, updated, author, ref, phone } = r;
       rows.push({ id, kind, title, status, created, updated, author, ref, phone });
     }
+  }
+  for (const r of officeFiles(s, u)) {
+    rows.push(r);
+    for (const id of [r.author, r.student, r.teacher]) if (id) people.add(id);
   }
   for (const c of rows)
     if (c.kind === "course") for (const id of [c.teacher, ...(c.team || [])]) if (id) people.add(id);
@@ -1182,11 +1194,13 @@ function officeOperate(s: State, u: User, p: any): void {
   const asAdmin: User = { ...u, role: "admin" };
   if (p.action === "create" && (p.kind === "enrollment" || p.kind === "guardian")) {
     const { action, kind, course, student, ref } = p;
+    if (kind === "enrollment") mayPlace(s, student);
     return operate(s, asAdmin, { action, kind, course, student, ref });
   }
   if (p.action === "status") {
     const r = s.rows.find((x) => x.id === p.id);
     check(r && ["enrollment", "guardian"].includes(r.kind), "Access denied", 403);
+    if (r.kind === "enrollment" && p.status === "Active") mayPlace(s, r.student!);
     return operate(s, asAdmin, { action: "status", id: p.id, status: p.status });
   }
   throw new Failure("Access denied", 403);
@@ -1369,7 +1383,7 @@ export function view(s: State, u: User) {
           : r,
     )
     .map(withoutSealed)
-    .concat(u.role === "student" ? learnerFees(s.rows, u.id) : []);
+    .concat(u.role === "student" ? [...learnerFees(s.rows, u.id), ...learnerFile(s, u.id)] : []);
   // People who wrote in a course's discussions or reviews are named there.
   const named = new Set(peers);
   for (const r of rows)
@@ -1604,6 +1618,8 @@ export function placementOwner(s: State) {
 }
 export function operate(s: State, u: User, p: any): void {
   check(u?.enabled);
+  // A learner's file: each action there checks who may take it.
+  if (admissionActions.includes(p?.action)) return admissionOperate(s, u, p);
   // Parents follow their children's learning and change nothing, except
   // their part in the community and reading their own notices.
   check(u.role !== "parent" || ["feedPost", "feedLike", "feedComment", "feedUncomment", "feedRemove", "read"].includes(p?.action));
@@ -2758,8 +2774,12 @@ export function operate(s: State, u: User, p: any): void {
   }
   if (p.action === "saveProfile") {
     // Each person keeps their own profile; the name is the account's name.
-    u.name = str(p.name, 90, true);
+    // A learner with a file asks the secretariat to correct name and phone.
     const own = s.users.find((x) => x.id === u.id);
+    const filed = student && s.rows.some((r) => r.kind === "registration" && r.student === u.id);
+    if (filed)
+      p = { ...p, name: own?.name || u.name, phone: s.rows.find((r) => r.kind === "profile" && r.ref === u.id)?.phone };
+    u.name = str(p.name, 90, true);
     if (own) own.name = u.name;
     const photo = p.photo ? find(String(p.photo), "file") : undefined;
     check(
@@ -4503,6 +4523,7 @@ export type Registration = {
   student: { name: string; email: string; password: string; phone: string };
   parent?: { id?: string; name: string; email: string; password: string; phone: string };
   course?: string;
+  about: { program: string; born?: string; country: string };
 };
 export function readRegistration(s: State, u: User, p: any): Registration {
   check(u?.enabled && (u.role === "admin" || u.role === "secretary"), "Access denied", 403);
@@ -4527,14 +4548,17 @@ export function readRegistration(s: State, u: User, p: any): Registration {
     parent = person(p.parent);
     check(parent.email !== student.email, "The learner and the parent need different emails", 400);
   }
+  const about = { program: choice(p.program, programs), born: bornOn(p.born), country: str(p.country, 80) };
   const course = p.course ? String(p.course) : undefined;
   if (course) {
+    // The secretariat places a learner after the level is approved.
+    check(u.role === "admin", "The head of department approves the level first", 409);
     // The group must have a seat; a new learner has no other classes.
     const c = s.rows.find((r) => r.kind === "course" && r.id === course);
     check(c?.status === "Published", "Course unavailable", 409);
     roomFor(s, course, "new");
   }
-  return { student, parent, course };
+  return { student, parent, course, about };
 }
 export function finishRegistration(
   s: State,
@@ -4557,6 +4581,7 @@ export function finishRegistration(
       student: ids.student,
       ref: ids.parent,
       course: r.course,
+      ...r.about,
     }),
   );
 }

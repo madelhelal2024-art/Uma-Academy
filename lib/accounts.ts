@@ -24,6 +24,10 @@ import {
 
 export const FEE_TYPES = ["Tuition", "Registration", "Books", "Placement test", "Certificate", "Penalty", "Other"];
 export const PAY_BASES = ["Per class", "Per hour", "Monthly salary"];
+// What a missed class costs the teacher, chosen by the administration in the
+// contract. The share is the class's part of the month's scheduled time.
+export const ABSENT_RULES = ["No deduction", "Fixed amount per class", "Fixed amount per hour", "Share of the salary"];
+export const absentRule = (c: Row) => c.absentMode || (c.absentFine ? ABSENT_RULES[1] : ABSENT_RULES[0]);
 export const EXTRA_REASONS = ["Performance", "Overtime", "Substitute classes", "Seasonal", "Other"];
 export const CUT_REASONS = ["Penalty", "Insurance", "Tax", "Other"];
 // Statements the administration has approved: their figures no longer change.
@@ -162,11 +166,13 @@ export function payrollFigures(s: State, teacher: string, month: string) {
   const classes: PayClass[] = [],
     skipped: SkippedClass[] = [];
   let late = 0,
-    absent = 0;
+    absent = 0,
+    missed = 0; // minutes
   for (const x of teacherClasses(s, teacher, month)) {
     const seen = checks.get(x.id);
     if (seen === "Absent") {
       absent++;
+      missed += x.minutes;
       skipped.push({ ...x, reason: "The teacher did not come" });
     } else {
       if (seen === "Late") late++;
@@ -182,7 +188,25 @@ export function payrollFigures(s: State, teacher: string, month: string) {
     if (r.kind === "adjustment" && r.teacher === teacher && r.month === month && r.status === "Active")
       pay.push({ type: r.mode === "Bonus" ? "bonus" : "cut", title: r.category!, amount: r.amount! });
   if (late && c.lateFine) pay.push({ type: "cut", title: "Late classes × " + late, amount: cents(late * c.lateFine) });
-  if (absent && c.absentFine) pay.push({ type: "cut", title: "Absences × " + absent, amount: cents(absent * c.absentFine) });
+  if (absent) {
+    const rule = absentRule(c), fine = c.absentFine || 0;
+    // The whole month's classes, those still to come included.
+    const planned = () =>
+      s.rows.reduce(
+        (n, r) =>
+          r.kind === "session" && r.teacher === teacher && r.status !== "Cancelled" && r.start && cairoMonth(r.start) === month
+            ? n + (r.end ? Date.parse(r.end) - Date.parse(r.start) : 36e5) / 6e4
+            : n,
+        0,
+      );
+    const amount = cents(
+      rule === "Fixed amount per class" ? absent * fine
+      : rule === "Fixed amount per hour" ? (missed / 60) * fine
+      : rule === "Share of the salary" ? rate * Math.min(1, missed / Math.max(1, planned()))
+      : 0,
+    );
+    if (amount) pay.push({ type: "cut", title: "Absences × " + absent, amount });
+  }
   const before = cents(pay.reduce((n, l) => n + (l.type === "bonus" ? l.amount : -l.amount), gross));
   // An advance takes its installment, never more than is left of it or of
   // the pay.
@@ -533,14 +557,18 @@ export function accountsOperate(s: State, u: User, p: any): void {
         "The teacher already has a contract in these months",
         409,
       );
+      const mode = choice(p.mode, PAY_BASES);
+      const absentMode = p.absentMode ? choice(p.absentMode, ABSENT_RULES) : ABSENT_RULES[p.absentFine ? 1 : 0];
+      check(absentMode !== "Share of the salary" || mode === "Monthly salary", "The share of the salary is for monthly salaries only", 400);
       save("contract", {
         title: t.name,
         ref: t.id,
         teacher: t.id,
-        mode: choice(p.mode, PAY_BASES),
+        mode,
         amount: money(p.amount),
         lateFine: p.lateFine ? money(p.lateFine, 0) : 0,
-        absentFine: p.absentFine ? money(p.absentFine, 0) : 0,
+        absentMode,
+        absentFine: absentMode.startsWith("Fixed amount") ? money(p.absentFine) : 0,
         start,
         end,
         body: str(p.body, 1000),

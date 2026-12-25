@@ -57,6 +57,7 @@ import {
   type Role,
   PAY_CURRENCY,
 } from "../lib/domain";
+import { admissions } from "../lib/admission";
 import { SETTLED, invoiceState, monthlySummary, slipPaid, statement } from "../lib/accounts";
 import { api, skipping } from "./api";
 import Needs, { Heavy } from "./Needs";
@@ -156,6 +157,13 @@ const HeadTeachers = later(() => import("./Office").then((m) => m.HeadTeachers))
 const accounts = () => import("./Accounts");
 const AccountHome = later(() => accounts().then((m) => m.AccountHome));
 const MyInvoices = later(() => accounts().then((m) => m.MyInvoices));
+const admission = () => import("./Admission");
+const filePages: Record<string, { roles: Role[]; Page: any }> = {
+  "Learner files": { roles: ["admin", "secretary"], Page: later(() => admission().then((m) => m.LearnerFiles)) },
+  "Data change requests": { roles: ["admin", "secretary"], Page: later(() => admission().then((m) => m.DataRequests)) },
+  "Level approvals": { roles: ["admin", "head"], Page: later(() => admission().then((m) => m.LevelApprovals)) },
+  "Learner file": { roles: ["student", "parent"], Page: later(() => admission().then((m) => m.MyFile)) },
+};
 const accountPages: Record<string, any> = {
   "Student fees": later(() => accounts().then((m) => m.StudentFees)),
   Invoices: later(() => accounts().then((m) => m.Invoices)),
@@ -199,6 +207,10 @@ const NOTICE_PAGES: [RegExp, string[], string][] = [
   [/^New class booking/i, ["Class bookings"], "Open the class bookings"],
   [/· (Absent|Late|Present|Excused)$/i, ["Attendance"], "Open the attendance"],
   [/^(Class link|New classes?|Classroom|Rescheduled|New time|Enrolled|Scheduled|Cancelled)\b/i, ["Class schedule"], "Open the class schedule"],
+  [/^Level to approve/i, ["Level approvals"], "Open the level approvals"],
+  [/^(Level approved|New level test needed)/i, ["Learner files", "Level approvals"], "Open the learner files"],
+  [/^(Your level was approved|Data change (approved|declined))/i, ["Learner file"], "Open the file"],
+  [/^Data change request/i, ["Data change requests"], "Open the requests"],
   [/^Pay statement returned/i, ["Payroll"], "Open the payroll"],
   [/^Payroll/i, ["Payroll"], "Open the payroll"],
   [/^Advance paid/i, ["Earnings"], "Open your earnings"],
@@ -227,13 +239,13 @@ const officeTail: Section = [
 const nav: Record<Role, Section[]> = {
   // The secretariat registers learners and follows classes and attendance.
   secretary: [
-    ["Student registration", UserPlus, ["Register a student", "Enrollments", "Guardian links"]],
+    ["Student registration", UserPlus, ["Register a student", "Learner files", "Data change requests", "Enrollments", "Guardian links"]],
     ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Classrooms today", "Class schedule"]],
     officeTail,
   ],
   // A head of department follows the teachers of their department.
   head: [
-    ["My department", Building2, ["Department teachers", "Classes and attendance", "Class visits", "Class schedule"]],
+    ["My department", Building2, ["Level approvals", "Department teachers", "Classes and attendance", "Class visits", "Class schedule"]],
     officeTail,
   ],
   // The accountant: learners' fees and teachers' pay by contract.
@@ -247,7 +259,7 @@ const nav: Record<Role, Section[]> = {
     [
       "Supervision",
       ClipboardCheck,
-      ["Classes and attendance", "Classrooms", "Register a student", "Secretariat work", "Departments"],
+      ["Classes and attendance", "Classrooms", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
     ],
     [
       "People Management",
@@ -399,6 +411,7 @@ const nav: Record<Role, Section[]> = {
         "Class schedule",
         "Lesson board",
         "Attendance",
+        "Learner file",
         "Resources",
         "Certificates",
       ],
@@ -443,6 +456,7 @@ const nav: Record<Role, Section[]> = {
       Users,
       [
         "Children",
+        "Learner file",
         "Class schedule",
         "Attendance",
         "Assignments",
@@ -1533,6 +1547,12 @@ export default function Portal({
     ? users.filter((x) => x.role === "student").map((x) => statement(feeRows.get(x.id) || [], x.id))
     : [];
   const egp = (n: number) => Math.round(n).toLocaleString("en-US") + " " + tx(PAY_CURRENCY);
+  // What waits for the head, or for the secretariat, in the learners' files.
+  const desk: [string, number, string] | null = head
+    ? ["Levels waiting for your approval", by("leveltest").filter((r) => r.status === "Submitted").length, "Level approvals"]
+    : secretary
+      ? ["Learners waiting for a group", admissions(rows).filter((a) => a.stage === "Waiting for a group").length, "Learner files"]
+      : null;
   // Late invoices, for the learner and the parents.
   const overdue =
     student || parent ? by("invoice").reduce((n, r) => { const x = invoiceState(rows, r); return n + (x.late ? x.left : 0); }, 0) : 0;
@@ -1613,6 +1633,7 @@ export default function Portal({
         ];
   const kind = kinds[page];
   const AccountPage = accountPages[page];
+  const FilePage = filePages[page]?.Page;
   const allowed = (action: string) => !d.blocked.includes(action);
   // Only administrators build courses; teachers see theirs read-only.
   const author = admin;
@@ -2398,6 +2419,12 @@ export default function Portal({
         <p className="notice-line">
           <Receipt /> {tx("Overdue fees")}: <bdi>{egp(overdue)}</bdi>
           <button type="button" onClick={() => go("Invoices")}>{tx("See the invoices")}</button>
+        </p>
+      )}
+      {!!desk?.[1] && (
+        <p className="notice-line">
+          <ClipboardCheck /> {tx(desk[0])}: <b>{desk[1]}</b>
+          <button type="button" onClick={() => go(desk[2])}>{tx("Open the list")}</button>
         </p>
       )}
       {accountant ? (
@@ -3343,6 +3370,8 @@ export default function Portal({
                 users={users}
                 me={me}
               />
+            ) : filePages[page]?.roles.includes(me.role as Role) ? (
+              <FilePage rows={rows.filter(parent ? forChild : () => true)} users={users} me={me} busy={busy} send={send} />
             ) : accountPages[page] && (admin || accountant) ? (
               <AccountPage rows={rows} users={users} me={me} busy={busy} send={send} />
             ) : page === "Classes and attendance" && (admin || (office && !accountant)) ? (
@@ -3352,7 +3381,7 @@ export default function Portal({
             ) : page === "Classrooms today" && secretary ? (
               <Rooms rows={rows} users={users} busy={busy} />
             ) : page === "Register a student" && (admin || secretary) ? (
-              <RegisterStudent rows={rows} users={users} busy={busy} send={send} />
+              <RegisterStudent rows={rows} users={users} admin={admin} busy={busy} send={send} />
             ) : page === "Secretariat work" && admin ? (
               <SecretariatWork rows={rows} users={users} attendance={attendanceLog.rows} />
             ) : page === "Departments" && admin ? (
@@ -3925,9 +3954,9 @@ const sectionsForRoles = [
   ["admin", "People, billing, publication and course administration"],
   ["teacher", "Assigned courses, enrolled learners, grading and attendance"],
   ["student", "Own enrollments, submissions, progress and library"],
-  ["secretary", "Registering learners, classes, attendance and teachers' arrival; no money, exams or messages"],
+  ["secretary", "Registering learners and their files, classes, attendance and teachers' arrival; no money, exams or messages"],
   ["accountant", "Learners' fees, invoices and payments, and teachers' pay by contract; no marks, exams or messages"],
-  ["head", "The teachers and classes of their department, and class visits"],
+  ["head", "The teachers and classes of their department, learners' levels, and class visits"],
   [
     "parent",
     "Linked children's schedule, attendance, results and billing, read-only",

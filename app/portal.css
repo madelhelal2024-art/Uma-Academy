@@ -6067,3 +6067,15 @@ td .under { display: block; margin-top: 4px; min-width: max-content; }
 td .under[dir="auto"] { min-width: 0; }
 td .row.tight { flex-wrap: wrap; min-width: 0; }
 td .row.tight button { white-space: nowrap; padding: 6px 10px; }
+
+/* A learner's file. */
+.file-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.file-facts > div { padding: 12px 14px; border: 1px solid #e8e9ed; border-radius: 12px; }
+.file-facts dt { color: #626677; font-size: 12px; font-weight: 600; }
+.file-facts dd { margin: 6px 0 0; font-weight: 700; }
+.under-line { display: block; }
+.row.account-form { align-items: end; }
+.row.account-form > label { flex: 1 1 220px; }
+.file-filter { flex: 0 1 540px; flex-wrap: nowrap; }
+.file-filter > * { flex: 1 1 0; min-width: 0; }
+@media (max-width: 640px) { .file-filter { flex-wrap: wrap; flex-basis: 100%; } .file-filter > * { flex-basis: 100%; } }

@@ -21,8 +21,8 @@ const sign = async (page: Page, email: string, password: string) => {
 };
 const staff = (page: Page, role: string) => sign(page, role + "@academy.test", process.env["PREVIEW_" + role.toUpperCase()]!);
 
-test("Office: classrooms, registration, the day's follow-up, class visits, and the administration's view of it all", async ({ browser }) => {
-  test.setTimeout(90_000);
+test("Office: classrooms, registration, the learner's file and level, the day's follow-up, class visits, and the administration's view of it all", async ({ browser }) => {
+  test.setTimeout(120_000);
   const open = async () => (await browser.newContext({ baseURL: base, viewport: { width: 1280, height: 900 } })).newPage();
   const [admin, secretary, head] = [await open(), await open(), await open()];
   await staff(admin, "admin");
@@ -49,29 +49,86 @@ test("Office: classrooms, registration, the day's follow-up, class visits, and t
   });
   await act(admin, { action: "saveDepartment", title: "Speaking", ref: id("head"), items: ["Speaking"] });
 
-  // The secretary registers a learner with a parent, into the last seat.
+  // The secretary registers a learner with a parent.
   await staff(secretary, "secretary");
   await secretary.goto("/lms/secretary#Register%20a%20student");
   await secretary.getByLabel("Learner's name").fill("New learner");
+  await secretary.getByLabel(/^Program/).selectOption("Speaking");
+  await secretary.getByLabel("Date of birth (optional)").fill("2016-02-03");
+  await secretary.getByLabel("Nationality (optional)").fill("Indonesia");
   await secretary.getByLabel("Email (for signing in)").first().fill("office-new-learner@example.test");
   const password = await secretary.getByLabel("First password").first().inputValue();
   expect(password.length).toBeGreaterThanOrEqual(12);
   await secretary.getByLabel("Parent's name").fill("New parent");
+  await secretary.getByLabel("Phone").nth(1).fill("+201000000000");
   await secretary.getByLabel("Email (for signing in)").nth(1).fill("office-new-parent@example.test");
-  await secretary.getByLabel(/^Group/).selectOption({ label: "Office group · Classroom 31 · 1/2" });
+  const parentPassword = await secretary.getByLabel("First password").nth(1).inputValue();
   await secretary.getByRole("button", { name: "Register the student" }).click();
   await expect(secretary.getByRole("status").filter({ hasText: "Registered" })).toContainText(password);
   await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText("New parent");
+
+  // The learner's file: the passport, then the level test with its paper.
+  const pdf = (name: string) => ({ name, mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n%%EOF") });
+  await secretary.goto("/lms/secretary#Learner%20files");
+  await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText("File incomplete");
+  await secretary.getByRole("button", { name: "Open the file · New learner" }).click();
+  await expect(secretary.getByText("The group opens after the head of department approves the level.")).toBeVisible();
+  await secretary.locator("[name=paper]").setInputFiles(pdf("passport.pdf"));
+  await secretary.getByRole("button", { name: "Upload the document" }).click();
+  const passport = secretary.locator("table tr", { hasText: "Passport or ID" }).getByRole("link", { name: "View" });
+  await expect(passport).toBeVisible();
+  const paperUrl = (await passport.getAttribute("href"))!;
+  await secretary.getByLabel(/^Test paper/).setInputFiles(pdf("test.pdf"));
+  await secretary.getByLabel("Mark out of 100").fill("72");
+  await secretary.getByLabel("Proposed level").selectOption("Level 2");
+  await secretary.getByRole("button", { name: "Send for approval" }).click();
+  await expect(secretary.getByText("The head of department is reviewing the level.")).toBeVisible();
+
+  // The head reads the paper, not the passport, and changes the level.
+  await staff(head, "head");
+  await head.goto("/lms/head#Level%20approvals");
+  const card = head.getByRole("region", { name: "New learner" });
+  await expect(card).toContainText("72/100");
+  expect((await head.request.get((await card.getByRole("link", { name: "Test paper" }).getAttribute("href"))!)).status()).toBe(200);
+  expect((await head.request.get(paperUrl)).status()).toBe(403);
+  await card.getByLabel("Approved level").selectOption("Level 3");
+  await expect(card.getByRole("button", { name: "Approve the level" })).toBeDisabled();
+  await card.getByLabel("Notes").fill("Reads very well");
+  await card.getByRole("button", { name: "Approve the level" }).click();
+  await expect(head.locator("table tr", { hasText: "New learner" })).toContainText("Waiting for a group");
+
+  // The secretary places the learner in the last seat.
+  await secretary.reload();
+  await secretary.getByRole("button", { name: "Open the file · New learner" }).click();
+  await secretary.getByLabel(/^Group/).selectOption({ label: "Office group · Classroom 31 · 1/2" });
+  await secretary.getByRole("button", { name: "Place in the group" }).click();
+  await expect(secretary.locator(".tag", { hasText: "Active" }).first()).toBeVisible();
+
   // The new learner signs in and reads where to go.
   const learner = await open();
   await sign(learner, "office-new-learner@example.test", password);
   await learner.goto("/lms/student#Class%20schedule");
   await expect(learner.locator("#content")).toContainText("Classroom 31");
 
+  // The parent reads the file and asks to correct the nationality.
+  const parent = await open();
+  await sign(parent, "office-new-parent@example.test", parentPassword);
+  await parent.goto("/lms/parent#Learner%20file");
+  await expect(parent.locator(".file-facts")).toContainText("Level 3");
+  expect((await parent.request.get(paperUrl)).status()).toBe(200);
+  await parent.getByRole("button", { name: "Ask to correct details" }).click();
+  await parent.getByLabel("Nationality (optional)").fill("Malaysia");
+  await parent.getByRole("button", { name: "Send the request" }).click();
+  await expect(parent.locator("table tr", { hasText: "Malaysia" })).toContainText("New");
+  await secretary.goto("/lms/secretary#Data%20change%20requests");
+  await secretary.reload();
+  await secretary.getByRole("button", { name: "Approve · New learner" }).click();
+  await expect(secretary.locator("table tr", { hasText: "Malaysia" })).toContainText("Approved");
+
   // Registrations sent together, as from several desks, are all saved.
   const many = await Promise.all([1, 2, 3, 4].map((n) => secretary.request.post("/api/academy", {
     headers: { Origin: base, "X-Academy": "1" },
-    data: { action: "registerStudent", student: { name: "Desk " + n, email: "desk-" + n + "@example.test", password: "Desk-learner-2026", phone: "" } },
+    data: { action: "registerStudent", program: "Speaking", student: { name: "Desk " + n, email: "desk-" + n + "@example.test", password: "Desk-learner-2026", phone: "" } },
   })));
   expect(many.map((r) => r.status())).toEqual([200, 200, 200, 200]);
 
@@ -88,7 +145,6 @@ test("Office: classrooms, registration, the day's follow-up, class visits, and t
   await act(secretary, { action: "create", kind: "payment", title: "x", amount: 1 }, 403);
 
   // The head of department sees the class and records a visit.
-  await staff(head, "head");
   await head.goto("/lms/head#Class%20visits");
   await head.locator("form select").selectOption({ index: 1 });
   await head.getByLabel("Mark out of 100").fill("91");

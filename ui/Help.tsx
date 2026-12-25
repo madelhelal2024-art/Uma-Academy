@@ -303,11 +303,33 @@ const sections: Section[] = [
         roles: ["admin", "secretary"],
         en: [
           "Register a student",
-          "Register a student creates the learner's and the parent's accounts, links them, and places the learner in a group when its classroom has a free seat.",
+          "Register a student creates the learner's and the parent's accounts and links them. In Learner files, upload the documents and record the level test. After the head of department approves the level, place the learner in a group with a free seat.",
         ],
         ar: [
           "تسجيل طالب",
-          "«تسجيل طالب» ينشئ حساب الطالب وحساب ولي أمره ويربط بينهما، ويضيف الطالب إلى مجموعته إذا كان في الفصل مقعد متاح.",
+          "«تسجيل طالب» ينشئ حساب الطالب وحساب ولي أمره ويربط بينهما. ومن «ملفات الطلاب» ارفع المستندات وسجّل اختبار تحديد المستوى، وبعد اعتماد رئيس القسم للمستوى ضع الطالب في مجموعة فيها مقعد متاح.",
+        ],
+      },
+      {
+        roles: ["admin", "head"],
+        en: [
+          "Approve a learner's level",
+          "Level approvals lists the tests waiting for you with the mark, the proposed level and the test paper. Approve the level, change it with a reason, or ask for a new test.",
+        ],
+        ar: [
+          "اعتماد مستوى الطالب",
+          "«اعتماد المستويات» تعرض الاختبارات التي تنتظرك بالدرجة والمستوى المقترح وورقة الاختبار. اعتمد المستوى، أو غيّره مع ذكر السبب، أو اطلب اختبارًا جديدًا.",
+        ],
+      },
+      {
+        roles: ["student", "parent"],
+        en: [
+          "The learner's file",
+          "Learner file shows the approved level, the documents, and what is still missing. To correct a name, phone, date of birth or nationality, send a request; the secretariat answers it.",
+        ],
+        ar: [
+          "ملف الطالب",
+          "«ملف الطالب» يعرض المستوى المعتمد والمستندات وما ينقص منها. لتصحيح الاسم أو الهاتف أو تاريخ الميلاد أو الجنسية أرسل طلبًا، وتردّ عليه السكرتارية.",
         ],
       },
       {

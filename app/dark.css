@@ -668,4 +668,6 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .notice-line{background:#271c13;color:#e58f62}
 :where(html[data-theme="dark"]) .slip-details{border:1px solid #3a473f}
 :where(html[data-theme="dark"]) .plan-lines{border:1px solid #3a473f}
+:where(html[data-theme="dark"]) .file-facts > div{border:1px solid #333641}
+:where(html[data-theme="dark"]) .file-facts dt{color:#b6b8c3}
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */

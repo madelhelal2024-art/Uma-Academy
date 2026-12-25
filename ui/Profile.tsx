@@ -240,6 +240,7 @@ export function Profile({ rows, me, busy, send, go }: Props) {
           profile={profile}
           me={me}
           teacher={teacher}
+          filed={me.role === "student" && rows.some((r) => r.kind === "registration" && r.student === me.id)}
           busy={busy}
           send={send}
         />
@@ -271,12 +272,15 @@ function EditProfile({
   profile,
   me,
   teacher,
+  filed,
   busy,
   send,
 }: {
   profile?: Row;
   me: Person;
   teacher: boolean;
+  // A learner with a file: the secretariat corrects name and phone.
+  filed: boolean;
   busy: boolean;
   send: (p: any) => Promise<boolean>;
 }) {
@@ -336,10 +340,12 @@ function EditProfile({
           <input
             dir="auto"
             required
+            readOnly={filed}
             maxLength={90}
             value={f.name}
             onChange={(e) => put({ name: e.target.value })}
           />
+          {filed && <small>{tx("To correct the name or phone, send a request from Learner file.")}</small>}
         </label>
         <label>
           {tx("Professional title")}
@@ -355,6 +361,7 @@ function EditProfile({
           <input
             dir="ltr"
             type="tel"
+            readOnly={filed}
             maxLength={40}
             value={f.phone}
             onChange={(e) => put({ phone: e.target.value })}

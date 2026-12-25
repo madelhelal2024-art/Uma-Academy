@@ -8,14 +8,13 @@ import { AlertTriangle, Ban, Calculator, CheckCircle2, FileDown, Pencil, Plus, R
 import { activeLocale, tx } from "./i18n";
 import { PAY_CURRENCY, PAYMENT_METHODS, programs, type Row } from "../lib/domain";
 import {
-  CUT_REASONS, EXTRA_REASONS, FEE_TYPES, PAY_BASES, SETTLED, advanceLeft, cairoDay, contractFor, invoiceState,
+  ABSENT_RULES, CUT_REASONS, EXTRA_REASONS, FEE_TYPES, PAY_BASES, SETTLED, absentRule, advanceLeft, cairoDay, contractFor, invoiceState,
   monthlySummary, net, seatsUsed, slipPaid, statement,
 } from "../lib/accounts";
+import { Form, Search, Table, Tiles, byName, dayText, nameIn, words, type Field, type Person, type Send } from "./Parts";
 import { downloadReceipt } from "./Billing";
 import { a4Sheet, downloadPayslip, esc, pdfFromElement, saveBlob } from "./payslip";
 
-type Person = { id: string; name: string; role: string; email?: string; enabled?: boolean };
-type Send = (p: any) => Promise<boolean>;
 type Props = { rows: Row[]; users: Person[]; me: Person; busy: boolean; send: Send };
 
 const amount = (n = 0) => n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,13 +23,9 @@ const Money = ({ n }: { n?: number }) => (
     {amount(n)} {tx(PAY_CURRENCY)}
   </bdi>
 );
-const dayText = (v?: string) =>
-  v ? new Date(v.length === 10 ? v + "T12:00:00Z" : v).toLocaleDateString(activeLocale(), { timeZone: "Africa/Cairo", day: "numeric", month: "short", year: "numeric" }) : "—";
 const monthText = (m?: string) =>
   m ? new Date(m + "-15T12:00:00Z").toLocaleDateString(activeLocale(), { month: "long", year: "numeric" }) : "—";
 const thisMonth = () => cairoDay().slice(0, 7);
-const nameIn = (users: Person[], id?: string) => users.find((u) => u.id === id)?.name || "—";
-const byName = (a: Person, b: Person) => a.name.localeCompare(b.name);
 const lineTitle = (t: string) => {
   const [name, times] = t.split(" × ");
   return tx(name) + (times ? " × " + times : "");
@@ -42,120 +37,6 @@ const Status = ({ v, plain }: { v: string; plain?: boolean }) => (
   <span className={"tag " + (OK.includes(v) ? "ok" : BAD.includes(v) ? "off" : "Pending")}>{tx((!plain && LABEL[v]) || v)}</span>
 );
 
-function Tiles({ items }: { items: [string, React.ReactNode][] }) {
-  return (
-    <div className="kpi-row account-tiles">
-      {items.map(([label, value]) => (
-        <div className="kpi" key={label}>
-          <small>{tx(label)}</small>
-          <b>{value}</b>
-        </div>
-      ))}
-    </div>
-  );
-}
-function Table({ head, rows, empty }: { head: string[]; rows: { key: string; cells: React.ReactNode[] }[]; empty: string }) {
-  if (!rows.length) return <p className="empty">{tx(empty)}</p>;
-  return (
-    <div className="scroll">
-      <table>
-        <thead>
-          <tr>
-            {head.map((h) => (
-              <th key={h}>{tx(h)}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.key}>
-              {r.cells.map((c, i) => (
-                <td key={i}>{c}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-type Field = {
-  k: string;
-  label: string;
-  type?: "text" | "number" | "date" | "month" | "select" | "area";
-  options?: [string, string][];
-  optional?: boolean;
-  min?: number | string;
-  max?: number | string;
-  step?: string;
-  hint?: string;
-};
-// One form for every record here: its fields, then save or cancel.
-function Form({ title, fields, init = {}, busy, save, cancel, label = "Save" }: {
-  title?: string;
-  fields: Field[];
-  init?: Record<string, any>;
-  busy: boolean;
-  save: (v: Record<string, any>) => Promise<boolean>;
-  cancel?: () => void;
-  label?: string;
-}) {
-  const start = () => Object.fromEntries(fields.map((f) => [f.k, init[f.k] ?? (f.type === "select" && !f.optional ? (f.options![0]?.[0] ?? "") : "")]));
-  const [v, set] = useState<Record<string, any>>(start);
-  return (
-    <form
-      className="stack account-form"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (await save(v)) cancel ? cancel() : set(start());
-      }}
-    >
-      {title && <h3>{tx(title)}</h3>}
-      <div className="columns">
-        {fields.map((f) => {
-          const common = {
-            required: !f.optional,
-            value: String(v[f.k] ?? ""),
-            onChange: (e: { target: { value: string } }) => set({ ...v, [f.k]: e.target.value }),
-          };
-          return (
-            <label key={f.k}>
-              <span>
-                {tx(f.label)} {f.optional && tx("(optional)")}
-              </span>
-              {f.type === "select" ? (
-                <select {...common}>
-                  {f.optional && <option value="">{tx("None")}</option>}
-                  {f.options!.map(([id, text]) => (
-                    <option key={id} value={id}>
-                      {text}
-                    </option>
-                  ))}
-                </select>
-              ) : f.type === "area" ? (
-                <textarea dir="auto" rows={2} maxLength={500} {...common} />
-              ) : (
-                <input dir={f.type && f.type !== "text" ? "ltr" : "auto"} type={f.type || "text"} min={f.min} max={f.max} step={f.step ?? (f.type === "number" ? "0.01" : undefined)} maxLength={f.type ? undefined : 160} {...common} />
-              )}
-              {f.hint && <small className="muted">{tx(f.hint)}</small>}
-            </label>
-          );
-        })}
-      </div>
-      <div className="row">
-        <button className="primary" disabled={busy}>
-          {tx(label)}
-        </button>
-        {cancel && (
-          <button type="button" onClick={cancel}>
-            <X /> {tx("Cancel")}
-          </button>
-        )}
-      </div>
-    </form>
-  );
-}
-const words = (list: readonly string[]): [string, string][] => list.map((x) => [x, tx(x)]);
 const payFields = (left: number): Field[] => [
   { k: "amount", label: "Amount", type: "number", min: 0.01, max: left },
   { k: "method", label: "Method", type: "select", options: words(PAYMENT_METHODS) },
@@ -176,9 +57,6 @@ const Export = ({ run }: { run: () => void }) => (
     <FileDown /> {tx("Export to Excel")}
   </button>
 );
-function Search({ value, set, label }: { value: string; set: (v: string) => void; label: string }) {
-  return <input type="search" className="account-search" dir="auto" aria-label={tx(label)} placeholder={tx(label)} value={value} onChange={(e) => set(e.target.value)} />;
-}
 // Every learner's statement, from their own rows only.
 function useStatements(rows: Row[]) {
   return useMemo(() => {
@@ -723,13 +601,14 @@ export function Contracts({ rows, users, me, busy, send }: Props) {
       {edit && (
         <Form
           key={old?.id || "new"} title={old ? "Edit the contract" : "New contract"} busy={busy} cancel={() => setEdit(null)}
-          init={old ? { ...old } : { start: thisMonth() }}
+          init={old ? { ...old, absentMode: absentRule(old) } : { start: thisMonth() }}
           fields={[
             { k: "teacher", label: "Teacher", type: "select", options: teacherOptions(users) },
             { k: "mode", label: "Pay basis", type: "select", options: words(PAY_BASES) },
             { k: "amount", label: "Amount (per class, hour or month)", type: "number", min: 0.01 },
             { k: "lateFine", label: "Deduction for each late class", type: "number", min: 0, optional: true },
-            { k: "absentFine", label: "Deduction for each absence", type: "number", min: 0, optional: true, hint: "A class the teacher missed is never paid per class or per hour." },
+            { k: "absentMode", label: "When the teacher misses a class", type: "select", options: words(ABSENT_RULES), hint: "A class the teacher missed is never paid per class or per hour. The share of the salary is for monthly salaries only." },
+            { k: "absentFine", label: "Deduction amount (per class or hour)", type: "number", min: 0.01, show: (v) => String(v.absentMode).startsWith("Fixed amount") },
             { k: "start", label: "From month", type: "month" },
             { k: "end", label: "To month", type: "month", optional: true, hint: "Leave it empty for an open contract." },
             { k: "body", label: "Notes", optional: true },
@@ -746,7 +625,7 @@ export function Contracts({ rows, users, me, busy, send }: Props) {
         rows={list.map((r) => ({
           key: r.id,
           cells: [
-            <b dir="auto">{nameIn(users, r.teacher)}</b>, basis(r), r.lateFine ? <Money n={r.lateFine} /> : "—", r.absentFine ? <Money n={r.absentFine} /> : "—", monthText(r.start), r.end ? monthText(r.end) : tx("Open-ended"),
+            <b dir="auto">{nameIn(users, r.teacher)}</b>, basis(r), r.lateFine ? <Money n={r.lateFine} /> : "—", <span>{tx(absentRule(r))}{!!r.absentFine && <small className="under"><Money n={r.absentFine} /></small>}</span>, monthText(r.start), r.end ? monthText(r.end) : tx("Open-ended"),
             ...(admin ? [
               <span className="row tight">
                 {!used(r.id) && <button type="button" onClick={() => setEdit(r)} aria-label={tx("Edit") + " · " + r.title}><Pencil /> {tx("Edit")}</button>}
@@ -870,7 +749,7 @@ function Setup({ title, kind, fields, action, head, cells, rows, busy, send, add
         <button type="button" className="primary" onClick={() => setEdit("new")}><Plus /> {tx(add)}</button>
       </div>
       {note && <small className="muted">{tx(note)}</small>}
-      {edit && <Form key={old?.id || "new"} title={old ? "Edit" : add} fields={fields} init={old ? { ...old } : {}} busy={busy} cancel={() => setEdit(null)} save={(v) => send({ action, id: old?.id, ...v })} />}
+      {edit && <Form key={old?.id || "new"} title={old ? "Edit" : add} fields={fields} init={old ? { ...old, absentMode: absentRule(old) } : {}} busy={busy} cancel={() => setEdit(null)} save={(v) => send({ action, id: old?.id, ...v })} />}
       <Table
         head={[...head, "Status", "Edit"]}
         empty={empty}

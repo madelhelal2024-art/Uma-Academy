@@ -82,7 +82,7 @@ test("registration: learner, parent, link, phones and group in one step; a full 
   session(english, 24);
   run(admin, { action: "courseRoom", course: english.id, room: room.id });
   const person = (n) => ({ name: n, email: n + "@example.test", password: "a-long-password", phone: "+20100" });
-  const form = (n) => readRegistration(s, secretary, { student: person("kid" + n), parent: person("mum" + n), course: english.id });
+  const form = (n, by = admin) => readRegistration(s, by, { student: person("kid" + n), parent: person("mum" + n), program: "English Language", course: english.id });
   const register = (n) => {
     const r = form(n);
     const add = (x, role) => {
@@ -91,15 +91,17 @@ test("registration: learner, parent, link, phones and group in one step; a full 
       return u.id;
     };
     const ids = { student: add(r.student, "student"), parent: add(r.parent, "parent") };
-    finishRegistration(s, secretary, r, ids);
+    finishRegistration(s, admin, r, ids);
     return ids;
   };
   const ids = register(1);
   const parent = s.users.find((u) => u.id === ids.parent);
   assert.ok(view(s, parent).rows.some((r) => r.kind === "session"));
   const entry = s.rows.find((r) => r.kind === "registration");
-  assert.equal(entry.author, secretary.id);
-  assert.equal(s.rows.find((r) => r.kind === "enrollment" && r.student === ids.student).author, secretary.id);
+  assert.equal(entry.author, admin.id);
+  // The secretariat places a learner once the level is approved.
+  assert.throws(() => form(3, secretary), /approves the level first/);
+  assert.equal(s.rows.find((r) => r.kind === "enrollment" && r.student === ids.student).author, admin.id);
   assert.equal(s.rows.find((r) => r.kind === "profile" && r.ref === ids.parent).phone, "+20100");
   assert.ok(!JSON.stringify(s.rows).includes("a-long-password"));
   const before = JSON.stringify(s);
