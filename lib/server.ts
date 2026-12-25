@@ -367,7 +367,8 @@ export async function setPassword(snapshot: Snapshot, u: User, p: unknown) {
 export async function logout() {
   (await cookies()).delete(cookieName);
 }
-export async function createUser(s: State, p: any) {
+// `made` holds the sign-in accounts of a request saved more than once.
+export async function createUser(s: State, p: any, made = new Map<string, string>()) {
   const role = choice(p.role, [
       "teacher",
       "student",
@@ -388,7 +389,8 @@ export async function createUser(s: State, p: any) {
   );
   let id: string, hash: string | undefined;
   if (hosted) {
-    id = (await gateway("create", { email, password })).id;
+    id = made.get(email) || (await gateway("create", { email, password })).id;
+    made.set(email, id);
   } else {
     check(preview);
     id = crypto.randomUUID();

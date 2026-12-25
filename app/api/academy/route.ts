@@ -445,6 +445,8 @@ export async function POST(req: NextRequest) {
     // meets someone else's change can be tried again without the file.
     const upload = fileMode ? await req.formData() : null;
     let storedId = "";
+    // Sign-in accounts made in an earlier attempt, so a retry uses them again.
+    const made = new Map<string, string>();
     // Every save checks one global revision, so two people saving at the same
     // moment make the later save fail. Changes that are safe to repeat are
     // applied again to fresh data, up to eight times, before the error is
@@ -601,12 +603,12 @@ export async function POST(req: NextRequest) {
             const link = site + "/reset?token=" + passwordToken(x, 7 * 24 * 60);
             mails.push(() => sendMail(welcomeMail(x.email, x.name, link, 7)));
           };
-          await createUser(s, { ...form.student, role: "student" });
+          await createUser(s, { ...form.student, role: "student" }, made);
           const learner = s.users.at(-1)!;
           welcome(learner);
           let guardian = form.parent?.id;
           if (form.parent && !guardian) {
-            await createUser(s, { ...form.parent, role: "parent" });
+            await createUser(s, { ...form.parent, role: "parent" }, made);
             const x = s.users.at(-1)!;
             guardian = x.id;
             welcome(x);
@@ -628,7 +630,7 @@ export async function POST(req: NextRequest) {
             "Choose a published course for a student or teacher",
             400,
           );
-          await createUser(s, p);
+          await createUser(s, p, made);
           const created = s.users.at(-1)!;
           const welcome =
             site + "/reset?token=" + passwordToken(created, 7 * 24 * 60);
@@ -730,7 +732,7 @@ export async function POST(req: NextRequest) {
           e instanceof Failure &&
           e.status === 409 &&
           e.message.startsWith("Concurrent change");
-        if (!conflict || attempt === 8 || p.action === "account" || p.action === "registerStudent" || p.action === "bigUpload")
+        if (!conflict || attempt === 8 || p.action === "bigUpload")
           throw e;
         mails.length = 0;
         // A random, growing pause, so retries do not collide again.

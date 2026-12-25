@@ -34,15 +34,17 @@ test("Office: classrooms, registration, the day's follow-up, class visits, and t
   await admin.getByRole("button", { name: "Save", exact: true }).click();
   await expect(admin.locator(".room-card", { hasText: "Classroom 31" })).toContainText("2 seats");
   const d = await (await admin.request.get("/api/academy")).json();
-  // Its own teacher: the shared one may have a class now from another test.
+  // Its own teacher and learner: the shared ones may have a class now from another test.
+  await act(admin, { action: "account", name: "Office learner", email: "office-learner@example.test", password: "Office-learner-2026", role: "student" });
   await act(admin, { action: "account", name: "Office teacher", email: "office-teacher@example.test", password: "Office-teacher-2026", role: "teacher" });
   d.users = (await (await admin.request.get("/api/academy")).json()).users;
   const teacher = d.users.find((u: any) => u.name === "Office teacher").id;
+  const pupil = d.users.find((u: any) => u.name === "Office learner").id;
   const id = (role: string) => d.users.find((u: any) => u.role === role).id;
   const room = d.rows.find((r: any) => r.kind === "room" && r.title === "31").id;
   const at = (m: number) => new Date(Date.now() + m * 60000).toISOString();
   await act(admin, {
-    action: "planGroup", teacher, title: "Office group", program: "Speaking", students: [id("student")],
+    action: "planGroup", teacher, title: "Office group", program: "Speaking", students: [pupil],
     slots: [{ start: at(0.02), end: at(50) }], name: "Office class", room,
   });
   await act(admin, { action: "saveDepartment", title: "Speaking", ref: id("head"), items: ["Speaking"] });
@@ -51,20 +53,27 @@ test("Office: classrooms, registration, the day's follow-up, class visits, and t
   await staff(secretary, "secretary");
   await secretary.goto("/lms/secretary#Register%20a%20student");
   await secretary.getByLabel("Learner's name").fill("New learner");
-  await secretary.getByLabel("Email (for signing in)").first().fill("new-learner@example.test");
+  await secretary.getByLabel("Email (for signing in)").first().fill("office-new-learner@example.test");
   const password = await secretary.getByLabel("First password").first().inputValue();
   expect(password.length).toBeGreaterThanOrEqual(12);
   await secretary.getByLabel("Parent's name").fill("New parent");
-  await secretary.getByLabel("Email (for signing in)").nth(1).fill("new-parent@example.test");
+  await secretary.getByLabel("Email (for signing in)").nth(1).fill("office-new-parent@example.test");
   await secretary.getByLabel(/^Group/).selectOption({ label: "Office group · Classroom 31 · 1/2" });
   await secretary.getByRole("button", { name: "Register the student" }).click();
   await expect(secretary.getByRole("status").filter({ hasText: "Registered" })).toContainText(password);
   await expect(secretary.locator("table tr", { hasText: "New learner" })).toContainText("New parent");
   // The new learner signs in and reads where to go.
   const learner = await open();
-  await sign(learner, "new-learner@example.test", password);
+  await sign(learner, "office-new-learner@example.test", password);
   await learner.goto("/lms/student#Class%20schedule");
   await expect(learner.locator("#content")).toContainText("Classroom 31");
+
+  // Registrations sent together, as from several desks, are all saved.
+  const many = await Promise.all([1, 2, 3, 4].map((n) => secretary.request.post("/api/academy", {
+    headers: { Origin: base, "X-Academy": "1" },
+    data: { action: "registerStudent", student: { name: "Desk " + n, email: "desk-" + n + "@example.test", password: "Desk-learner-2026", phone: "" } },
+  })));
+  expect(many.map((r) => r.status())).toEqual([200, 200, 200, 200]);
 
   // The day's board: the teacher came, the attendance is missing.
   await secretary.goto("/lms/secretary#Classes%20and%20attendance");
@@ -93,7 +102,7 @@ test("Office: classrooms, registration, the day's follow-up, class visits, and t
   // The administration sees the work of both.
   await admin.goto("/lms/admin#Secretariat%20work");
   await admin.reload();
-  await expect(admin.locator("table tr", { hasText: "Student registration" })).toContainText("New learner");
+  await expect(admin.locator("table tr", { hasText: "Student registration" }).filter({ hasText: "New learner" })).toHaveCount(1);
   await expect(admin.locator("table tr", { hasText: "Teacher's arrival" })).toContainText("Late");
   await admin.goto("/lms/admin#Departments");
   await expect(admin.locator("table tr", { hasText: "91/100" })).toContainText("A clear, lively class");
