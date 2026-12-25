@@ -1086,7 +1086,7 @@ export function render(
     footer +
     '<script src="/website.js' + ASSET_V + '"></script>' +
     (editing ? "" : '<script src="/web-vitals.js' + ASSET_V + '" defer></script><script src="/assistant.js' + ASSET_V + '" defer></script>') +
-    (!editing ? '<script src="/v18/motion.js' + ASSET_V + '"></script>' : "") +
+    (!editing ? '<script src="/v18/motion.js' + ASSET_V + '"></script><script src="/site-motion.js' + ASSET_V + '" defer></script>' : "") +
     "</body></html>"
   );
 }

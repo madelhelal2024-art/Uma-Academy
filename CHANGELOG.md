@@ -1,3 +1,8 @@
+# 2026-12-25 · Movements
+- Learner: the exam result fills a ring and a pass is celebrated; points (10 for a finished lesson, up to 20 for an exam by its best result) worked out from existing records in `lib/points.ts`; "Read with me" in written lessons; "Mistake and correction" in the editor (`ui/LearnerMotion.tsx`).
+- Website: reading along and corrections in articles, plan prices that roll, and a tick on a sent request (`public/site-motion.js`).
+- Whole words only, never a verse between ﴿ and ﴾, and nothing moves for people who prefer less motion. No schema change.
+
 # 2026-12-25 · Workframe 2027
 - Booking page `/book-class` and `/ar/book-class` (program, day, time, time zone), "Class bookings" under Site Builder, a notice to the administrator and a confirmation e-mail. No schema change: new `booking` records.
 - Public site: forms work without scripts, 404 page with a 404 status, skip link, one breadcrumb for visitors and search engines (`lib/crumbs.ts`), picture descriptions in both languages (`lib/alts.ts`), book, FAQ and search data in JSON-LD, sitemap with books, courses, dates and languages, styles and scripts cached by content.

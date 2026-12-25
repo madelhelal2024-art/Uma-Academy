@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 // One version for the website's styles and scripts, from their content.
-const assets = ["v18/site.css", "website.css", "dark-site.css", "website.js", "assistant.js", "store.js", "web-vitals.js", "v18/motion.js"];
+const assets = ["v18/site.css", "website.css", "dark-site.css", "website.js", "assistant.js", "store.js", "web-vitals.js", "v18/motion.js", "site-motion.js"];
 const version = createHash("sha256");
 for (const f of assets) version.update(readFileSync(new URL("./public/" + f, import.meta.url)));
 const cached = [

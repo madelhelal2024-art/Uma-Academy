@@ -21,6 +21,8 @@ const options: sanitizeHtml.IOptions = {
     "u",
     "s",
     "strike",
+    "del",
+    "ins",
     "blockquote",
     "ul",
     "ol",
@@ -97,7 +99,8 @@ export function cleanRich(html: unknown, max = 60000) {
     allowedSchemesAppliedToAttributes: ["href", "cite"],
   }).trim();
   const text = sanitizeHtml(
-    safe.replace(/<\/(p|div|h[2-4]|li|tr|blockquote)>|<br\s*\/?>/gi, "\n"),
+    // A correction's mistake is not part of the text.
+    safe.replace(/<del\b[^>]*>[\s\S]*?<\/del>\s*(?=<ins\b)/gi, "").replace(/<\/(p|div|h[2-4]|li|tr|blockquote)>|<br\s*\/?>/gi, "\n"),
     { allowedTags: [], allowedAttributes: {} },
   )
     .replace(/&nbsp;/g, " ")

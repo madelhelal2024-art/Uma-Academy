@@ -43,6 +43,8 @@ import type { Row, User as FullUser } from "../lib/domain";
 type User = Omit<FullUser, "epoch">;
 import { embedUrl } from "../lib/embed";
 import { tx } from "./i18n";
+import { Corrections, Points, ReadAlong } from "./LearnerMotion";
+import { points } from "../lib/points";
 import { ExamRunner } from "./ExamRunner";
 import { LessonBody, organize } from "./CourseBuilder";
 import type { Lesson } from "./LessonStudio";
@@ -434,6 +436,7 @@ export function MyCourses({
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
+          <Points value={points(rows, me.id)} />
           <small>
             {mine.length} {tx(mine.length === 1 ? "course" : "courses")}
           </small>
@@ -952,6 +955,7 @@ export function CoursePlayer({
           <button type="button" className="button contents-btn" onClick={toggleContents}>
             <ClipboardList /> {tx("Course content")}
           </button>
+          {!preview && <Points value={points(rows, me.id)} />}
         </div>
         {preview && (
           <div className="notice study-preview">
@@ -989,7 +993,15 @@ export function CoursePlayer({
               ) : (
                 <>
                   {frame && <Embedded src={frame} title={l.title} locked={c.noDownload} more={(l.frames || []).map((x) => ({ url: embedUrl(x.url), audio: x.audio })).filter((x) => x.url)} />}
-                  <LessonBody l={frame ? { ...l, url: "" } : l} locked={c.noDownload} />
+                  <Corrections key={l.id}>
+                    {["Text", "Article"].includes(l.mode || "Text") && (l.rich || l.body) && c.program !== "Holy Qur’an" ? (
+                      <ReadAlong>
+                        <LessonBody l={frame ? { ...l, url: "" } : l} locked={c.noDownload} />
+                      </ReadAlong>
+                    ) : (
+                      <LessonBody l={frame ? { ...l, url: "" } : l} locked={c.noDownload} />
+                    )}
+                  </Corrections>
                   {quiz && (
                     <TaskCard
                       row={quiz}

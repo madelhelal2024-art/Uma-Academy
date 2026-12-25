@@ -17,6 +17,7 @@
     "@fontsource/noto-naskh-arabic": "^5.3.1",
     "@puckeditor/core": "^0.24.3",
     "@supabase/supabase-js": "2.120.1",
+    "canvas-confetti": "^1.9.4",
     "html-to-image": "^2.3.3",
     "konva": "^10.14.0",
     "lucide": "1.96.0",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
     "@playwright/test": "1.66.0",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "26.6.12",
     "@types/qrcode": "1.5.6",
     "@types/react": "19.3.4",

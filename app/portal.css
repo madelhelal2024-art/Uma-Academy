@@ -4975,7 +4975,7 @@ table.attempts td {
 .study-unit-head .u-num { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #104131; color: #fff; font-weight: 700; font-size: 13px; }
 .study-unit.all-done .u-num { background: #1f7a3d; }
 .study-unit-head .u-title { flex: 1; min-width: 0; font-weight: 700; line-height: 1.35; }
-.study-unit-head small { color: #7b8794 !important; font-weight: 500 !important; font-size: 12px; white-space: nowrap; }
+.study-unit-head small { color: #5d6976 !important; font-weight: 500 !important; font-size: 12px; white-space: nowrap; }
 .study-unit-head svg { color: #647561; transform: none !important; }
 .study-unit:not(.open) .study-unit-head svg { transform: rotate(-90deg) !important; }
 [dir="rtl"] .study-unit:not(.open) .study-unit-head svg { transform: rotate(90deg) !important; }
@@ -4983,7 +4983,7 @@ table.attempts td {
 .study-unit li + li .study-lesson { border-top: 1px solid #e7edd8; }
 .study-lesson { gap: 10px !important; padding: 10px 8px !important; border-radius: 10px; border-inline-start: 0 !important; font-weight: 500 !important; color: #2b3542; }
 .study-lesson .ic { width: 32px !important; height: 32px !important; border-radius: 50% !important; background: #ebf0d9 !important; color: #0e4534 !important; }
-.study-lesson .meta { color: #7b8794; font-size: 11.5px; white-space: nowrap; }
+.study-lesson .meta { color: #5d6976; font-size: 11.5px; white-space: nowrap; }
 .study-lesson .st { flex: none; display: grid; color: #b6bec8; }
 .study-lesson .st svg { width: 18px; height: 18px; }
 .study-lesson.fin { color: #2b3542 !important; }
@@ -5041,7 +5041,7 @@ table.attempts td {
 .exam-badge.fail { background: #fde8e8; color: #b3261e; }
 .exam-score { margin: 0; font-size: 44px; font-weight: 800; color: #1c2533; }
 .exam-verdict { margin: 0; font-weight: 800; }
-.exam-verdict.pass { color: #14915f; }
+.exam-verdict.pass { color: #0f7a4f; }
 .exam-verdict.fail { color: #b3261e; }
 @media (max-width: 640px) {
   .exam-card { padding: 16px; }
@@ -6102,3 +6102,39 @@ td .row.tight button { white-space: nowrap; padding: 6px 10px; }
 .week-days, .clock-columns { border: 0; padding: 0; margin: 0; }
 .week-days { grid-column: 1 / -1; }
 .week-days legend, .clock-columns legend { font-weight: 700; margin-bottom: 8px; }
+/* The learner's movements (ui/LearnerMotion.tsx) */
+/* The celebration is drawn over the page, which stays visible under it. */
+body > canvas { background: none; border: 0; border-radius: 0; }
+.score-ring { position: relative; width: 148px; height: 148px; display: grid; place-items: center; color: #0b3d2e; }
+.score-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke: #e6e8dc; stroke-width: 3; }
+.score-ring .fill { stroke: #14915f; stroke-linecap: round; animation: ring-fill 1.1s cubic-bezier(.3, .8, .4, 1) both; }
+.score-ring.fail .fill { stroke: #c89b3c; }
+.score-ring .exam-score { font-size: 34px; }
+@keyframes ring-fill { from { stroke-dasharray: 0 100; } }
+.exam-verdict { display: inline-flex; align-items: center; gap: 6px; }
+.exam-verdict svg { width: 20px; height: 20px; }
+.points-chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #0b3d2e; background: #f6ebca; border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+.points-chip svg { width: 17px; height: 17px; fill: #c89b3c; color: #c89b3c; }
+.study-top .points-chip { margin-inline-start: auto; }
+.roll > [aria-hidden] { display: inline-flex; line-height: 1.4; vertical-align: bottom; font-variant-numeric: tabular-nums; }
+.roll-digit { height: 1.4em; overflow: hidden; }
+.roll-digit > span { display: grid; transition: transform .9s cubic-bezier(.2, .9, .3, 1.08); }
+.roll-digit b { font: inherit; height: 1.4em; }
+.read-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.read-bar label { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.read-bar select { width: auto; }
+::highlight(read-along) { background-color: #e1cc7f; color: #14251e; }
+:is(.rich-view, .rich-area) p:has(> del + ins) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+:is(.rich-view, .rich-area) del { color: #a3261e; background: #fdeceb; padding: 4px 12px; border-radius: 8px; text-decoration: line-through 2px; }
+:is(.rich-view, .rich-area) ins { color: #0b5d3b; background: #e3f6ec; padding: 4px 12px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.rich-view del::before { content: "\2717\00a0" / "خطأ: "; display: inline-block; }
+.rich-view ins::before { content: "\2713\00a0" / "الصواب: "; display: inline-block; }
+/* Written from the line's start: the text is uncovered, never cut. */
+.correcting del { animation: write-line 1.2s steps(16) both, strike-in 1s linear 1.2s both; }
+.correcting ins { animation: write-line 1.2s steps(16) 2.4s both; }
+.correcting:dir(ltr) :is(del, ins) { --hide: inset(0 100% 0 0); }
+@keyframes write-line { from { clip-path: var(--hide, inset(0 0 0 100%)); } to { clip-path: inset(0); } }
+@keyframes strike-in { 0%, 70% { text-decoration-color: transparent; } }
+.correct-again { min-height: 32px; padding: 2px 12px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .score-ring .fill, .correcting :is(del, ins) { animation: none; } .roll-digit > span { transition: none; } }

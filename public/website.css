@@ -1790,3 +1790,31 @@ footer h2 { color: #e5bc5d; font-size: 1rem; letter-spacing: normal; }
 .v15-icon { color: #0e4332; }
 .library-tabs a[aria-current="page"] { background: #104f3b; }
 .header .actions .switch { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; }
+
+/* The website's four movements (public/site-motion.js) */
+main .added.rich p:has(> del + ins) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+main .added.rich del { color: #a3261e; background: #fdeceb; padding: 4px 12px; border-radius: 8px; text-decoration: line-through 2px; }
+main .added.rich ins { color: #0b5d3b; background: #e3f6ec; padding: 4px 12px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+main .added.rich del::before { content: "\2717\00a0" / "خطأ: "; display: inline-block; }
+main .added.rich ins::before { content: "\2713\00a0" / "الصواب: "; display: inline-block; }
+/* Written from the line's start: the text is uncovered, never cut. */
+.correcting del { animation: write-line 1.2s steps(16) both, strike-in 1s linear 1.2s both; }
+.correcting ins { animation: write-line 1.2s steps(16) 2.4s both; }
+.correcting:dir(ltr) :is(del, ins) { --hide: inset(0 100% 0 0); }
+@keyframes write-line { from { clip-path: var(--hide, inset(0 0 0 100%)); } to { clip-path: inset(0); } }
+@keyframes strike-in { 0%, 70% { text-decoration-color: transparent; } }
+.correct-again { min-height: 34px; padding: 2px 14px; font: inherit; font-size: 14px; color: #0b3d2e; background: #fff; border: 1px solid #92ab8d; border-radius: 8px; cursor: pointer; }
+.read-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 0 22px; }
+.read-bar label { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.read-bar select { width: auto; margin: 0; }
+.read-bar [hidden] { display: none; }
+::highlight(read-along) { background-color: #e1cc7f; color: #14251e; }
+.price span.rolling { display: inline-flex; direction: ltr; animation: none !important; }
+.rolling b { font: inherit; }
+.rolling .roll-digit { height: 1.5em; line-height: 1.5; margin-block: -.25em; overflow: hidden; }
+.roll-digit > b { display: grid; transition: transform .8s cubic-bezier(.2, .9, .3, 1.05); }
+.roll-digit i { font-style: normal; height: 1.5em; }
+.sent-tick { display: inline-block; width: 30px; height: 30px; vertical-align: middle; margin-inline-end: 8px; fill: none; stroke: #14915f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; animation: draw-tick .8s ease-out both; }
+.sent-tick path { animation: draw-tick .4s .7s ease-out both; }
+@keyframes draw-tick { from { stroke-dashoffset: 100; } }
+@media (prefers-reduced-motion: reduce) { .sent-tick, .sent-tick path, .correcting :is(del, ins) { animation: none; } }

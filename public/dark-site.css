@@ -355,4 +355,11 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .rx-kinds a:hover{background:#242b15;color:#6cdab7}
 :where(html[data-theme="dark"]) .rx-main:fullscreen{background:#222815}
 :where(html[data-theme="dark"]) .v15-icon{color:#6dd9b7}
+:where(html[data-theme="dark"]) main .added.rich del{color:#dc716a;background:#251312}
+:where(html[data-theme="dark"]) main .added.rich ins{color:#62e4ae;background:#152b1f}
+:where(html[data-theme="dark"]) .correct-again{color:#6addba;background:#1e2127}
+:where(html[data-theme="dark"]) ::highlight(read-along){color:#dde4e1}
+:where(html[data-theme="dark"]) .sent-tick{stroke:#65e2b0}
 /* Hand-written dark-theme rules for the website (appended to public/dark-site.css). */
+/* The word being read stays dark on gold. */
+html[data-theme="dark"] ::highlight(read-along){background-color:#e1cc7f;color:#14251e}

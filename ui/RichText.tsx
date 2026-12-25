@@ -28,6 +28,7 @@ import {
   Code,
   PilcrowRight,
   PilcrowLeft,
+  SpellCheck,
 } from "lucide-react";
 import { api } from "./api";
 import { tx } from "./i18n";
@@ -160,6 +161,14 @@ export default function RichText({
         ("<tr>" + cell + "</tr>").repeat(r) +
         "</tbody></table><p><br></p>",
     );
+  }
+  // A mistake and its correction, which the learner sees written in turn.
+  function correction() {
+    const wrong = prompt(tx("The sentence with the mistake"))?.trim();
+    const right = wrong && prompt(tx("The correct sentence"), wrong)?.trim();
+    if (!wrong || !right) return;
+    const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    run("insertHTML", "<p><del>" + esc(wrong) + "</del> <ins>" + esc(right) + "</ins></p><p><br></p>");
   }
   async function image(file: File) {
     setBusy(true);
@@ -294,6 +303,7 @@ export default function RichText({
           <>
             {b("Insert image", ImageIcon, () => picture.current?.click())}
             {b("Insert table", Table, table)}
+            {b("Mistake and correction", SpellCheck, correction)}
           </>
         )}
         {b("Clear formatting", Eraser, () => run("removeFormat"))}

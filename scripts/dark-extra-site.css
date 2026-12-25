@@ -1,1 +1,3 @@
 /* Hand-written dark-theme rules for the website (appended to public/dark-site.css). */
+/* The word being read stays dark on gold. */
+html[data-theme="dark"] ::highlight(read-along){background-color:#e1cc7f;color:#14251e}

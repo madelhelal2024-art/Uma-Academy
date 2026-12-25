@@ -99,6 +99,11 @@
               "Request saved in the academy inbox.",
               "تم استلام الطلب في لوحة الإدارة.",
             );
+        // A tick that draws itself (website.css); the words carry the meaning.
+        status.insertAdjacentHTML(
+          "afterbegin",
+          '<svg class="sent-tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" pathLength="100"/><path d="M11 18.5l5 5 9.5-10.5" pathLength="100"/></svg>',
+        );
         f.reset();
       } catch (err) {
         status.textContent = ar

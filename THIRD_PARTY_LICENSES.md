@@ -11,3 +11,6 @@ Repository metadata and selected files only. No third-party reference code, logo
 | [Farrukh](https://github.com/farrukh-ali-khan/lms) | MIT | Admin page |
 
 Only public landing responses sampled for [Acadify](https://acadify-platform.vercel.app/) and [Cooachly](https://cooachly.vercel.app/). Authenticated reference workflows remain unverified.
+
+# Added 25 December 2026
+- [canvas-confetti](https://github.com/catdad/canvas-confetti) 1.9.4, ISC: the short celebration after a passed exam. Loaded only then.

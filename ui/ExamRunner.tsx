@@ -18,6 +18,8 @@ import {
 import type { Row } from "../lib/domain";
 import { tx } from "./i18n";
 import { QuizResponse, readAnswers } from "./Quiz";
+import { Celebrate, Points, ScoreRing } from "./LearnerMotion";
+import { points } from "../lib/points";
 
 type Send = (p?: any) => Promise<boolean>;
 
@@ -93,17 +95,21 @@ export function ExamRunner({
   if (stage === "done" && last)
     return (
       <section className="exam-card exam-result">
-        <span className={"exam-badge " + (passed === false ? "fail" : "pass")}>
-          {passed === false ? <XCircle /> : <CheckCircle2 />}
-        </span>
-        <h2 dir="auto">{q.title}</h2>
         {last.score != null ? (
-          <p className="exam-score">{last.score}%</p>
+          <ScoreRing score={last.score} passed={passed} />
         ) : (
+          <span className="exam-badge pass">
+            <CheckCircle2 />
+          </span>
+        )}
+        {passed && <Celebrate />}
+        <h2 dir="auto">{q.title}</h2>
+        {last.score == null && (
           <p className="muted">{tx("Your answers were sent. Written answers are reviewed by your teacher.")}</p>
         )}
-        {passed != null && <p className={"exam-verdict " + (passed ? "pass" : "fail")}>{tx(passed ? "Passed" : "Not passed")}</p>}
+        {passed != null && <p className={"exam-verdict " + (passed ? "pass" : "fail")}>{passed ? <CheckCircle2 /> : <XCircle />} {tx(passed ? "Passed" : "Not passed")}</p>}
         {last.level && <p className="muted" dir="auto">{last.level}</p>}
+        {last.score != null && <Points value={points(rows, me)} from={points(rows.filter((r) => r.id !== last.id), me)} />}
         <div className="row exam-actions">
           <button type="button" onClick={close}>
             <ArrowLeft /> {tx("Back to the lesson")}

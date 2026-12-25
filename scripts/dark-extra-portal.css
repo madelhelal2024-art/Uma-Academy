@@ -1,1 +1,5 @@
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */
+/* The word being read stays dark on gold. */
+html[data-theme="dark"] ::highlight(read-along){background-color:#e1cc7f;color:#14251e}
+/* The bell's number: dark on the light green. */
+html[data-theme="dark"] button.icon:not(.cart-icon) > b{color:#0f1f19}

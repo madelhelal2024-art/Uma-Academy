@@ -110,6 +110,28 @@ const sections: Section[] = [
           "تعلّمي ← الدورات تعرض دوراتك. الدروس المجدولة يظهر بجانبها موعد فتحها، والدورات المجانية على الموقع تلتحق بها بضغطة واحدة.",
         ],
       },
+      {
+        roles: ["student"],
+        en: [
+          "Read with me, and your points",
+          "In a written lesson, press “Read with me” and follow the marked word; choose the speed that suits you. Each finished lesson gives 10 points, and each exam up to 20 by its best result.",
+        ],
+        ar: [
+          "اقرأ معي، ونقاطك",
+          "في الدرس المكتوب اضغط «اقرأ معي» وتابع الكلمة المظللة، واختر السرعة المناسبة لك. كل درس مكتمل يعطيك 10 نقاط، وكل اختبار حتى 20 نقطة حسب أفضل نتيجة.",
+        ],
+      },
+      {
+        roles: ["admin", "teacher"],
+        en: [
+          "Show a mistake and its correction",
+          "While writing a lesson, press “Mistake and correction” in the editor and write the two sentences. The learner sees the mistake written, struck out, then corrected. Write Qur’anic verses between ﴿ and ﴾ so that reading along leaves them unmarked.",
+        ],
+        ar: [
+          "عرض الخطأ ثم تصحيحه",
+          "أثناء كتابة الدرس اضغط «خطأ وتصحيحه» في المحرر واكتب الجملتين. يرى الطالب الخطأ يُكتب ثم يُشطب ثم يظهر الصواب. اكتب الآيات بين ﴿ و﴾ حتى لا تُظلَّل كلماتها في «اقرأ معي».",
+        ],
+      },
     ],
   },
   {
