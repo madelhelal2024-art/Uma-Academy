@@ -64,7 +64,7 @@ export const PRESETS: Record<string, { ar: string; en: string; look?: Look; rows
     rows: () => [
       title("أكاديمية تثق بها الأسر", "An academy families trust"),
       [
-        [{ el: "counter", value: 1200, alt: "+", ar: "طالب حول العالم", en: "learners worldwide" }],
+        [{ el: "counter", value: 1200, alt: "+", ar: "طالب وطالبة", en: "learners" }],
         [{ el: "counter", value: 35, ar: "معلّمًا متخصصًا", en: "specialist teachers" }],
         [{ el: "counter", value: 18, ar: "دولة", en: "countries" }],
       ],
@@ -88,7 +88,7 @@ export const PRESETS: Record<string, { ar: string; en: string; look?: Look; rows
       [
         [{ el: "testimonial", value: 5, ar: "تحسّن ابني كثيرًا في القراءة.", en: "My son's reading improved a lot.", alt: "Sara — parent" }],
         [{ el: "testimonial", value: 5, ar: "معلّمون صبورون ومنهج واضح.", en: "Patient teachers and a clear curriculum.", alt: "Omar — learner" }],
-        [{ el: "testimonial", value: 5, ar: "أفضل تجربة لتعلّم العربية عن بُعد.", en: "The best way to learn Arabic online.", alt: "Lina — parent" }],
+        [{ el: "testimonial", value: 5, ar: "أفضل تجربة لتعلّم العربية.", en: "The best way to learn Arabic.", alt: "Lina — parent" }],
       ],
     ],
   },
@@ -96,7 +96,7 @@ export const PRESETS: Record<string, { ar: string; en: string; look?: Look; rows
     ar: "أسئلة شائعة", en: "FAQ",
     rows: () => [
       title("الأسئلة الشائعة", "Frequently asked questions"),
-      [[{ el: "faq", ar: "كيف أبدأ؟ | احجز اختبار تحديد المستوى المجاني.\nهل الحصص مباشرة؟ | نعم، مع معلّم متخصص.", en: "How do I start? | Book the free placement test.\nAre classes live? | Yes, with a specialist teacher." }]],
+      [[{ el: "faq", ar: "كيف أبدأ؟ | احجز اختبار تحديد المستوى المجاني.\nهل الحصص حضورية؟ | نعم، مع معلّم متخصص.", en: "How do I start? | Book the free placement test.\nAre classes in person? | Yes, with a specialist teacher." }]],
     ],
   },
   PresetOffer: {
@@ -111,7 +111,7 @@ export const PRESETS: Record<string, { ar: string; en: string; look?: Look; rows
   PresetCourses: { ar: "الدورات", en: "Courses", rows: () => [title("دوراتنا", "Our courses"), [[{ el: "courses", value: 3 }]]] },
   PresetGallery: {
     ar: "معرض صور", en: "Photo gallery",
-    rows: () => [title("من فصولنا", "From our classes"), [[{ el: "gallery", items: ["/v18/1.webp", "/v18/2.webp", "/v18/3.webp", "/v18/4.webp"] }]]],
+    rows: () => [title("من فصولنا", "From our classes"), [[{ el: "gallery", items: ["/v18/60.webp", "/v18/2.webp", "/v18/3.webp", "/v18/4.webp"] }]]],
   },
   PresetContact: {
     ar: "تواصل وخريطة", en: "Contact and map",
@@ -662,7 +662,7 @@ export function layoutComponents(
       ["shadow", "بظل", "With shadow"],
       ["framed", "بإطار", "Framed"],
     ]),
-  }, { src: "/v18/1.webp", variant: "plain" });
+  }, { src: "/v18/60.webp", variant: "plain" });
   el("video", name("فيديو", "Video"), {
     src: { type: "text", label: name("رابط يوتيوب أو فيميو أو ملف مرفوع", "YouTube or Vimeo link, or an uploaded file") },
     alt: { type: "text", label: name("عنوان الفيديو", "Video title") },
@@ -671,8 +671,8 @@ export function layoutComponents(
   const num = (label: string, min: number, max: number) => ({ type: "number", label, min, max });
   const count = { type: "select", label: name("عدد البطاقات", "How many cards"), options: [1, 2, 3, 4, 6, 8, 12].map((v) => ({ label: String(v), value: v })) };
   el("faq", name("أسئلة شائعة", "FAQ"), { [lang]: textField(name("سؤال | جواب — في كل سطر", "Question | Answer — one per line"), true) }, {
-    ar: "كيف أبدأ؟ | احجز اختبار تحديد المستوى المجاني.\nهل الحصص مباشرة؟ | نعم، مع معلّم متخصص.",
-    en: "How do I start? | Book the free placement test.\nAre classes live? | Yes, with a specialist teacher.",
+    ar: "كيف أبدأ؟ | احجز اختبار تحديد المستوى المجاني.\nهل الحصص حضورية؟ | نعم، مع معلّم متخصص.",
+    en: "How do I start? | Book the free placement test.\nAre classes in person? | Yes, with a specialist teacher.",
   });
   el("testimonial", name("رأي عميل", "Testimonial"), {
     [lang]: textField(name("نص الرأي", "Quote"), true),
@@ -699,7 +699,7 @@ export function layoutComponents(
     value: num(name("الرقم", "Number"), 0, 10000000),
     alt: { type: "text", label: name("لاحقة (مثل +)", "Suffix (such as +)") },
     [lang]: textField(name("الوصف", "Label")),
-  }, { value: 1200, alt: "+", ar: "طالب حول العالم", en: "learners worldwide" });
+  }, { value: 1200, alt: "+", ar: "طالب وطالبة", en: "learners" });
   el("map", name("خريطة", "Map"), { [lang]: textField(name("العنوان أو اسم المكان", "Address or place name")) }, { ar: "", en: "" });
   el("social", name("أيقونات التواصل", "Social icons"), {
     variant: { type: "select", label: name("الشكل", "Style"), options: [

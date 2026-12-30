@@ -15,7 +15,6 @@ const general = new Set([
   "teacher and learner",
 ]);
 const shown: Record<string, [string, string]> = {
-  "/v18/1.webp": ["A family with two children in a live video lesson with their teacher", "أسرة مع طفلين في حصة مرئية مباشرة مع المعلّم"],
   "/v18/7.webp": ["Two male and two female teachers of the academy", "معلّمان ومعلّمتان من الأكاديمية"],
   "/v18/8.webp": ["A laptop showing the academy's logo beside a lantern and books", "حاسوب محمول يعرض شعار الأكاديمية بجوار فانوس وكتب"],
   "/v18/10.webp": ["A laptop with the UMA Academy logo, books and a lantern", "حاسوب محمول عليه شعار أكاديمية أمة وكتب وفانوس"],
@@ -47,8 +46,8 @@ const shown: Record<string, [string, string]> = {
 };
 // The design's other descriptions, in Arabic.
 const arabic: Record<string, string> = {
+  "A girl writing at a desk with books": "فتاة تكتب على مكتب عليه كتب",
   "Arabic of the Qur’an": "عربية القرآن",
-  "online classroom with a teacher and learners in a video call": "حصة أونلاين تجمع معلّمًا ومتعلمين في مكالمة مرئية",
   "Arabic Language program": "برنامج اللغة العربية",
   "Qur’an reading program": "برنامج قراءة القرآن",
   "Tajweed program": "برنامج التجويد",
@@ -57,7 +56,6 @@ const arabic: Record<string, string> = {
   "Arabic for Kids learners": "متعلمو العربية من الأطفال",
   "Arabic for Teens learners": "متعلمو العربية من الناشئين",
   "Arabic for Adults learners": "متعلمو العربية من الكبار",
-  "live online classroom": "حصة مباشرة أونلاين",
   "Illustrated young Arabic learners with colorful At-Takallum books": "رسم لأطفال يتعلمون العربية ومعهم كتب التكلّم الملونة",
   "Illustrated children practicing Arabic together": "رسم لأطفال يتدربون على العربية معًا",
   "At-Takallum student and exercise book covers": "غلاف كتاب الطالب وكتاب التدريبات من سلسلة التكلّم",
@@ -78,10 +76,7 @@ const arabic: Record<string, string> = {
   "small group learning": "تعلّم في مجموعة صغيرة",
   "world map showing international learning connections": "خريطة العالم وعليها خطوط تصل بين المتعلمين",
   "Mosque skyline at sunset": "أفق فيه مساجد وقت الغروب",
-  "online classroom with teacher and learners": "حصة أونلاين مع المعلّم والمتعلمين",
-  "live online teaching session": "حصة تعليمية مباشرة أونلاين",
   "Qur’anic Arabic lesson": "درس في عربية القرآن",
-  "Live online Arabic class": "حصة عربية مباشرة أونلاين",
   "Islamic books and a lantern": "كتب إسلامية وفانوس",
   "The Qur'an on a stand": "مصحف على حامل",
   "A Qur'anic verse with Tajweed": "آية قرآنية",

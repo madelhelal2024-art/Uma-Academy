@@ -47,20 +47,12 @@
     for (const on of [v.onLCP, v.onINP, v.onCLS, v.onFCP, v.onTTFB]) on(report);
   });
   // The request forms come from the server (lib/forms.ts); here they get the
-  // visitor's time zone, the program in the address, and are sent in place.
+  // program in the address, and are sent in place.
   for (let f of document.querySelectorAll("form[data-request]")) {
     const booking = f.id === "booking-form",
-      { program, zone, date } = f.elements;
-    if (zone) {
-      const own = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (own) {
-        if (![...zone.options].some((o) => o.value === own)) zone.add(new Option(own, own));
-        zone.value = own;
-        for (const o of zone.options) o.defaultSelected = o.value === own;
-      }
-    }
+      { program, date } = f.elements;
     if (date) {
-      // Days offered for a live class: today and the next 90 days.
+      // Days offered for a class: today and the next 90 days.
       const day = (n) => {
         const d = new Date();
         d.setDate(d.getDate() + n);

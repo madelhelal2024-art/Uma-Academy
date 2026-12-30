@@ -255,7 +255,7 @@ export function block(type: string, key: string = crypto.randomUUID()): Block {
       ar.push("ابدأ الآن");
       links = ["/placement"];
     }
-    if (["hero", "split", "picture"].includes(type)) imgs = ["/v18/1.webp"];
+    if (["hero", "split", "picture"].includes(type)) imgs = ["/v18/60.webp"];
     if (type === "video") links = [""];
     if (type === "picture") {
       en = [];
@@ -297,52 +297,54 @@ export function block(type: string, key: string = crypto.randomUUID()): Block {
 // characters, written from what each page says. The Website Studio can still
 // replace them per page.
 const descriptions: Record<string, [string, string]> = {
-  "home": ["Learn Arabic, the Qur'an and Islamic studies online in live, interactive classes with qualified male and female teachers, for children, teens and adults.", "تعلّم العربية والقرآن والدراسات الإسلامية أونلاين في حصص مباشرة وتفاعلية مع معلّمين ومعلّمات مؤهّلين، للأطفال والناشئين والكبار من الناطقين بغير العربية."],
-  "about": ["UMA Academy is a specialized online academy helping non-native speakers learn Arabic, read the Qur'an and understand Islamic studies with live lessons.", "أكاديمية أمة أكاديمية متخصصة أونلاين تساعد الناطقين بغير العربية على تعلّم اللغة وقراءة القرآن وفهم العلوم الإسلامية بدروس مباشرة ومتابعة فردية."],
-  "programs": ["Explore our Arabic, Qur'an, Tajweed, Quranic Arabic and Islamic studies programs: structured, interactive live classes designed for every age and level.", "تعرّف على برامجنا في اللغة العربية والقرآن والتجويد وعربية القرآن والدراسات الإسلامية: حصص مباشرة منظّمة وتفاعلية تناسب كل عمر ومستوى."],
-  "arabic": ["Live online Arabic classes for non-native speakers: children and adults build listening, speaking, reading and writing with specialist teachers, step by step.", "حصص عربية مباشرة أونلاين للناطقين بغير العربية: يطوّر الأطفال والكبار الاستماع والتحدث والقراءة والكتابة مع معلمين متخصصين ومسار متدرّج يناسب كل مستوى."],
-  "quran": ["Learn to read the Qur'an online: live classes for children and adults start with letters and vowels, then words, verses and surahs, with direct correction.", "تعلّم قراءة القرآن أونلاين: حصص مباشرة للأطفال والكبار تبدأ بالحروف والحركات ثم الكلمات والآيات والسور، مع معلمين متخصصين وتصحيح مباشر أثناء الحصة."],
-  "tajweed": ["Improve your Qur'an recitation in live online Tajweed classes: articulation points, letter characteristics, elongation and stopping, with teacher correction.", "حسّن تلاوتك للقرآن في حصص تجويد مباشرة أونلاين: المخارج والصفات والمدود والوقف والابتداء، بتدرّج وتطبيق عملي وتصحيح مباشر من المعلم."],
-  "islamic": ["Live online Islamic studies for children and adults: study creed, fiqh and worship, the Prophet's Seerah or hadith with a plan suited to your age and level.", "دراسات إسلامية مباشرة أونلاين للأطفال والكبار: ادرس العقيدة أو الفقه والعبادات أو السيرة النبوية أو الحديث بخطة تناسب عمرك ومستواك وأهدافك."],
+  "home": ["Learn Arabic, the Qur'an and Islamic studies in interactive in-person classes with qualified male and female teachers, for children, teens and adults.", "تعلّم العربية والقرآن والدراسات الإسلامية في حصص حضورية وتفاعلية مع معلّمين ومعلّمات مؤهّلين، للأطفال والناشئين والكبار من الناطقين بغير العربية."],
+  "about": ["UMA Academy is a specialized in-person academy helping non-native speakers learn Arabic, read the Qur'an and understand Islamic studies with in-person lessons.", "أكاديمية أمة أكاديمية حضورية متخصصة تساعد الناطقين بغير العربية على تعلّم اللغة وقراءة القرآن وفهم العلوم الإسلامية بدروس حضورية ومتابعة فردية."],
+  "programs": ["Explore our Arabic, Qur'an, Tajweed, Quranic Arabic and Islamic studies programs: structured, interactive in-person classes designed for every age and level.", "تعرّف على برامجنا في اللغة العربية والقرآن والتجويد وعربية القرآن والدراسات الإسلامية: حصص حضورية منظّمة وتفاعلية تناسب كل عمر ومستوى."],
+  "arabic": ["In-person Arabic classes for non-native speakers: children and adults build listening, speaking, reading and writing with specialist teachers, step by step.", "حصص عربية حضورية للناطقين بغير العربية: يطوّر الأطفال والكبار الاستماع والتحدث والقراءة والكتابة مع معلمين متخصصين ومسار متدرّج يناسب كل مستوى."],
+  "quran": ["Learn to read the Qur'an in person: classes for children and adults start with letters and vowels, then words, verses and surahs, with direct correction.", "تعلّم قراءة القرآن في حصص حضورية للأطفال والكبار تبدأ بالحروف والحركات ثم الكلمات والآيات والسور، مع معلمين متخصصين وتصحيح مباشر أثناء الحصة."],
+  "tajweed": ["Improve your Qur'an recitation in in-person Tajweed classes: articulation points, letter characteristics, elongation and stopping, with teacher correction.", "حسّن تلاوتك للقرآن في حصص تجويد حضورية: المخارج والصفات والمدود والوقف والابتداء، بتدرّج وتطبيق عملي وتصحيح مباشر من المعلم."],
+  "islamic": ["In-person Islamic studies for children and adults: study creed, fiqh and worship, the Prophet's Seerah or hadith with a plan suited to your age and level.", "دراسات إسلامية حضورية للأطفال والكبار: ادرس العقيدة أو الفقه والعبادات أو السيرة النبوية أو الحديث بخطة تناسب عمرك ومستواك وأهدافك."],
   "attakallum-kids": ["At-Takallum for Kids: a fun, interactive Arabic program based on the At-Takallum series, with stories, songs and games for listening, speaking and reading.", "التكلّم للأطفال: برنامج عربي ممتع وتفاعلي مبني على سلسلة التكلّم، بالقصص والأناشيد والألعاب لتنمية الاستماع والتحدث وبدايات القراءة والكتابة."],
-  "arabic-teens": ["Arabic Between Your Hands for Teens (13–17): a structured, interactive online Arabic program that builds real communication skills and cultural understanding.", "العربية بين يديك للناشئين (13–17): برنامج عربي متدرّج وتفاعلي أونلاين يبني مهارات التواصل الحقيقي والفهم الثقافي لاستخدام العربية بثقة في الحياة اليومية."],
-  "arabic-adults": ["Arabic Between Your Hands for Adults: a practical online Arabic program for non-native speakers, designed for real-life communication, study, work and travel.", "العربية بين يديك للكبار: برنامج عربي عملي أونلاين للناطقين بغير العربية، مصمم للتواصل بثقة في مواقف الحياة اليومية والدراسة والعمل والسفر."],
-  "quran-tajweed": ["Qur'an & Tajweed for all ages: learn to read the Qur'an correctly and beautifully, step by step from the basics, in live online classes with qualified teachers.", "القرآن والتجويد لجميع الأعمار: تعلّم قراءة القرآن قراءة صحيحة وجميلة خطوة بخطوة من الأساسيات، في حصص مباشرة أونلاين مع معلمين مؤهّلين."],
+  "arabic-teens": ["Arabic Between Your Hands for Teens (13–17): a structured, interactive in-person Arabic program that builds real communication skills and cultural understanding.", "العربية بين يديك للناشئين (13–17): برنامج عربي متدرّج وتفاعلي حضوري يبني مهارات التواصل الحقيقي والفهم الثقافي لاستخدام العربية بثقة في الحياة اليومية."],
+  "arabic-adults": ["Arabic Between Your Hands for Adults: a practical in-person Arabic program for non-native speakers, designed for real-life communication, study, work and travel.", "العربية بين يديك للكبار: برنامج عربي عملي حضوري للناطقين بغير العربية، مصمم للتواصل بثقة في مواقف الحياة اليومية والدراسة والعمل والسفر."],
+  "quran-tajweed": ["Qur'an & Tajweed for all ages: learn to read the Qur'an correctly and beautifully, step by step from the basics, in in-person classes with qualified teachers.", "القرآن والتجويد لجميع الأعمار: تعلّم قراءة القرآن قراءة صحيحة وجميلة خطوة بخطوة من الأساسيات، في حصص حضورية مع معلمين مؤهّلين."],
   "methodology": ["Our teaching methodology: a structured, communicative approach linking listening, speaking, reading and writing, so Arabic learning is meaningful at every age.", "منهجيتنا في التعليم: أسلوب منظّم وتواصلي يربط الاستماع والتحدث والقراءة والكتابة ليجعل تعلّم العربية والعلوم الإسلامية ذا معنى في كل عمر."],
   "quranic-arabic": ["Understand the language of the Qur'an: study Quranic vocabulary, grammar and sentence structure in the verses where they appear, with guided practice.", "افهم لغة القرآن: ادرس مفردات القرآن ونحوه وتراكيب جمله في الآيات التي وردت فيها، مع تدريبات موجّهة وأسئلة مراجعة لكل درس."],
-  "pricing": ["Compare UMA Academy plans: one-to-one or small-group live classes, monthly hours from 5 to 40, and a flexible option that fits your goals and schedule.", "قارن باقات أكاديمية أمة: حصص مباشرة فردية أو في مجموعات صغيرة، وساعات شهرية من 5 إلى 40، مع خيار مرن يناسب أهدافك وجدولك."],
+  "pricing": ["Compare UMA Academy plans: one-to-one or small-group in-person classes, monthly hours from 5 to 40, and a flexible option that fits your goals and schedule.", "قارن باقات أكاديمية أمة: حصص حضورية فردية أو في مجموعات صغيرة، وساعات شهرية من 5 إلى 40، مع خيار مرن يناسب أهدافك وجدولك."],
   "placement": ["Request a free placement test: tell us your learning preferences and our team will arrange an assessment and recommend the right level and program for you.", "اطلب تحديد المستوى مجانًا: أخبرنا بتفضيلاتك الدراسية وسيتواصل معك فريقنا لترتيب التقييم واقتراح المستوى والبرنامج المناسبين لك."],
-  "book-class": ["Book a live online class in Arabic, the Qur'an, Tajweed or Islamic studies: choose the program, day and time that suit you, and our team will confirm with you.", "احجز حصة مباشرة أونلاين في اللغة العربية أو القرآن والتجويد أو الدراسات الإسلامية: اختر البرنامج واليوم والوقت المناسب لك، وسيتواصل معك فريقنا لتأكيد الموعد."],
+  "book-class": ["Book an in-person class in Arabic, the Qur'an, Tajweed or Islamic studies: choose the program, day and time that suit you, and our team will confirm with you.", "احجز حصة حضورية في اللغة العربية أو القرآن والتجويد أو الدراسات الإسلامية: اختر البرنامج واليوم والوقت المناسب لك، وسيتواصل معك فريقنا لتأكيد الموعد."],
   "contact": ["Contact UMA Academy: send us a message or reach us on WhatsApp with questions about classes, programs, schedules and placement. We're here to help.", "تواصل مع أكاديمية أمة: أرسل رسالتك أو راسلنا على واتساب لأي سؤال عن الحصص والبرامج والمواعيد وتحديد المستوى. نحن هنا لمساعدتك."],
   "faq": ["Answers to common questions about UMA Academy: class duration and scheduling, monthly plans and hours, plan changes and arranging a trial or placement.", "إجابات الأسئلة الشائعة عن أكاديمية أمة: مدة الحصص ومواعيدها، والباقات والساعات الشهرية، وتغيير الباقة، وترتيب حصة تجريبية أو تحديد المستوى."],
+  "policies": ["UMA Academy policies: learners' privacy and child protection, guardian consent, and the terms for payment, renewal, cancellation and refunds.", "سياسات أكاديمية أمة: خصوصية الطلاب وحماية الأطفال وموافقة ولي الأمر، وشروط الدفع والتجديد والإلغاء والاسترداد، في صفحة واحدة لأولياء الأمور والطلاب."],
   "blog": ["Articles and learning resources from UMA Academy about learning Arabic, reading the Qur'an, Tajweed and Islamic studies for children and adults.", "مقالات وموارد تعليمية من أكاديمية أمة عن تعلّم اللغة العربية وقراءة القرآن الكريم والتجويد والدراسات الإسلامية للأطفال والكبار."],
   "bookstore": ["The UMA Academy library: PDF and interactive books for learning Arabic and the Qur'an, read inside the platform with your account, with free lessons.", "مكتبة أكاديمية أمة: كتب PDF وكتب تفاعلية لتعلّم العربية والقرآن، تقرؤها داخل المنصة بحسابك، ومنها دروس مجانية تبدأ بها الآن."],
   "courses": ["Self-paced recorded courses from UMA Academy: create a free account, join a course and study Arabic and the Qur'an at your own pace on the platform.", "دورات مسجّلة ذاتية التعلّم من أكاديمية أمة: أنشئ حسابًا مجانيًا، وسجّل في الدورة، وادرس العربية والقرآن بالسرعة التي تناسبك من منصتك."],
-  "signup": ["Create your free UMA Academy account: one account for your courses, live classes, books and progress, for learners and parents following children.", "أنشئ حسابك المجاني في أكاديمية أمة: حساب واحد لدوراتك وحصصك المباشرة وكتبك ومتابعة تقدّمك، للطلاب ولأولياء الأمور المتابعين لأبنائهم."],
+  "signup": ["Create your free UMA Academy account: one account for your courses, in-person classes, books and progress, for learners and parents following children.", "أنشئ حسابك المجاني في أكاديمية أمة: حساب واحد لدوراتك وحصصك الحضورية وكتبك ومتابعة تقدّمك، للطلاب ولأولياء الأمور المتابعين لأبنائهم."],
 };
 // Search titles of the built-in pages (English, Arabic): the subject first,
 // the academy last. Used in the browser tab and search and sharing cards
 // only; the page's own heading is unchanged. A title renamed in the Website
 // Studio wins.
 export const searchTitles: Record<string, [string, string]> = {
-  "home": ["Learn Arabic & Quran Online | UMA Academy", "تعلّم العربية والقرآن أونلاين | أكاديمية أمة"],
-  "about": ["About Our Online Arabic Academy | UMA Academy", "من نحن: تعليم العربية والقرآن أونلاين | أكاديمية أمة"],
+  "home": ["Arabic & Quran Classes In Person | UMA Academy", "تعلّم العربية والقرآن حضوريًا | أكاديمية أمة"],
+  "about": ["About Our Arabic & Quran Academy | UMA Academy", "من نحن: تعليم العربية والقرآن حضوريًا | أكاديمية أمة"],
   "programs": ["Arabic, Quran & Islamic Programs | UMA Academy", "برامج العربية والقرآن والدراسات الإسلامية | أكاديمية أمة"],
-  "arabic": ["Learn Arabic Online: Live Classes | UMA Academy", "تعلّم اللغة العربية أونلاين بحصص مباشرة | أكاديمية أمة"],
-  "quran": ["Learn Quran Online for Kids & Adults | UMA Academy", "تعلّم قراءة القرآن أونلاين للأطفال والكبار | أكاديمية أمة"],
-  "tajweed": ["Online Tajweed Classes with Teachers | UMA Academy", "دروس تجويد أونلاين مع معلمين متخصصين | أكاديمية أمة"],
-  "islamic": ["Online Islamic Studies Classes | UMA Academy", "دروس الدراسات الإسلامية أونلاين | أكاديمية أمة"],
+  "arabic": ["Learn Arabic: In-Person Classes | UMA Academy", "تعلّم اللغة العربية بحصص حضورية | أكاديمية أمة"],
+  "quran": ["Quran Classes for Kids & Adults | UMA Academy", "تعلّم قراءة القرآن حضوريًا للأطفال والكبار | أكاديمية أمة"],
+  "tajweed": ["In-Person Tajweed Classes | UMA Academy", "دروس تجويد حضورية مع معلمين متخصصين | أكاديمية أمة"],
+  "islamic": ["In-Person Islamic Studies Classes | UMA Academy", "دروس الدراسات الإسلامية حضوريًا | أكاديمية أمة"],
   "attakallum-kids": ["Arabic for Kids: At-Takallum Program | UMA Academy", "العربية للأطفال: برنامج التكلّم | أكاديمية أمة"],
   "arabic-teens": ["Arabic Classes for Teens (13–17) | UMA Academy", "دروس العربية للناشئين (13–17) | أكاديمية أمة"],
-  "arabic-adults": ["Arabic Classes for Adults Online | UMA Academy", "دروس العربية للكبار أونلاين | أكاديمية أمة"],
+  "arabic-adults": ["In-Person Arabic Classes for Adults | UMA Academy", "دروس العربية للكبار حضوريًا | أكاديمية أمة"],
   "quran-tajweed": ["Quran & Tajweed for All Ages | UMA Academy", "القرآن والتجويد لجميع الأعمار | أكاديمية أمة"],
   "methodology": ["Our Arabic Teaching Methodology | UMA Academy", "منهجيتنا في تعليم العربية | أكاديمية أمة"],
   "quranic-arabic": ["Quranic Arabic: Understand the Quran | UMA Academy", "عربية القرآن: افهم لغة القرآن | أكاديمية أمة"],
   "pricing": ["Arabic & Quran Class Plans and Prices | UMA Academy", "أسعار وباقات حصص العربية والقرآن | أكاديمية أمة"],
   "placement": ["Free Arabic & Quran Placement Test | UMA Academy", "اختبار تحديد المستوى مجانًا | أكاديمية أمة"],
-  "book-class": ["Book a Live Arabic or Quran Class | UMA Academy", "احجز حصة مباشرة في العربية أو القرآن | أكاديمية أمة"],
+  "book-class": ["Book an Arabic or Quran Class | UMA Academy", "احجز حصة حضورية في العربية أو القرآن | أكاديمية أمة"],
   "contact": ["Contact Us: Arabic & Quran Classes | UMA Academy", "تواصل معنا: حصص العربية والقرآن | أكاديمية أمة"],
   "faq": ["Frequently Asked Questions | UMA Academy", "الأسئلة الشائعة | أكاديمية أمة"],
+  "policies": ["Academy Policies and Terms | UMA Academy", "سياسات الأكاديمية وشروطها | أكاديمية أمة"],
   "blog": ["Arabic & Quran Learning Blog | UMA Academy", "مدونة تعلّم العربية والقرآن | أكاديمية أمة"],
   "bookstore": ["Arabic & Quran Books Library | UMA Academy", "مكتبة كتب العربية والقرآن | أكاديمية أمة"],
   "courses": ["Recorded Arabic & Quran Courses | UMA Academy", "دورات العربية والقرآن المسجّلة | أكاديمية أمة"],
@@ -353,7 +355,7 @@ export function initialPage(slug: string, post = false): Page {
     slug === "home"
       ? "UMA Academy"
       : slug === "book-class"
-      ? "Book a Live Class"
+      ? "Book an In-Person Class"
       : slug.replaceAll("-", " ").replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const spec = Object.hasOwn(builtins, slug) ? builtins[slug] : null;
   return {
@@ -366,7 +368,7 @@ export function initialPage(slug: string, post = false): Page {
           "quranic-arabic": "عربية القرآن",
           islamic: "الدراسات الإسلامية",
           placement: "تحديد المستوى",
-          "book-class": "احجز حصة مباشرة",
+          "book-class": "احجز حصة حضورية",
           bookstore: "المكتبة",
           courses: "الدورات",
           signup: "إنشاء حساب",

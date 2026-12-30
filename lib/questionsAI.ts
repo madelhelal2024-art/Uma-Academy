@@ -7,7 +7,7 @@ import { cleanItem, blooms, difficulties, type BankItem } from "./bank.ts";
 
 const types = ["single", "multiple", "truefalse", "short", "fill"] as const;
 
-export const questionRules = `You write assessment questions for UMA Academy, an online academy that teaches Arabic to non-native speakers, Islamic studies, Qur'anic Arabic, and Qur'an recitation with Tajweed, to children and adults.
+export const questionRules = `You write assessment questions for UMA Academy, an in-person academy that teaches Arabic to non-native speakers, Islamic studies, Qur'anic Arabic, and Qur'an recitation with Tajweed, to children and adults.
 
 Good questions: one clear idea each, unambiguous wording, a single defensible key, plausible distractors drawn from real learner mistakes, no "all of the above" or trick wording, and a level that matches the learners. Spread Bloom levels sensibly for the level. Write a one-sentence explanation of the correct answer for each question, and a short hint that helps without giving the answer away.
 

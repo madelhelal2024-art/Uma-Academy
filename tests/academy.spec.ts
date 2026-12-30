@@ -87,7 +87,7 @@ test("Public V18 pages, plans, 6 placement fields, Arabic and mobile menu", asyn
   await f.locator("[name=name]").fill("Test applicant");
   await f.locator("[name=email]").fill("placement@example.test");
   await f.locator("[name=country]").fill("Egypt");
-  await f.locator("[name=zone]").selectOption("Africa/Cairo");
+  await expect(f.locator("[name=zone]")).toHaveValue("Africa/Cairo");
   await f.locator("button").click();
   await expect(f.getByRole("status")).toContainText("saved");
   await page.screenshot({ path: "test-results/form.png", fullPage: true });
@@ -97,7 +97,7 @@ test("Live class booking: the page in both languages, the request and the admini
 }) => {
   await page.goto("/ar/book-class");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("h1")).toContainText("حصتك المباشرة");
+  await expect(page.locator("h1")).toContainText("حصتك الحضورية");
   await expect(page.locator("#booking-form [name=time]")).toBeVisible();
   await page.screenshot({ path: "test-results/booking-ar.png", fullPage: true });
   await page.goto("/book-class?program=tajweed");
@@ -106,7 +106,7 @@ test("Live class booking: the page in both languages, the request and the admini
   await f.locator("[name=name]").fill("Live booking");
   await f.locator("[name=email]").fill("booking@example.test");
   await f.locator("[name=learner]").selectOption("Adult");
-  await f.locator("[name=zone]").selectOption("Africa/Cairo");
+  await expect(f.locator("[name=zone]")).toHaveValue("Africa/Cairo");
   await f.locator("[name=date]").fill(new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10));
   await f.locator("[name=time]").fill("18:00");
   await f.locator("button").click();
@@ -3845,13 +3845,13 @@ test("SEO: canonical, language versions, sharing cards, structured data, robots 
   const home = await head("/");
   expect(home.html).not.toMatch(/<img (?![^>]*width=)[^>]*src="\/v18\//);
   expect(home.html).toContain('rel="preload" as="image"');
-  // A course page describes the course as shown: price, provider, online.
+  // A course page describes the course as shown: price, provider, taught in person.
   const cp = await head("/courses/" + course.id);
   const node = cp.graph.find((n: any) => n["@type"] === "Course");
   expect(node.name).toBe("SEO course");
   expect(node.offers.price).toBe("30.00");
   expect(node.provider["@id"]).toMatch(/\/#organization$/);
-  expect(node.hasCourseInstance.courseMode).toBe("Online");
+  expect(node.hasCourseInstance.courseMode).toBe("Onsite");
   expect(cp.graph.find((n: any) => n["@type"] === "BreadcrumbList").itemListElement).toHaveLength(3);
   // Crawlers: preview builds are closed; llms.txt lists the courses.
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
@@ -3914,8 +3914,8 @@ test("Search titles: built-in pages have keyword titles; renamed pages and cours
 }) => {
   const titleOf = async (path: string) =>
     /<title>([^<]*)<\/title>/.exec(await (await request.get(path)).text())![1].replace(/&amp;/g, "&");
-  expect(await titleOf("/")).toBe("Learn Arabic & Quran Online | UMA Academy");
-  expect(await titleOf("/ar/quran")).toBe("تعلّم قراءة القرآن أونلاين للأطفال والكبار | أكاديمية أمة");
+  expect(await titleOf("/")).toBe("Arabic & Quran Classes In Person | UMA Academy");
+  expect(await titleOf("/ar/quran")).toBe("تعلّم قراءة القرآن حضوريًا للأطفال والكبار | أكاديمية أمة");
   expect(await titleOf("/library/courses")).toBe("Recorded Arabic & Quran Courses | UMA Academy");
   for (const p of ["/", "/about", "/quran", "/pricing", "/placement", "/book-class", "/contact"])
     expect((await titleOf(p)).length).toBeLessThanOrEqual(60);
@@ -4520,7 +4520,7 @@ test("Programs page: five programs with who they suit, and a FAQ; program pages'
     "/ar/arabic", "/ar/quran", "/ar/tajweed", "/ar/islamic", "/ar/quranic-arabic",
   ]);
   await expect(page.locator(".ala-faq details")).toHaveCount(7);
-  await expect(page.locator(".ala-lead-panel")).toContainText("حصص مباشرة أونلاين مع معلمين متخصصين");
+  await expect(page.locator(".ala-lead-panel")).toContainText("حصص حضورية مع معلمين متخصصين");
   // English stays in step.
   await page.goto("/programs");
   await expect(page.locator(".ala-program h3").first()).toHaveText("Arabic Language Program");

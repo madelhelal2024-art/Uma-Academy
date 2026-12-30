@@ -690,12 +690,12 @@ export function coursePage(s: State, lang: Lang, id: string, user?: User) {
         (ar
           ? "<li>تجد الدورة في <b>منصتي ← الدورات</b> بدروسها واختباراتها.</li>" +
             (c.mode !== "Self-paced"
-              ? "<li>الحصص المباشرة تظهر في <b>جدول الحصص</b> ومعها رابط الدخول.</li>"
+              ? "<li>الحصص الحضورية تظهر في <b>جدول الحصص</b> ومعها رقم القاعة.</li>"
               : "") +
             "<li>الواجبات والاختبارات ونتائجك ومتابعة تقدّمك في <b>أدوات الدراسة</b>.</li><li>الكتب التي تشتريها من المتجر تفتح في <b>مكتبتي</b>.</li>"
           : "<li>Find the course in <b>My platform → Courses</b> with its lessons and quizzes.</li>" +
             (c.mode !== "Self-paced"
-              ? "<li>Live classes appear in your <b>Class schedule</b> with the join link.</li>"
+              ? "<li>In-person classes appear in your <b>Class schedule</b> with the classroom.</li>"
               : "") +
             "<li>Assignments, quizzes, results and progress are under <b>Study tools</b>.</li><li>Books you buy in the store open in <b>My library</b>.</li>") +
         "</ol>",
@@ -743,7 +743,7 @@ export function coursePage(s: State, lang: Lang, id: string, user?: User) {
     },
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: "Online",
+      courseMode: c.mode === "Self-paced" ? "Online" : "Onsite",
       ...(teacher ? { instructor: { "@type": "Person", name: teacher } } : {}),
     },
   };

@@ -163,7 +163,7 @@ export default function Login() {
         {/* Floating cards: what the platform offers, gently moving. */}
         <div className="login-cards" aria-hidden="true">
           <div className="lc lc-1">
-            <i className="lc-dot" /> {t("Live class with your teacher", "حصة مباشرة مع معلمك")}
+            <i className="lc-dot" /> {t("In class with your teacher", "حصة حضورية مع معلمك")}
           </div>
           <div className="lc lc-2">
             <b>📖</b>

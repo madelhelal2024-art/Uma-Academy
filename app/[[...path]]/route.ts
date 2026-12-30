@@ -142,7 +142,7 @@ export async function GET(
       [
         "# UMA Academy (أكاديمية أمة)",
         "",
-        "> Online academy teaching Arabic, Quranic Arabic, the Qur'an with tajweed and Islamic studies to non-native speakers, children and adults, in live and recorded courses. The site is in English, with Arabic versions under /ar.",
+        "> In-person academy teaching Arabic, Quranic Arabic, the Qur'an with tajweed and Islamic studies to non-native speakers, children and adults, in in-person classes and recorded courses. The site is in English, with Arabic versions under /ar.",
         "",
         "## Core pages",
         ...core,
@@ -151,7 +151,7 @@ export async function GET(
         "",
         "## Contact",
         "- Free placement test: " + origin + "/placement",
-        "- Book a live class: " + origin + "/book-class",
+        "- Book an in-person class: " + origin + "/book-class",
         "- Contact page: " + origin + "/contact",
         "",
       ].join("\n"),
@@ -628,8 +628,8 @@ function signupForm(lang: "en" | "ar", user: User | undefined, course: string) {
     (ar ? "ماذا يحدث بعد التسجيل؟" : "What happens next?") +
     "</h2><ol>" +
     (ar
-      ? '<li>تدخل منصتك مباشرة.</li><li>تختار دورة من <a href="/ar/library/courses">الدورات</a>، أو تطلب <a href="/ar/placement">تحديد المستوى مجانًا</a> لنقترح عليك المسار المناسب.</li><li>الحصص المباشرة تظهر في جدول حصصك، والكتب في مكتبتك.</li>'
-      : '<li>You go straight to your platform.</li><li>Choose a course from <a href="/library/courses">Courses</a>, or request a <a href="/placement">free placement test</a> and we suggest the right path.</li><li>Live classes appear in your schedule, and books in your library.</li>') +
+      ? '<li>تدخل منصتك مباشرة.</li><li>تختار دورة من <a href="/ar/library/courses">الدورات</a>، أو تطلب <a href="/ar/placement">تحديد المستوى مجانًا</a> لنقترح عليك المسار المناسب.</li><li>الحصص الحضورية تظهر في جدول حصصك، والكتب في مكتبتك.</li>'
+      : '<li>You go straight to your platform.</li><li>Choose a course from <a href="/library/courses">Courses</a>, or request a <a href="/placement">free placement test</a> and we suggest the right path.</li><li>In-person classes appear in your schedule, and books in your library.</li>') +
     "</ol></aside></section>"
   );
 }

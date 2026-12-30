@@ -1,4 +1,4 @@
-// The website's request forms (placement test, contact, live class booking).
+// The website's request forms (placement test, contact, in-person class booking).
 // The server draws them, so they work before the page's script runs and
 // without it: a plain post goes to /api/academy, which sends the visitor back
 // to the page with the result. public/website.js sends them in place.
@@ -25,13 +25,8 @@ const programs: [string, string][] = [
   ["Global Adults", "العالمي كبار"],
   ["Global Children", "العالمي أطفال"],
 ];
-function zones() {
-  let all: string[] = [];
-  try {
-    all = Intl.supportedValuesOf("timeZone");
-  } catch {}
-  return [...new Set(["UTC", "Africa/Cairo", "Europe/London", "America/New_York", ...all])].sort();
-}
+// Classes are at the academy in Egypt, so requested times are in its time.
+export const ACADEMY_ZONE = "Africa/Cairo";
 export function requestForm(kind: RequestKind, lang: "en" | "ar") {
   const ar = lang === "ar",
     t = (en: string, arabic: string) => (ar ? arabic : en);
@@ -46,15 +41,9 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
     (empty ? '<option value="">' + empty + "</option>" : "") +
     items.map(([v, l]) => '<option value="' + v.replace("&", "&amp;") + '">' + l.replace("&", "&amp;") + "</option>").join("") +
     "</select></label>";
-  const program = options("program", t("Program", "البرنامج"), programs.map(([en, arabic]) => [en, t(en, arabic)])),
-    zone = options(
-      "zone",
-      t("Time zone", "المنطقة الزمنية"),
-      zones().map((z) => [z, z]),
-      t("Choose your time zone", "اختر منطقتك الزمنية"),
-    );
+  const program = options("program", t("Program", "البرنامج"), programs.map(([en, arabic]) => [en, t(en, arabic)]));
   return (
-    Object.entries({ action: "request", kind, lang, website: "" })
+    Object.entries({ action: "request", kind, lang, website: "", ...(kind === "contact" ? {} : { zone: ACADEMY_ZONE }) })
       .map(([k, v]) => '<input type="hidden" name="' + k + '" value="' + v + '">')
       .join("") +
     field("name", t("Learner or guardian name", "اسم الطالب أو ولي الأمر"), 'type="text" required maxlength="100" autocomplete="name"') +
@@ -65,8 +54,7 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
         t("Message", "الرسالة") +
         '<textarea required maxlength="3000" name="body"></textarea></label>'
       : kind === "placement"
-        ? field("country", t("Country", "البلد"), 'type="text" required maxlength="80" autocomplete="country-name"') +
-          zone +
+        ? field("country", t("Country", "البلد"), 'type="text" required maxlength="80" autocomplete="country-name"') +
           program +
           options("period", t("Preferred time", "الفترة المفضلة"), [
             ["Morning", t("Morning", "صباحًا")],
@@ -77,8 +65,7 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
             ["Child", t("A child", "طفل")],
             ["Adult", t("An adult", "شخص بالغ")],
           ]) +
-          program +
-          zone +
+          program +
           field("date", t("Day", "اليوم"), 'type="date" required') +
           field("time", t("Time", "الوقت"), 'type="time" required') +
           '<label class="ala-span">' +
@@ -89,7 +76,7 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
       ? t("We use these details only to arrange your class.", "نستخدم هذه البيانات لترتيب حصتك فقط.")
       : t("We use these details only to answer your request.", "نستخدم هذه البيانات للرد على طلبك فقط.")) +
     '</p><button class="btn" type="submit">' +
-    (kind === "booking" ? t("Book my live class", "احجز حصتي المباشرة") : t("Send request", "إرسال الطلب")) +
+    (kind === "booking" ? t("Book my in-person class", "احجز حصتي الحضورية") : t("Send request", "إرسال الطلب")) +
     '</button><p role="status"></p></div>'
   );
 }

@@ -1602,7 +1602,7 @@ export function publicRequest(s: State, p: any) {
       }),
     );
   else if (p.kind === "booking") {
-    // A live class at a day and time the visitor chose, in their time zone.
+    // A class at a day and time the visitor chose, in the zone the form sends.
     const zone = str(p.zone, 80, true),
       start = zonedInstant(str(p.date, 10, true), str(p.time, 5, true), zone),
       wait = start.getTime() - Date.now(),

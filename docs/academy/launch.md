@@ -1,5 +1,7 @@
 # Launch checklist · portal.uma-academy.example
 
+> **Not valid for UMA yet.** This checklist was copied from another academy's platform. The Supabase project `noor-academy` and the variables below belong to that academy: never connect UMA to them. UMA needs its own Supabase project, its own signing key (`scripts/new-keys.mjs`), its own Vercel project and its real domain first.
+
 Production uses the Supabase project `noor-academy` (eu-central-1) and the Vercel project `uma-academy-studio-preview`. The existing site on uma-academy.example stays as it is; the portal starts on the `portal` subdomain.
 
 ## Ready

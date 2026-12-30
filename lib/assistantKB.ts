@@ -129,8 +129,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "assessment",
         "test",
       ],
-      ar: "تحديد المستوى مجاني: أرسل طلبك من صفحة /placement واختر المواعيد المناسبة لك بتوقيتك، وسيتواصل معك فريقنا لترتيب جلسة التقييم واقتراح المستوى المناسب.",
-      en: "The placement assessment is free: send a request from /placement with the times that suit you in your time zone, and our team will contact you to arrange it and recommend the right level.",
+      ar: "تحديد المستوى مجاني: أرسل طلبك من صفحة /placement واختر المواعيد المناسبة لك، وسيتواصل معك فريقنا لترتيب جلسة التقييم واقتراح المستوى المناسب.",
+      en: "The placement assessment is free: send a request from /placement with the times that suit you, and our team will contact you to arrange it and recommend the right level.",
     },
     {
       keys: [
@@ -182,8 +182,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "classes",
         "class",
       ],
-      ar: "الحصص مباشرة وتفاعلية عبر الإنترنت، فردية أو في مجموعات صغيرة، مع معلمين ومعلمات. الفردي يعطيك خطة مخصصة واهتمامًا كاملًا، والمجموعات الصغيرة تضيف أنشطة جماعية وتدريبًا مع الزملاء. المقارنة في /pricing.",
-      en: "Classes are live and interactive online, one-to-one or in small groups, with male and female teachers. One-to-one gives you a personal plan and the teacher's full attention; small groups add group activities and practice with classmates. See the comparison on /pricing.",
+      ar: "الحصص حضورية وتفاعلية، فردية أو في مجموعات صغيرة، مع معلمين ومعلمات. الفردي يعطيك خطة مخصصة واهتمامًا كاملًا، والمجموعات الصغيرة تضيف أنشطة جماعية وتدريبًا مع الزملاء. المقارنة في /pricing.",
+      en: "Classes are in person and interactive, one-to-one or in small groups, with male and female teachers. One-to-one gives you a personal plan and the teacher's full attention; small groups add group activities and practice with classmates. See the comparison on /pricing.",
     },
     {
       keys: [
@@ -201,8 +201,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "when",
         "timezone",
       ],
-      ar: "المواعيد مرنة وتُرتَّب مع الأكاديمية بما يناسب توقيت بلدك، وتظهر حصصك بتوقيتك في منصتك بعد التسجيل.",
-      en: "Scheduling is flexible and arranged with the academy to suit your time zone; once you join, your classes show in your own time in your platform.",
+      ar: "المواعيد صباحية ومسائية بتوقيت مصر، وتُرتَّب مع الأكاديمية، وتظهر حصصك وقاعاتها في منصتك بعد التسجيل.",
+      en: "Classes run in the morning and evening, Egypt time, and are arranged with the academy; once you join, your classes and classrooms show in your platform.",
     },
     {
       keys: [
@@ -278,8 +278,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "academy",
         "mission",
       ],
-      ar: "أكاديمية أمة أكاديمية متخصصة عبر الإنترنت لتعليم العربية والقرآن والدراسات الإسلامية لغير الناطقين بالعربية، برسالة أن تكون هذه العلوم سهلة وممتعة وفعالة للمتعلمين حول العالم. المزيد في /about.",
-      en: "UMA Academy is a specialised online academy teaching Arabic, the Qur'an and Islamic Studies to non-native speakers, with the mission of making them accessible, engaging and effective for learners worldwide. More on /about.",
+      ar: "أكاديمية أمة أكاديمية حضورية متخصصة في تعليم العربية والقرآن والدراسات الإسلامية لغير الناطقين بالعربية، برسالة أن تكون هذه العلوم سهلة وممتعة وفعالة للمتعلمين حول العالم. المزيد في /about.",
+      en: "UMA Academy is a specialised in-person academy teaching Arabic, the Qur'an and Islamic Studies to non-native speakers, with the mission of making them accessible, engaging and effective for learners worldwide. More on /about.",
     },
   ];
   const courses = s.rows.filter(

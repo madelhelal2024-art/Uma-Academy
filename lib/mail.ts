@@ -186,13 +186,13 @@ export function bookingConfirmation(
 ): Mail {
   const ar = [
       `مرحبًا ${esc(name)}،`,
-      `استلمنا طلب حجز حصة مباشرة في برنامج «${esc(program)}».`,
+      `استلمنا طلب حجز حصة حضورية في برنامج «${esc(program)}».`,
       `الموعد الذي اخترته: ${esc(when.ar)} (${esc(when.zone)}).`,
       "الموعد غير مؤكد بعد. سيتواصل معك فريق الأكاديمية لتأكيده.",
     ],
     en = [
       `Hello ${esc(name)},`,
-      `We received your request for a live class in ${esc(program)}.`,
+      `We received your request for an in-person class in ${esc(program)}.`,
       `The time you chose: ${esc(when.en)} (${esc(when.zone)}).`,
       "This time is not confirmed yet. Our team will contact you to confirm it.",
     ];
@@ -218,13 +218,13 @@ export function academyAlert(
     kind === "placement"
       ? "طلب تحديد مستوى جديد"
       : kind === "booking"
-        ? "طلب حجز حصة مباشرة"
+        ? "طلب حجز حصة حضورية"
         : "رسالة تواصل جديدة";
   const titleEn =
     kind === "placement"
       ? "New placement request"
       : kind === "booking"
-        ? "New live class booking"
+        ? "New in-person class booking"
         : "New contact message";
   return {
     to,
