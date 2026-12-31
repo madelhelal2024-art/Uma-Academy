@@ -2111,3 +2111,6 @@ footer.um-footer { background: #fff !important; color: #17241d; padding: 24px 0 
 .blog-card img { height: auto; }
 .article-intro :is(h1, p) { max-width: none; }
 .article-intro ~ .added :is(ul, ol) { padding-inline-start: 1.6em; }
+/* Says where a "Learn more" link goes to screen readers and search engines. */
+.um-more { position: relative; }
+.um-about { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

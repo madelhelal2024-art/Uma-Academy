@@ -35,3 +35,8 @@ test("Every section of the approved design has its Arabic, links and picture des
     for (const a of t.alts) assert.ok(ar[a], k + ": " + a);
   }
 });
+test("Every Learn more link says what it is about", () => {
+  for (const [k, t] of Object.entries(JSON.parse(read("lib/v18.json")).templates).filter(([k]) => k.startsWith("uma-")))
+    for (const m of t.html.matchAll(/class="um-more"[^>]*>__T(\d+)__(.*?)<\/a>/gs))
+      if (t.texts[m[1]] === "Learn more") assert.match(m[2], /class="um-about">: __T\d+__/, k);
+});
