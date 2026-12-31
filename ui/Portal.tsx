@@ -2841,7 +2841,8 @@ export default function Portal({
         )}
         <aside className="sidebar" aria-label={tx("Menu")}>
           <a href="/" className="logo" target="_blank" rel="noreferrer">
-            <img src="/v18/logo.png" alt={tx("UMA Academy")} />
+            <img src="/brand/mark-arch.webp" width={58} height={54} alt="" />
+            <span className="logo-name">{tx("UMA Academy")}</span>
           </a>
           <div className="search">
             <Search />

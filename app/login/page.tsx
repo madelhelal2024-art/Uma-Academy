@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { api } from "../../ui/api";
 export default function Login() {
   const [error, setError] = useState(""),
@@ -66,7 +66,7 @@ export default function Login() {
             }
           }}
         >
-          <img width="86" src="/v18/logo.png" alt="UMA Academy" />
+          <img src="/brand/mark-arch.webp" width={79} height={74} alt="UMA Academy" />
           <h1>{t("Welcome back!", "مرحبًا بعودتك!")}</h1>
           <p>
             {t(
@@ -160,48 +160,25 @@ export default function Login() {
       </section>
       <aside>
         <div className="login-photo" aria-hidden="true" />
-        {/* Floating cards: what the platform offers, gently moving. */}
-        <div className="login-cards" aria-hidden="true">
-          <div className="lc lc-1">
-            <i className="lc-dot" /> {t("In class with your teacher", "حصة حضورية مع معلمك")}
-          </div>
-          <div className="lc lc-2">
-            <b>📖</b>
-            <span>
-              {t("Interactive lessons", "دروس تفاعلية")}
-              <small>{t("Listen, read and practise", "استمع واقرأ وتدرّب")}</small>
-            </span>
-          </div>
-          <div className="lc lc-3">
-            <b>🏅</b>
-            <span>
-              {t("Certificates", "شهادات إتمام")}
-              <small>{t("For every completed course", "لكل دورة تُتمّها")}</small>
-            </span>
-          </div>
-          <div className="lc lc-4">
-            <svg viewBox="0 0 36 36" width="44" height="44">
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff30" strokeWidth="4" />
-              <circle className="lc-ring" cx="18" cy="18" r="15" fill="none" stroke="#e4ba58" strokeWidth="4" strokeLinecap="round" />
-            </svg>
-            <span>
-              {t("Your progress", "تقدّمك")}
-              <small>{t("Lesson by lesson", "درسًا بعد درس")}</small>
-            </span>
-          </div>
-        </div>
-        <div className="login-copy">
-          <span>UMA ACADEMY</span>
-          <div className="login-rotate">
-            <h2>{t("Learn Arabic. Read with confidence.", "تعلَّم العربية، واقرأ بثقة.")}</h2>
-            <h2>{t("Learn anywhere, any time.", "تعلّم في أي مكان، وفي أي وقت.")}</h2>
-            <h2>{t("The Qur'an's language, step by step.", "لغة القرآن، خطوة بخطوة.")}</h2>
-          </div>
-          <div className="login-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
+        <div className="login-band">
+          <h2>{t("Learn together. Grow in faith.", "نتعلم معًا، وننمو في الإيمان.")}</h2>
+          <p>
+            {t(
+              "Your classes, lessons and progress at UMA Academy, in one place.",
+              "حصصك ودروسك وتقدّمك في أكاديمية أمة، في مكان واحد.",
+            )}
+          </p>
+          <ul>
+            <li>
+              <CalendarDays /> {t("Class schedule", "جدول الحصص")}
+            </li>
+            <li>
+              <BookOpen /> {t("Interactive lessons", "دروس تفاعلية")}
+            </li>
+            <li>
+              <Award /> {t("Certificates", "الشهادات")}
+            </li>
+          </ul>
         </div>
       </aside>
     </main>

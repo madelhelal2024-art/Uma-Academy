@@ -45,7 +45,7 @@ export default function Reset() {
             }
           }}
         >
-          <img width="86" src="/v18/logo.png" alt="UMA Academy" />
+          <img src="/brand/mark-arch.webp" width={79} height={74} alt="UMA Academy" />
           <h1>Choose a new password</h1>
           <p lang="ar" dir="rtl">
             اختر كلمة مرور جديدة من 12 حرفًا على الأقل.

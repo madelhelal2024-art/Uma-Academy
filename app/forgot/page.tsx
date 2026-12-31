@@ -34,7 +34,7 @@ export default function Forgot() {
             }
           }}
         >
-          <img width="86" src="/v18/logo.png" alt="UMA Academy" />
+          <img src="/brand/mark-arch.webp" width={79} height={74} alt="UMA Academy" />
           <h1>Forgot your password?</h1>
           <p lang="ar" dir="rtl">
             نسيت كلمة المرور؟ اكتب بريدك وسنرسل لك رابطًا لتعيين كلمة جديدة.
