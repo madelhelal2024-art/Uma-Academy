@@ -36,7 +36,7 @@ export default async function Dashboard({
       open={open}
       lang={lang}
       initial={compactView(state, me, Object.keys(heavyKinds))}
-      preview={process.env.VERCEL_ENV !== "production"}
+      preview={process.env.ACADEMY_LIVE !== "1"}
     />
   );
 }

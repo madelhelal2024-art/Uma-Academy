@@ -264,7 +264,7 @@ export async function writeArticle(u: User, p: any): Promise<Article> {
   const length = Object.hasOwn(lengths, p.length) ? p.length : "standard";
   if (!aiReady()) {
     check(
-      process.env.VERCEL_ENV !== "production",
+      process.env.ACADEMY_LIVE !== "1",
       "The AI assistant is not set up yet.",
       503,
     );

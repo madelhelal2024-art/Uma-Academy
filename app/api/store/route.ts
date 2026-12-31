@@ -1,3 +1,4 @@
+import { clientIp } from "../../../lib/client-ip";
 import { NextRequest, after } from "next/server";
 import { randomBytes } from "node:crypto";
 import {
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
       "Request too large",
       413,
     );
-    const ip = req.headers.get("x-real-ip") || "local";
+    const ip = clientIp(req.headers);
     const p = await req.json();
     const site = (
       process.env.ACADEMY_SITE_URL || new URL(req.url).origin

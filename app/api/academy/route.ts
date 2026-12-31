@@ -1,3 +1,4 @@
+import { clientIp } from "../../../lib/client-ip";
 import { requestPages, type RequestKind } from "../../../lib/forms";
 import {
   load,
@@ -109,7 +110,7 @@ export async function POST(req: NextRequest) {
         (formPost || req.headers.get("x-academy") === "1"),
       "Origin denied",
     );
-    const ip = req.headers.get("x-real-ip") || "local";
+    const ip = clientIp(req.headers);
     let mime = req.headers.get("content-type") || "";
     check(
       Number(req.headers.get("content-length")) < 4100000,

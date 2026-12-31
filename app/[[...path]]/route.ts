@@ -81,7 +81,7 @@ export async function GET(
     slug = "bookstore" + slug.slice("library".length);
     libraryTab = slug === "bookstore" ? "books" : "";
   }
-  if (slug === "studio") return Response.redirect(new URL("/lms", req.url));
+  if (slug === "studio") return Response.redirect(siteOrigin(req.url) + "/lms");
   let state: State = { version: 0, rows: [], users: [] },
     member = false,
     user: User | undefined,
@@ -109,7 +109,7 @@ export async function GET(
   // Crawlers: everything public; never the platform, accounts or checkout.
   // Preview and local builds are closed to all of them.
   if (slug === "robots.txt") {
-    const live = process.env.VERCEL_ENV === "production";
+    const live = process.env.ACADEMY_LIVE === "1";
     return new Response(
       live
         ? [

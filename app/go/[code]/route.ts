@@ -1,3 +1,5 @@
+import { clientIp } from "../../../lib/client-ip";
+import { siteOrigin } from "../../../lib/seo";
 // A referral link: counts the click, remembers the code for 30 days, and
 // opens the linked course, or the course catalogue.
 import { NextRequest } from "next/server";
@@ -18,7 +20,7 @@ export async function GET(
     if (link) {
       if (link.course) target = "/courses/" + encodeURIComponent(link.course);
       // One click per visitor and link a minute; repeats still redirect.
-      const ip = req.headers.get("x-real-ip") || "local";
+      const ip = clientIp(req.headers);
       let counted = true;
       try {
         await limit("ref:" + ip + code, 1);
@@ -43,7 +45,7 @@ export async function GET(
           "; Path=/; Max-Age=" +
           30 * 86400 +
           "; SameSite=Lax; HttpOnly" +
-          (new URL(req.url).protocol === "https:" ? "; Secure" : ""),
+          (siteOrigin(req.url).startsWith("https:") ? "; Secure" : ""),
       );
       return out;
     }

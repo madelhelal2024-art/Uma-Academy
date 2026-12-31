@@ -1,3 +1,4 @@
+import { clientIp } from "../../../../lib/client-ip";
 import { explain } from "../../../../lib/quranExtra";
 import { limit } from "../../../../lib/server";
 
@@ -5,7 +6,7 @@ import { limit } from "../../../../lib/server";
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
   try {
-    await limit("mushaf:" + (req.headers.get("x-real-ip") || "local"), 300);
+    await limit("mushaf:" + clientIp(req.headers), 300);
     return Response.json(await explain(q.get("ref") || "", q.get("tafsir") || "", q.get("tr") || ""), {
       headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" },
     });

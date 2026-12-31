@@ -1,3 +1,4 @@
+import { clientIp } from "../../../lib/client-ip";
 import { NextRequest } from "next/server";
 import { load, limit, errorResponse } from "../../../lib/server";
 import { check } from "../../../lib/domain";
@@ -22,9 +23,7 @@ export async function POST(req: NextRequest) {
       "Request too large",
       413,
     );
-    const ip =
-      (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
-      "unknown";
+    const ip = clientIp(req.headers);
     await limit("assistant:" + ip, 8);
     await limit("assistant-hour:" + ip, 60, 3600000);
     const p = await req.json();

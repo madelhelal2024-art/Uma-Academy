@@ -14,3 +14,4 @@ __pycache__/
 public/board/quran/
 .test-board*
 .lighthouseci/
+dist/

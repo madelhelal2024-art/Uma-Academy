@@ -19,17 +19,29 @@ const cached = [
   })),
 ];
 
+// The real site, open to search engines: Vercel's production, or a package
+// made with --live (scripts/monsterasp/package.mjs). Fixed when building.
+const live = process.env.VERCEL_ENV === "production" || process.env.ACADEMY_LIVE === "1";
+// A package for our own server. Vercel adds the security headers of
+// vercel.json itself; there, Next.js sends the same ones.
+const server = process.env.ACADEMY_BUILD === "server";
+const security = server
+  ? JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8").replaceAll(" https://vercel.live", "")).headers
+  : [];
+
 export default {
-  env: { ASSET_V: version.digest("hex").slice(0, 10) },
+  ...(server ? { output: "standalone" } : {}),
+  env: { ASSET_V: version.digest("hex").slice(0, 10), ACADEMY_LIVE: live ? "1" : "" },
   poweredByHeader: false,
   devIndicators: false,
   experimental: { cpus: 2 },
   serverExternalPackages: ["@supabase/supabase-js"],
   // Only production may be indexed. Preview and local builds stay hidden.
   async headers() {
-    return process.env.VERCEL_ENV === "production"
-      ? cached
+    return live
+      ? [...security, ...cached]
       : [
+          ...security,
           ...cached,
           {
             source: "/(.*)",

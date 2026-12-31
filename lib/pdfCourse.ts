@@ -247,7 +247,7 @@ export async function pdfCourse(u: User, p: any, pdf: Buffer | undefined) {
   const b = pdfBrief(p);
   if (!aiReady()) {
     check(
-      process.env.VERCEL_ENV !== "production",
+      process.env.ACADEMY_LIVE !== "1",
       "The AI assistant is not set up yet.",
       503,
     );

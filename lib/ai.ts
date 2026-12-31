@@ -227,7 +227,7 @@ export async function courseAI(u: User, p: any) {
     sampleMode = false;
   if (!aiReady()) {
     check(
-      process.env.VERCEL_ENV !== "production",
+      process.env.ACADEMY_LIVE !== "1",
       "The AI assistant is not set up yet.",
       503,
     );

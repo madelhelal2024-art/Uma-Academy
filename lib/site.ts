@@ -999,7 +999,7 @@ export function render(
         "",
     );
   const noindex =
-    editing || page.noindex || process.env.VERCEL_ENV !== "production";
+    editing || page.noindex || process.env.ACADEMY_LIVE !== "1";
   const category = rtl ? page.arCategory || page.category : page.category;
   const byline = page.byline?.trim() || "UMA Academy";
   // Each language can have its own picture; Arabic falls back to the English one.

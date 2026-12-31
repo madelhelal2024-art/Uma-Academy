@@ -148,7 +148,7 @@ export async function generateQuestions(u: User, p: any) {
     .slice(0, 5);
   if (!aiReady()) {
     check(
-      process.env.VERCEL_ENV !== "production",
+      process.env.ACADEMY_LIVE !== "1",
       "The AI assistant is not set up yet.",
       503,
     );
