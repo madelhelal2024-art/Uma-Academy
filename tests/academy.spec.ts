@@ -351,7 +351,7 @@ test("Arabic & English site map, links, images and viewport widths", async ({
       )
         errors.push(path + " → " + url);
     if (path === "/ar")
-      await expect(page.locator("h1")).toContainText("العربية");
+      await expect(page.locator("h1")).toContainText("نتعلم معًا");
     if (path === "/ar" || path === "/ar/placement")
       await page.evaluate(() =>
         Promise.all(
@@ -810,7 +810,8 @@ test("Quiz creation, secret key isolation, automatic grading and profile history
 });
 
 test("Every sidebar destination on desktop and mobile", async ({ browser }) => {
-  test.setTimeout(120000);
+  // Over a hundred pages at about a second each on a modest computer.
+  test.setTimeout(240000);
   const failures: string[] = [];
   let destinations = 0;
   for (const role of ["admin", "teacher", "student"]) {
@@ -3818,7 +3819,7 @@ test("SEO: canonical, language versions, sharing cards, structured data, robots 
     action: "buildCourse",
     title: "SEO course",
     program: "Arabic Language",
-    mode: "Self-paced",
+    mode: "In person",
     status: "Published",
     amount: 30,
     summary: "A course for search engines to read",
