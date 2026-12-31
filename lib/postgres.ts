@@ -79,16 +79,35 @@ export function postgresGateway(run: Run) {
   };
 }
 
+// How to reach the server: an address (postgres://…), or the connection
+// string a hosting panel shows (Server=…;Port=…;Database=…;User Id=…;Password=…).
+export function connection(text: string) {
+  const v = text.trim();
+  if (/^postgres(ql)?:\/\//i.test(v)) return { connectionString: v };
+  const part: Record<string, string> = {};
+  for (const m of v.matchAll(/\s*([^=;]+?)\s*=\s*(?:"((?:[^"]|"")*)"|'((?:[^']|'')*)'|([^;]*))\s*(?:;|$)/g))
+    part[m[1].toLowerCase().replace(/\s/g, "")] = m[2]?.replaceAll('""', '"') ?? m[3]?.replaceAll("''", "'") ?? m[4].trim();
+  const host = part.server || part.host, user = part.userid || part.username || part.user || part.uid, mode = (part.sslmode || "").toLowerCase();
+  if (!host || !user || !part.password || !part.database) throw Error("DATABASE_URL is not a PostgreSQL address or connection string");
+  return {
+    host, user, password: part.password, database: part.database, port: Number(part.port) || 5432,
+    // "Require" and above are checked against the server's public certificate.
+    ssl: ["require", "verifyca", "verify-ca", "verifyfull", "verify-full"].includes(mode),
+  };
+}
+
 let own: ReturnType<typeof postgresGateway> | undefined;
 export async function postgres(action: string, payload?: unknown) {
   if (!own) {
     const { Pool } = await import("pg");
     const pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      ...connection(process.env.DATABASE_URL!),
       max: Number(process.env.DATABASE_POOL) || 4,
       connectionTimeoutMillis: 10000,
       idleTimeoutMillis: 30000,
-      statement_timeout: 20000,
+      // Timed here: a pooler (PgBouncer) in front of the database refuses
+      // connections that set statement_timeout themselves.
+      query_timeout: 20000,
     });
     // A connection the server closed while idle; the next query opens another.
     pool.on("error", (e: any) => console.error("[database]", e?.code || e?.name));

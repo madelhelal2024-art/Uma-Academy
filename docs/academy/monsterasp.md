@@ -1,5 +1,7 @@
 # Hosting on MonsterASP.NET
 
+Arabic, step by step: [monsterasp-ar.md](monsterasp-ar.md).
+
 The website and the learning platform run there as one Node.js server behind IIS. Records and sign-in use MonsterASP's own PostgreSQL database; uploaded files are kept in the site's `data/files` folder. No Supabase project is needed.
 
 ## Plan
@@ -19,7 +21,7 @@ It writes `dist/uma-monsterasp.zip`. It holds no passwords or keys.
 
 ## First time
 1. Control panel → Websites → create the site.
-2. Databases → create a PostgreSQL database, and copy its host, port, name, user and password. The site makes its own tables the first time it opens.
+2. Databases → Add database → PostgreSQL 18. On its Overview page, under Local access, choose Show with password and copy the connection string. The site makes its own tables the first time it opens.
 3. Scripting → Environment variables: add the settings below, then Restart application.
 4. Files → Upload file → the ZIP → Unzip into `/wwwroot`, with "Overwrite existing files" and "Restart application pool" ticked. `web.config` and `server.js` must be directly in `/wwwroot`.
 5. Delete the ZIP from the server.
@@ -28,13 +30,15 @@ It writes `dist/uma-monsterasp.zip`. It holds no passwords or keys.
 | Setting | Value |
 |---|---|
 | `ACADEMY_SITE_URL` | The site's address, e.g. `https://example.com`, no slash at the end |
-| `DATABASE_URL` | `postgres://USER:PASSWORD@HOST:PORT/DATABASE`. Write special characters in the password as `%` codes (`@` is `%40`) |
+| `DATABASE_URL` | The connection string as the panel shows it (`Server=…;Port=…;…`), or `postgres://USER:PASSWORD@HOST:PORT/DATABASE` |
 | `ACADEMY_FIRST_ADMIN` | The first administrator's email (first time only) |
 | `ACADEMY_FIRST_PASSWORD` | A strong first password (first time only) |
-| `ACADEMY_SESSION_SECRET` | From `node scripts/new-keys.mjs` or any random text over 40 characters |
-| `INTEGRATIONS_KEY` | From `node scripts/new-keys.mjs`; protects the keys saved on the Integrations page |
+| `ACADEMY_SESSION_SECRET` | From `node scripts/monsterasp/settings.mjs https://SITE EMAIL`, which prints every setting |
+| `INTEGRATIONS_KEY` | From the same command; protects the keys saved on the Integrations page |
 
 Optional: `DATABASE_POOL` (connections, 4 if empty), and `ACADEMY_FILES_DIR` (another folder for the uploads).
+
+Every connection there passes through a pooler (PgBouncer, transaction mode): no session settings, advisory locks or LISTEN in `lib/postgres.ts`.
 
 Never set `ACADEMY_LOCAL` there: it turns on the test accounts.
 

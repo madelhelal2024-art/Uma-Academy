@@ -121,3 +121,11 @@ test("files stay whole, are never replaced, and are sent in parts", async () => 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("the database's address, or the connection string a hosting panel shows", async () => {
+  const { connection } = await import("../lib/postgres.ts");
+  assert.deepEqual(connection(" postgres://a:b@h:5432/d "), { connectionString: "postgres://a:b@h:5432/d" });
+  assert.deepEqual(connection("Server=db1.example.net;Port=5432;Database=db1;User Id=db1;Password=a=b@c%;"), { host: "db1.example.net", port: 5432, database: "db1", user: "db1", password: "a=b@c%", ssl: false });
+  assert.deepEqual(connection('Host=h; Database=d; Username=u; Password="x;""y"; Ssl Mode=Require'), { host: "h", port: 5432, database: "d", user: "u", password: 'x;"y', ssl: true });
+  for (const bad of ["", "h", "Server=h;Database=d;User Id=u"]) assert.throws(() => connection(bad), /DATABASE_URL/);
+});
