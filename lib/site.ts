@@ -1293,7 +1293,7 @@ export function themeDefault(html: string, st?: SiteSettings) {
   );
 }
 // The page visitors see while the site is under maintenance.
-export function maintenancePage(st: SiteSettings, lang: Locale) {
+export function maintenancePage(st: SiteSettings, lang: Locale, fallback = "") {
   const ar = lang === "ar";
   const text = (ar ? st.arMaintenanceText : st.maintenanceText) || (ar ? "نعمل على تحسين الموقع وسنعود قريبًا." : "We are improving the website and will be back soon.");
   return (
@@ -1303,7 +1303,7 @@ export function maintenancePage(st: SiteSettings, lang: Locale) {
     '</title><link rel="stylesheet" href="/v18/site.css"><link rel="stylesheet" href="/website.css"></head><body><main class="maintenance"><img src="/v18/logo.png" alt="' +
     (ar ? "أكاديمية أمة" : "UMA Academy") +
     '" width="226" height="50"/><h1>' + (ar ? "الموقع تحت الصيانة" : "Under maintenance") + "</h1><p>" + esc(text) + "</p>" +
-    (st.whatsapp ? '<a class="btn" href="https://wa.me/' + esc(st.whatsapp) + '">' + (ar ? "تواصل معنا على واتساب" : "Message us on WhatsApp") + "</a>" : "") +
+    (st.whatsapp || fallback ? '<a class="btn" href="https://wa.me/' + esc(st.whatsapp || fallback) + '">' + (ar ? "تواصل معنا على واتساب" : "Message us on WhatsApp") + "</a>" : "") +
     '<p><a href="/login">' + (ar ? "دخول المنصة" : "Platform sign-in") + "</a></p></main></body></html>"
   );
 }

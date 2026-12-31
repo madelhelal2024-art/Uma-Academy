@@ -7,8 +7,8 @@ import { askJSON, aiReady } from "./llm.ts";
 import { published, type Locale } from "./site.ts";
 import { storedAnswer } from "./assistantKB.ts";
 
-// Empty until the academy confirms its number; Site Settings carries the live one.
-export const WHATSAPP = "";
+// The academy's number. One saved in the website's settings replaces it.
+export const WHATSAPP = "201061350115";
 const pages = [
   "home",
   "about",

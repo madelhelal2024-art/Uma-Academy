@@ -3528,8 +3528,7 @@ test("Website help button: WhatsApp or the assistant", async ({ page }) => {
   await expect(dial).toBeVisible();
   await expect(dial.locator(".help-wa")).toHaveAttribute(
     "href",
-    // Without the academy's WhatsApp number the button opens the contact page.
-    "/ar/contact",
+    /^https:\/\/wa\.me\/201061350115\?text=/,
   );
   await dial.locator(".help-ai").click();
   const panel = page.locator("#help-panel");
@@ -3547,12 +3546,12 @@ test("Website help button: WhatsApp or the assistant", async ({ page }) => {
       .last()
       .locator('a[href="/ar/pricing"]'),
   ).toBeVisible();
-  // A question outside it: without an AI key, the contact page is offered.
+  // A question outside it: without an AI key, WhatsApp is offered.
   await panel.getByLabel("اكتب سؤالك…").fill("ما رأيك في الطقس اليوم في لندن");
   await panel.getByRole("button", { name: "إرسال" }).click();
   await expect(panel.locator(".help-continue").last()).toHaveAttribute(
     "href",
-    "/ar/contact",
+    /^https:\/\/wa\.me\/201061350115\?text=/,
   );
   await page.screenshot({ path: "test-results/help-widget.png" });
   await page.keyboard.press("Escape");
@@ -4542,9 +4541,9 @@ test("The approved design: every page in both languages, its programs, admission
   await page.goto("/faq");
   await expect(page.locator(".um-answer")).toHaveCount(5);
   expect(await page.content()).toContain('"@type":"FAQPage"');
-  // Without the academy's number the WhatsApp button opens the inquiry form.
+  // The WhatsApp button opens a chat with the academy.
   await page.goto("/ar/contact");
-  await expect(page.locator(".um-wa")).toHaveAttribute("href", "/ar/contact#inquiry");
+  await expect(page.locator(".um-wa")).toHaveAttribute("href", "https://wa.me/201061350115");
   // The detailed program pages stay.
   await page.goto("/ar/quran");
   await expect(page.locator(".ala-stage")).toHaveCount(5);

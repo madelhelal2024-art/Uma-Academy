@@ -19,6 +19,7 @@ import {
   maintenancePage,
   analyticsTags,
 } from "../../lib/site";
+import { WHATSAPP } from "../../lib/assistant";
 import { secret } from "../../lib/secrets";
 import { load, identify, stopwatch } from "../../lib/server";
 import { xpayReady } from "../../lib/xpay";
@@ -101,7 +102,7 @@ export async function GET(
   // Under maintenance, visitors see a short notice; the administration
   // still sees the whole site.
   if (settings?.maintenance && user?.role !== "admin" && !["robots.txt", "sitemap.xml", "llms.txt"].includes(slug))
-    return new Response(maintenancePage(settings, lang), {
+    return new Response(maintenancePage(settings, lang, WHATSAPP), {
       status: 503,
       headers: { "Content-Type": "text/html; charset=utf-8", "Retry-After": "3600", "Cache-Control": "no-store" },
     });
@@ -559,12 +560,10 @@ export async function GET(
       .replace("</head>", (_m: string, _at: number, whole: string) => seo(page!, whole) + brandStyle(state, lang) + settingsStyle(settings) + analyticsTags({ ga: secret("GA_ID"), pixel: secret("PIXEL_ID"), adsense: secret("ADSENSE_ID") }, nonce) + "</head>")
       // The footer's social links and the help button's WhatsApp number.
       .replace('<div class="copyright">', () => socialRow(settings, lang) + '<div class="copyright">')
-      // The contact page's WhatsApp button opens the inquiry form until the
-      // academy's number is saved in the website's settings.
-      .replace(/(<a class="btn um-gold um-wa" href=")[^"]*"/g, (all, a) =>
-        settings?.whatsapp ? a + "https://wa.me/" + esc(settings.whatsapp) + '" target="_blank" rel="noopener"' : all,
+      .replace(/(<a class="btn um-gold um-wa" href=")[^"]*"/g, (_all, a) =>
+        a + "https://wa.me/" + esc(settings?.whatsapp || WHATSAPP) + '" target="_blank" rel="noopener"',
       )
-      .replace(/<body\b/, () => '<body data-wa="' + (settings?.whatsapp || "") + '"')
+      .replace(/<body\b/, () => '<body data-wa="' + esc(settings?.whatsapp || WHATSAPP) + '"')
       // The offer popup (?promo=1 shows it at once to an administrator).
       // (Before the page's scripts, which look for it when they run.)
       .replace("</main>", () => "</main>" + (reading ? "" : promoPopup(state, lang, slug, !!user, url.searchParams.get("promo") === "1" && user?.role === "admin")))
