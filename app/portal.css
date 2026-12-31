@@ -6169,3 +6169,24 @@ h1, h2, h3 { color: #05301d; }
 /* The password pages keep their short message at the foot of the photo. */
 .login aside > div:not(.login-photo, .login-band) { align-self: end; width: 100%; padding: 30px 44px 34px; background: #0b4a2e; }
 .login aside:not(:has(.login-photo)) { background: #0b4a2e url(/uma/life-hero.webp) 50% 0 / auto 100%; }
+/* Class reports, results, and the timetable */
+.skill-marks { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.skill-list { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; min-width: 200px; }
+.skill-list li { display: grid; grid-template-columns: 1fr 80px auto; gap: 8px; align-items: center; font-size: 13px; }
+.skill-list meter { width: 100%; }
+.marks-line { margin: 0; max-width: 560px; }
+.marks-line .spark { height: auto; }
+.marks-line .grid { stroke: #e2e4e8; stroke-width: 1; }
+.marks-line .dot { fill: var(--accent); }
+.marks-line text[text-anchor="end"] { text-anchor: end; }
+.marks-line text[text-anchor="start"] { text-anchor: start; }
+.timetable th[scope="row"] { white-space: nowrap; }
+.timetable td { vertical-align: top; min-width: 150px; }
+.timetable .slot { display: grid; gap: 2px; width: 100%; height: auto; padding: 9px 11px; text-align: start; justify-items: start; justify-content: start; background: #edf2de; color: #22312b; border: 1px solid #d3ddb9; border-radius: 10px; white-space: normal; }
+.timetable .slot + .slot { margin-top: 6px; }
+.timetable button.slot:hover, .timetable .slot.on { border-color: #104d3a; }
+.timetable .slot small { color: #4b5548; }
+.results-page .name-cell { display: block; min-width: 130px; }
+.results-page td bdi { white-space: nowrap; }
+.account-form fieldset > legend { font-weight: 700; padding: 0 0 8px; }
+.results-page td input[type="number"] { width: 90px; }

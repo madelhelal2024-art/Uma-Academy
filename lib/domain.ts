@@ -17,6 +17,9 @@ import {
   type KeyEntry,
   type Question,
 } from "./assessment.ts";
+import { resultActions, resultRows, resultsOperate } from "./results.ts";
+import { supervisionActions, supervisionOperate } from "./supervision.ts";
+import { classChange } from "./timetable.ts";
 export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
@@ -27,6 +30,22 @@ import { followActions, followOperate, followRows, learnerNotes } from "./follow
 import { accountActions, accountantView, accountsOperate, contractFor, learnerFees, type PaidPart, type PayLine, type SkippedClass } from "./accounts.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
 export type Row = {
+  // A class report (see lib/followup.ts): a mark for each skill, the pages
+  // and new words, behaviour in class, the homework's parts, and the changes
+  // made after it closed.
+  skills?: Record<string, number>;
+  studied?: string;
+  vocab?: string;
+  manner?: string;
+  tasks?: Record<string, string>;
+  edits?: { by: string; at: string; reason: string }[];
+  unlocked?: string;
+  // A monthly result's certificate (see lib/results.ts): its number, and
+  // when it was emailed.
+  number?: string;
+  sentAt?: string;
+  // The usual teacher of a class someone else covers (see lib/timetable.ts).
+  regular?: string;
   id: string;
   kind: string;
   title: string;
@@ -424,7 +443,7 @@ function active(s: State, u: User, c?: string) {
   return (
     !!course &&
     (u.role === "teacher"
-      ? course.teacher === u.id || !!course.team?.includes(u.id)
+      ? course.teacher === u.id || !!course.team?.includes(u.id) || covers(s, u.id, c)
       : s.rows.some(
           (r) =>
             r.kind === "enrollment" &&
@@ -434,6 +453,16 @@ function active(s: State, u: User, c?: string) {
         ))
   );
 }
+// A substitute reaches the course's learners from three days before the class
+// they cover until two days after it.
+export const covers = (s: State, teacher: string, course?: string) => {
+  const now = Date.now();
+  return s.rows.some(
+    (r) =>
+      r.kind === "session" && r.course === course && r.teacher === teacher && !!r.regular && r.status !== "Cancelled" &&
+      Date.parse(r.start!) < now + 3 * 864e5 && Date.parse(r.end!) > now - 2 * 864e5,
+  );
+};
 export function enrolled(s: State, c?: string, id?: string) {
   return s.rows.some(
     (r) =>
@@ -1146,7 +1175,7 @@ function officeView(s: State, u: User) {
       rows.push({ id, kind, title, status, created, updated, author, ref, phone });
     }
   }
-  for (const r of [...officeFiles(s, u), ...followRows(s, u)]) {
+  for (const r of [...officeFiles(s, u), ...followRows(s, u), ...resultRows(s, u)]) {
     rows.push(r);
     for (const id of [r.author, r.student, r.teacher]) if (id) people.add(id);
   }
@@ -1430,8 +1459,8 @@ export function view(s: State, u: User) {
     )
     .map(withoutSealed)
     .concat(
-      student ? [...learnerFees(s.rows, u.id), ...learnerFile(s, u.id), ...learnerNotes(s, u.id)]
-      : teacher ? [...followRows(s, u), ...safetyFor(s, peers)]
+      student ? [...learnerFees(s.rows, u.id), ...learnerFile(s, u.id), ...learnerNotes(s, u.id), ...resultRows(s, u)]
+      : teacher ? [...followRows(s, u), ...resultRows(s, u), ...safetyFor(s, peers)]
       : [],
     );
   // People who wrote in a course's discussions or reviews are named there.
@@ -1674,6 +1703,9 @@ export function operate(s: State, u: User, p: any): void {
   if (admissionActions.includes(p?.action)) return admissionOperate(s, u, p);
   if (receptionActions.includes(p?.action)) return receptionOperate(s, u, p);
   if (followActions.includes(p?.action)) return followOperate(s, u, p);
+  if (resultActions.includes(p?.action)) return resultsOperate(s, u, p);
+  if (supervisionActions.includes(p?.action)) return supervisionOperate(s, u, p);
+  if (p?.action === "classChange") return classChange(s, u, p);
   // Parents follow their children's learning and change nothing, except
   // their part in the community and reading their own notices.
   check(u.role !== "parent" || ["feedPost", "feedLike", "feedComment", "feedUncomment", "feedRemove", "read"].includes(p?.action));
@@ -4479,7 +4511,7 @@ function moveSessions(s: State, c: Row, teacher: string) {
     r.teacher = teacher;
   }
 }
-function overlap(a: Row, b: Row) {
+export function overlap(a: Row, b: Row) {
   return a.start! < b.end! && a.end! > b.start!;
 }
 function studentConflict(s: State, event: Row, id: string) {
@@ -4496,7 +4528,7 @@ function studentConflict(s: State, event: Row, id: string) {
     409,
   );
 }
-function conflicts(s: State, event: Row, except?: string) {
+export function conflicts(s: State, event: Row, except?: string) {
   check(event.end! > event.start!, "End must follow start", 400);
   check(
     !s.rows.some(

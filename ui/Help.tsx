@@ -399,6 +399,50 @@ const sections: Section[] = [
         ],
       },
       {
+        roles: ["admin", "teacher", "head"],
+        en: [
+          "The class report",
+          "In Learner follow-up, choose Write a class report, then the group and the learner. Marks for the skills make the average by themselves. After saving, the next learner opens with the same lesson and homework. The report closes for changes at 4 pm, or two hours after writing; the head of department or the administration opens it for a day.",
+        ],
+        ar: [
+          "تقرير الحصة",
+          "من «المتابعة الأكاديمية والسلوكية» اختر «كتابة تقرير حصة» ثم المجموعة والطالب. درجات المهارات تحسب المتوسط تلقائيًا. وبعد الحفظ يفتح الطالب التالي بنفس الدرس والواجب. يُغلق التعديل الساعة 4 عصرًا أو بعد ساعتين من الكتابة، ويمكن لرئيسة القسم أو الإدارة فتحه لمدة يوم.",
+        ],
+      },
+      {
+        roles: ["admin", "head"],
+        en: [
+          "Follow the teachers",
+          "Teachers' follow-up shows each class of the day: whether the teacher came, took the attendance and wrote the reports, with a button to remind them. It also shows each teacher's work over a week or a month, and the learners who need support.",
+        ],
+        ar: [
+          "متابعة المعلمين",
+          "«متابعة المعلمين» تعرض كل حصة في اليوم: هل حضر المعلم، وهل سجّل الحضور، وهل كتب التقارير، مع زر للتذكير. وتعرض أداء كل معلم خلال أسبوع أو شهر، والطلاب الذين يحتاجون دعمًا.",
+        ],
+      },
+      {
+        roles: ["admin", "teacher", "head"],
+        en: [
+          "Results and certificates",
+          "The teacher enters the group's marks for the month. The head of department or the administration approves them; each pass issues a numbered certificate, and the learner and parents are told at once. When email is set up, the certificate is also emailed. Keep the page open until the sending ends; the rest can be sent later from the same page.",
+        ],
+        ar: [
+          "النتائج والشهادات",
+          "يُدخل المعلم درجات المجموعة للشهر، ثم تعتمدها رئيسة القسم أو الإدارة. كل ناجح تصدر له شهادة برقم، ويصل الإشعار للطالب وولي الأمر فورًا. وإذا كانت خدمة البريد مضبوطة تُرسل الشهادة بالبريد أيضًا. اترك الصفحة مفتوحة حتى ينتهي الإرسال، ويمكن إرسال الباقي لاحقًا من الصفحة نفسها.",
+        ],
+      },
+      {
+        roles: ["admin", "head"],
+        en: [
+          "Change a class",
+          "In Timetable, choose the day and the class, then another teacher, classroom or time: for this class only, or for it and the later ones. A teacher or classroom that is busy then is marked. Everyone concerned is told.",
+        ],
+        ar: [
+          "تغيير حصة",
+          "من «جدول القاعات» اختر اليوم والحصة ثم غيّر المعلم أو القاعة أو الموعد: لهذه الحصة فقط، أو لها ولما بعدها. ويظهر بجوار المعلم أو القاعة إن كان مشغولًا وقتها. ويصل الإشعار لكل من يخصه الأمر.",
+        ],
+      },
+      {
         roles: ["admin", "head"],
         en: [
           "Approve a learner's level",

@@ -282,6 +282,33 @@ export function storeReceipt(
 }
 
 // A teacher's approved monthly pay statement, with the PDF attached.
+export function certificateMail(
+  to: string,
+  name: string,
+  learner: string,
+  c: { level: [string, string]; program: [string, string]; score: number; number: string },
+  pdf: string,
+  url: string,
+): Mail {
+  const ar = [
+      `مرحبًا ${esc(name)}،`,
+      `يسرّ أكاديمية أمة تهنئة ${esc(learner)} باجتياز ${esc(c.level[0])} في برنامج «${esc(c.program[0])}» بنسبة ${c.score}%.`,
+      `الشهادة مرفقة بهذه الرسالة، ورقمها ${esc(c.number)}. وتجدونها أيضًا في صفحة الشهادات على المنصة.`,
+    ],
+    en = [
+      `Hello ${esc(name)},`,
+      `UMA Academy congratulates ${esc(learner)} on passing ${esc(c.level[1])} of ${esc(c.program[1])} with ${c.score}%.`,
+      `The certificate is attached; its number is ${esc(c.number)}. It is also on the Certificates page of the platform.`,
+    ];
+  return {
+    to,
+    subject: "شهادة اجتياز مستوى · Level certificate",
+    html: layout(ar, en, { url, ar: "فتح المنصة", en: "Open the platform" }),
+    text: plain(ar, en, url),
+    attachments: [{ filename: c.number + ".pdf", content: pdf }],
+  };
+}
+
 export function payslipMail(
   to: string,
   name: string,

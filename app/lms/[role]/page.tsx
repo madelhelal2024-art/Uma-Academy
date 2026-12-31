@@ -1,3 +1,4 @@
+import { mailConfigured } from "../../../lib/mail";
 import { redirect } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import { load, identify, personal } from "../../../lib/server";
@@ -35,7 +36,7 @@ export default async function Dashboard({
     <Portal
       open={open}
       lang={lang}
-      initial={compactView(state, me, Object.keys(heavyKinds))}
+      initial={{ ...compactView(state, me, Object.keys(heavyKinds)), mail: mailConfigured() }}
       preview={process.env.ACADEMY_LIVE !== "1"}
     />
   );

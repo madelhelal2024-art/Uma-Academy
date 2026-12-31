@@ -24,6 +24,7 @@ import {
   sendMail,
   mailConfigured,
   payslipMail,
+  certificateMail,
   receiptMail,
   resetMail,
   welcomeMail,
@@ -59,6 +60,8 @@ import {
 } from "../../../lib/domain";
 import { SECRET_NAMES, PUBLIC_NAMES, canStoreSecrets, fromPage, seal, secret } from "../../../lib/secrets";
 import { billSubscriptions } from "../../../lib/accounts";
+import { familyOf, isLevelCertificate, mayApprove } from "../../../lib/results";
+import { arabic } from "../../../lib/arabic";
 import { reports } from "../../../lib/reports";
 import { NextRequest, after } from "next/server";
 export const dynamic = "force-dynamic";
@@ -84,7 +87,7 @@ export async function GET(req: NextRequest) {
     const { state } = snapshot;
     await personal(snapshot, u);
     clock.mark("personal");
-    const body = compactView(state, u, skips(req));
+    const body = { ...compactView(state, u, skips(req)), mail: mailConfigured() };
     clock.mark("view");
     // The day this account last opened the platform (once a day; a failed
     // save is only a missed mark).
@@ -306,6 +309,40 @@ export async function POST(req: NextRequest) {
         },
         { headers: { "Cache-Control": "private, no-store" } },
       );
+    }
+    // A level certificate by email, with the PDF the approver's browser drew:
+    // to the learner and each parent, apart, so no address is shown to another.
+    if (p.action === "certificateSend") {
+      const find = (x: typeof s) => x.rows.find((r) => r.id === p.id && isLevelCertificate(r) && r.status === "Issued");
+      const c = find(s);
+      check(c, "Record not found", 404);
+      check(mayApprove(s, u, c.program), "Access denied", 403);
+      check(mailConfigured(), "Email is not set up yet", 409);
+      check(typeof p.pdf === "string" && p.pdf.length < 4_000_000 && p.pdf.startsWith("JVBERi0") && /^[A-Za-z0-9+/=]+$/.test(p.pdf), "The certificate file is not valid", 400);
+      await limit("certificates:" + u.id, 600, 3600000);
+      const learner = s.users.find((x) => x.id === c.student)?.name || c.title;
+      const people = [c.student!, ...familyOf(s, c.student!)].map((id) => s.users.find((x) => x.id === id && x.enabled)).filter((x) => !!x);
+      let sent = 0;
+      for (const [i, x] of people.entries()) {
+        // The email service takes two messages a second.
+        if (i) await new Promise((ok) => setTimeout(ok, 550));
+        if (await sendMail(certificateMail(x.email, x.name, learner, { level: [arabic(c.level!), c.level!], program: [arabic(c.program!), c.program!], score: c.score!, number: c.number! }, p.pdf, site + "/lms"))) sent++;
+      }
+      check(sent, "The email service refused the message", 502);
+      for (let attempt = 1; ; attempt++) {
+        const row = find(snapshot.state);
+        if (!row) break;
+        row.sentAt = row.updated = new Date().toISOString();
+        try {
+          await save(snapshot);
+          break;
+        } catch (e) {
+          if (!(e instanceof Failure) || e.status !== 409 || attempt === 8) throw e;
+          await new Promise((ok) => setTimeout(ok, Math.random() * 60 * attempt));
+          snapshot = await load();
+        }
+      }
+      return Response.json({ ...compactView(snapshot.state, u, skips(req)), mail: true });
     }
     if (p.action === "testIntegration") {
       check(u.role === "admin", "Access denied", 403);
@@ -765,6 +802,7 @@ export async function POST(req: NextRequest) {
       return Response.json(boardRecord(s, u, str(p.student, 64)));
     return Response.json({
       ...compactView(s, u, skips(req)),
+      mail: mailConfigured(),
       fileId,
       uploadUrl,
       uploadType,

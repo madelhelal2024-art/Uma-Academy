@@ -165,12 +165,17 @@ const filePages: Record<string, { roles: Role[]; Page: any }> = {
   "Data change requests": { roles: ["admin", "secretary"], Page: later(() => admission().then((m) => m.DataRequests)) },
   "Level approvals": { roles: ["admin", "head"], Page: later(() => admission().then((m) => m.LevelApprovals)) },
   "Learner follow-up": { roles: ["admin", "teacher", "secretary", "head", "parent"], Page: later(() => import("./Followup").then((m) => m.default)) },
+  "Results and certificates": { roles: ["admin", "teacher", "head"], Page: later(() => import("./Results").then((m) => m.default)) },
+  "My results": { roles: ["student", "parent"], Page: later(() => import("./Results").then((m) => m.FamilyResults)) },
+  "Teachers' follow-up": { roles: ["admin", "head"], Page: later(() => import("./Supervision").then((m) => m.default)) },
+  Timetable: { roles: ["admin", "head", "secretary", "teacher"], Page: later(() => import("./Timetable").then((m) => m.default)) },
   "My follow-up": { roles: ["student"], Page: later(() => import("./Followup").then((m) => m.default)) },
   "Monthly attendance": { roles: ["admin", "teacher", "secretary", "head"], Page: later(() => import("./Sheet").then((m) => m.default)) },
   Inquiries: { roles: ["admin", "secretary"], Page: later(() => import("./Reception").then((m) => m.Inquiries)) },
   "Book reservations": { roles: ["admin", "secretary", "accountant"], Page: later(() => import("./Reception").then((m) => m.BookOrders)) },
   "Learner file": { roles: ["student", "parent"], Page: later(() => admission().then((m) => m.MyFile)) },
 };
+const CertificateButton = later(() => import("./Results").then((m) => m.CertificateButton));
 const accountPages: Record<string, any> = {
   "Student fees": later(() => accounts().then((m) => m.StudentFees)),
   Invoices: later(() => accounts().then((m) => m.Invoices)),
@@ -207,6 +212,8 @@ type Data = {
   blocked: string[];
   // Groups of large records not loaded yet (administrators).
   skipped?: string[];
+  // Whether the academy can send emails.
+  mail?: boolean;
 };
 type Section = [string, any, string[]];
 // Where a notice leads: the page it is about, from its kind of title (so
@@ -230,7 +237,10 @@ const NOTICE_PAGES: [RegExp, string[], string][] = [
   [/^Pay statement/i, ["Earnings"], "Open your earnings"],
   [/^Teacher invoice/i, ["Payout requests"], "Open the teacher invoices"],
   [/^(Course assigned|You were added to a course|New learner)\b/i, ["Courses", "My courses", "Groups", "Enrollments"], "Open the course"],
-  [/^Certificate/i, ["Certificates"], "Open your certificates"],
+  [/^Reports missing/i, ["Learner follow-up"], "Open the follow-up"],
+  [/^Report opened/i, ["Learner follow-up"], "Open the follow-up"],
+  [/^Class change/i, ["Timetable", "Class schedule"], "Open the class schedule"],
+  [/^(Certificate|Monthly result)/i, ["My results", "Certificates"], "Open your certificates"],
   [/community|on your post|on a post/i, ["Community feed"], "Open the community"],
   [/^Payment confirmed/i, ["Payments"], "Open your payments"],
   [/^Feedback/i, ["Evaluations"], "Open the evaluation"],
@@ -252,12 +262,12 @@ const nav: Record<Role, Section[]> = {
   // The secretariat registers learners and follows classes and attendance.
   secretary: [
     ["Student registration", UserPlus, ["Inquiries", "Register a student", "Learner files", "Data change requests", "Enrollments", "Guardian links"]],
-    ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms today", "Class schedule", "Book reservations"]],
+    ["Daily follow-up", ClipboardCheck, ["Classes and attendance", "Timetable", "Monthly attendance", "Learner follow-up", "Classrooms today", "Class schedule", "Book reservations"]],
     officeTail,
   ],
   // A head of department follows the teachers of their department.
   head: [
-    ["My department", Building2, ["Level approvals", "Department teachers", "Classes and attendance", "Monthly attendance", "Learner follow-up", "Class visits", "Class schedule"]],
+    ["My department", Building2, ["Teachers' follow-up", "Department teachers", "Class visits", "Timetable", "Classes and attendance", "Monthly attendance", "Learner follow-up", "Results and certificates", "Level approvals", "Class schedule"]],
     officeTail,
   ],
   // The accountant: learners' fees and teachers' pay by contract.
@@ -271,7 +281,7 @@ const nav: Record<Role, Section[]> = {
     [
       "Supervision",
       ClipboardCheck,
-      ["Classes and attendance", "Monthly attendance", "Learner follow-up", "Classrooms", "Inquiries", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
+      ["Teachers' follow-up", "Timetable", "Classes and attendance", "Monthly attendance", "Learner follow-up", "Results and certificates", "Classrooms", "Inquiries", "Register a student", "Learner files", "Level approvals", "Data change requests", "Secretariat work", "Departments"],
     ],
     [
       "People Management",
@@ -370,7 +380,7 @@ const nav: Record<Role, Section[]> = {
     [
       "My classes",
       CalendarDays,
-      ["Class schedule", "Session statistics", "Attendance", "Monthly attendance", "Learner follow-up"],
+      ["Timetable", "Class schedule", "Session statistics", "Attendance", "Monthly attendance", "Learner follow-up", "Results and certificates"],
     ],
     ["File storage", FolderOpen, ["My files"]],
     ["My earnings", Wallet, ["Earnings"]],
@@ -425,6 +435,7 @@ const nav: Record<Role, Section[]> = {
         "Attendance",
         "Learner file",
         "My follow-up",
+        "My results",
         "Resources",
         "Certificates",
       ],
@@ -471,6 +482,7 @@ const nav: Record<Role, Section[]> = {
         "Children",
         "Learner file",
         "Learner follow-up",
+        "My results",
         "Class schedule",
         "Attendance",
         "Assignments",
@@ -1665,7 +1677,7 @@ export default function Portal({
     "attendance",
     rows,
     admin,
-    ["Session statistics", "Attendance", "Class file", "Classes and attendance", "Monthly attendance", "Secretariat work"].includes(page),
+    ["Session statistics", "Attendance", "Class file", "Classes and attendance", "Monthly attendance", "Secretariat work", "Teachers' follow-up"].includes(page),
   );
   const canAdd =
     !parent &&
@@ -2280,7 +2292,7 @@ export default function Portal({
             </>
           )}
           {r.kind === "certificate" && (
-            <button onClick={() => window.print()}>
+            r.number ? r.status === "Issued" && <CertificateButton c={r} name={name(r.student)} /> : <button onClick={() => window.print()}>
               {tx("Print certificate")}
             </button>
           )}
@@ -3386,7 +3398,7 @@ export default function Portal({
                 me={me}
               />
             ) : filePages[page]?.roles.includes(me.role as Role) ? (
-              <FilePage rows={rows.filter(parent ? forChild : () => true)} users={users} me={me} busy={busy} send={send} attendance={attendanceLog.rows} />
+              <FilePage rows={rows.filter(parent ? forChild : () => true)} users={users} me={me} busy={busy} send={send} attendance={attendanceLog.rows} mail={d.mail} />
             ) : accountPages[page] && (admin || accountant) ? (
               <AccountPage rows={rows} users={users} me={me} busy={busy} send={send} />
             ) : page === "Classes and attendance" && (admin || (office && !accountant)) ? (
@@ -3848,7 +3860,7 @@ export default function Portal({
                 </button>
               </header>
               <h2 id="notice-card-title" dir="auto">{tx(openNotice.title.split(" · ")[0])}{openNotice.title.includes(" · ") ? " · " + openNotice.title.split(" · ").slice(1).join(" · ") : ""}</h2>
-              {openNotice.body && <p dir="auto">{openNotice.body}</p>}
+              {openNotice.body && <p dir="auto">{openNotice.body.split(" · ").map((x) => /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x) ? dt(x) : /^\d+ classes$/.test(x) ? parseInt(x) + " " + tx("classes") : tx(x)).join(" · ")}</p>}
               <small className="muted">{dt(openNotice.created)}</small>
               <div className="row">
                 {noticeGoes(openNotice) ? (
@@ -3971,7 +3983,7 @@ const sectionsForRoles = [
   ["student", "Own enrollments, submissions, progress and library"],
   ["secretary", "Registering learners and their files, classes, attendance and teachers' arrival; no money, exams or messages"],
   ["accountant", "Learners' fees, invoices and payments, and teachers' pay by contract; no marks, exams or messages"],
-  ["head", "The teachers and classes of their department, learners' levels, and class visits"],
+  ["head", "The teachers and classes of their department, learners' levels, monthly results, class visits, and changes to the timetable"],
   [
     "parent",
     "Linked children's schedule, attendance, results and billing, read-only",

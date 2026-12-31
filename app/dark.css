@@ -689,6 +689,8 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .login h1{color:#60e6ab}
 :where(html[data-theme="dark"]) .login-band ul{border-top:1px solid #33333333}
 :where(html[data-theme="dark"]) .login-band svg{color:#f4e6c3}
+:where(html[data-theme="dark"]) .timetable .slot{background:#282e16;color:#d6dfdb;border:1px solid #4e5a30}
+:where(html[data-theme="dark"]) .timetable .slot small{color:#c7cec5}
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */
 /* The word being read stays dark on gold. */
 html[data-theme="dark"] ::highlight(read-along){background-color:#e1cc7f;color:#14251e}

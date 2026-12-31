@@ -175,12 +175,12 @@ test("Office: classrooms, registration, the learner's file and level, the day's 
   const master = await open();
   await sign(master, "office-teacher@example.test", "Office-teacher-2026");
   await master.goto("/lms/teacher#Learner%20follow-up");
-  await master.getByRole("button", { name: "Add a note" }).click();
+  await master.getByRole("button", { name: "Write a class report" }).click();
   await master.getByLabel(/^Group/).selectOption({ label: "Office group" });
   await master.getByLabel(/^Learner/).selectOption({ label: "New learner" });
   await master.getByLabel("Lesson or skill").fill("Greetings");
-  await master.getByLabel(/^Mark out of 100/).fill("95");
-  await master.getByRole("button", { name: "Save", exact: true }).click();
+  await master.getByLabel(/^One mark instead/).fill("95");
+  await master.getByRole("button", { name: /^Save/ }).click();
   await expect(master.locator("table tr", { hasText: "Greetings" })).toContainText("95/100");
   await master.getByRole("button", { name: "Behaviour", exact: true }).click();
   await master.getByRole("button", { name: "Add a note" }).click();

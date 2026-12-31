@@ -9,6 +9,7 @@ import {
   check,
   children,
   choice,
+  covers,
   enrolled,
   headPrograms,
   record,
@@ -21,11 +22,31 @@ import {
 export const HOMEWORK_STATES = ["Not given", "Complete", "Partly done", "Not done"];
 export const BEHAVIOR_TYPES = ["Positive", "Needs follow-up"];
 export const BEHAVIOR_STATES = ["Open", "Being followed", "Closed"];
+// The class report's skills, each marked out of 100; their average is the
+// report's mark.
+export const SKILLS = ["Reading", "Writing", "Speaking skill", "Listening", "Repeating with the teacher", "Notebook work", "Taking part"];
+export const MANNERS = ["Excellent", "Very good", "Good", "Needs improvement"];
+export const TASKS = ["Page", "Exercise", "To write", "To solve", "To read"];
+export const average = (skills: Record<string, number>) => {
+  const all = Object.values(skills);
+  return all.length ? Math.round((all.reduce((n, x) => n + x, 0) * 10) / all.length) / 10 : undefined;
+};
+// A report closes for its teacher at four in the afternoon of the day it was
+// written, or two hours after writing when that is later. The administration
+// or the head of department opens it again for a day.
+export const REPORT_CLOSES = 16;
+const cairoHour = (t: number) => Number(new Date(t).toLocaleString("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", hour12: false }));
+export const reportClosed = (r: Row, now = Date.now()) =>
+  !(
+    now - Date.parse(r.created) < 2 * 3600000 ||
+    (cairoDay(now) === cairoDay(r.created) && cairoHour(now) < REPORT_CLOSES) ||
+    (!!r.unlocked && Date.parse(r.unlocked) > now)
+  );
 export const FOLLOW_KINDS = ["progress", "behavior"];
-export const followActions = ["progressSave", "behaviorSave", "behaviorFollow", "followReply"];
+export const followActions = ["progressSave", "behaviorSave", "behaviorFollow", "followReply", "progressUnlock"];
 
 const teaches = (s: State, u: User, course?: string) =>
-  u.role === "teacher" && s.rows.some((r) => r.kind === "course" && r.id === course && (r.teacher === u.id || !!r.team?.includes(u.id)));
+  u.role === "teacher" && s.rows.some((r) => r.kind === "course" && r.id === course && (r.teacher === u.id || !!r.team?.includes(u.id) || covers(s, u.id, course)));
 // Which notes the staff read: a teacher, those of the courses they teach,
 // for learners still in them; a head, their department's; the secretariat,
 // behaviour only, as it contacts the parents.
@@ -42,7 +63,9 @@ export function followRows(s: State, u: User): Row[] {
 }
 // A learner reads their progress notes; parents also the shared behaviour.
 export const learnerNotes = (s: State, student: string, parent = false) =>
-  s.rows.filter((r) => r.student === student && (r.kind === "progress" || (parent && r.kind === "behavior" && r.audience === "parents")));
+  s.rows.filter((r) => r.student === student && (r.kind === "progress" || (parent && r.kind === "behavior" && r.audience === "parents")))
+    // Who changed a report, and why, stays with the staff.
+    .map((r) => (r.edits || r.unlocked ? { ...r, edits: undefined, unlocked: undefined } : r));
 
 export function followOperate(s: State, u: User, p: any): void {
   const now = () => new Date().toISOString();
@@ -72,6 +95,15 @@ export function followOperate(s: State, u: User, p: any): void {
     tell([r.author], "Parent's answer · " + nameOf(r.student));
     return;
   }
+  if (p.action === "progressUnlock") {
+    const r = find(["progress"]);
+    check(u.role === "admin" || (u.role === "head" && followRows(s, u).includes(r)), "Access denied", 403);
+    check(reportClosed(r), "This report is still open", 409);
+    const reason = str(p.reason, 300, true);
+    Object.assign(r, { unlocked: new Date(Date.now() + 864e5).toISOString(), edits: [...(r.edits || []), { by: u.id, at: now(), reason }] });
+    tell([r.author], "Report opened for changes · " + nameOf(r.student));
+    return;
+  }
   if (p.action === "behaviorFollow") {
     const r = find(["behavior"]);
     check(u.role === "admin" || followRows(s, u).includes(r), "Access denied", 403);
@@ -99,7 +131,32 @@ export function followOperate(s: State, u: User, p: any): void {
   const start = day(p.start, true)!;
   check(start <= cairoDay(now()), "Choose today or an earlier date", 400);
   if (progress) {
-    const score = p.score === "" || p.score == null ? undefined : Number(p.score);
+    const closed = !!old && reportClosed(old),
+      reason = str(p.reason, 300);
+    check(!closed || u.role === "admin", "This report is closed. Ask the administration to open it.", 409);
+    check(!closed || reason, "Write the reason", 400);
+    const skills: Record<string, number> = {};
+    for (const k of SKILLS) {
+      const v = p.skills?.[k];
+      if (v === "" || v == null) continue;
+      const n = Number(v);
+      check(n >= 0 && n <= 100, "Enter a mark from 0 to 100", 400);
+      skills[k] = n;
+    }
+    const tasks: Record<string, string> = {};
+    for (const k of TASKS) {
+      const v = str(p.tasks?.[k], 300);
+      if (v) tasks[k] = v;
+    }
+    // The board's photo: the writer's own picture, or the one already here.
+    const file = p.file ? String(p.file) : undefined;
+    check(
+      !file || file === old?.file || s.rows.some((r) => r.kind === "file" && r.id === file && r.author === u.id && r.mode?.startsWith("image/")),
+      "Choose a picture",
+      400,
+    );
+    const some = <T extends object>(x: T) => (Object.keys(x).length ? x : undefined);
+    const score = average(skills) ?? (p.score === "" || p.score == null ? undefined : Number(p.score));
     check(score === undefined || (score >= 0 && score <= 100), "Enter a mark from 0 to 100", 400);
     const fields = {
       title: str(p.title, 160, true),
@@ -110,10 +167,17 @@ export function followOperate(s: State, u: User, p: any): void {
       notes: str(p.notes, 1000),
       goals: str(p.goals, 500),
       mode: choice(p.mode, HOMEWORK_STATES),
+      skills: some(skills),
+      tasks: some(tasks),
+      studied: str(p.studied, 120),
+      vocab: str(p.vocab, 1000),
+      manner: p.manner ? choice(p.manner, MANNERS) : undefined,
+      due: day(p.due, false),
+      file,
     };
-    check(score !== undefined || fields.category || fields.body || fields.notes || fields.goals, "Write a mark or a note", 400);
+    check(score !== undefined || fields.category || fields.body || fields.notes || fields.goals || fields.tasks || fields.manner, "Write a mark or a note", 400);
     if (old) {
-      patch(old, fields);
+      patch(old, { ...fields, ...(reason ? { edits: [...(old.edits || []), { by: u.id, at: now(), reason }] } : {}) });
       return;
     }
     s.rows.unshift(record("progress", fields.title, "Recorded", u.id, { ...fields, course, student }));
