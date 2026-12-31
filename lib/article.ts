@@ -8,6 +8,12 @@ import { check, str, programs, type User } from "./domain.ts";
 // Pages an article may link to; anything else is removed.
 export const articleLinks = [
   "/programs",
+  "/children",
+  "/women",
+  "/english",
+  "/curriculum",
+  "/admissions",
+  "/academy-life",
   "/placement",
   "/pricing",
   "/arabic",

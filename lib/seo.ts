@@ -180,7 +180,9 @@ function faq(html: string, url: string, lang: string) {
       .replace(/\s+/g, " ")
       .trim();
   const main = html.slice(Math.max(0, html.indexOf("<main")));
-  const items = [...main.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+  // Questions drawn as open cards (the FAQ page) count as well.
+  const cards = [...main.matchAll(/<article class="um-card um-answer">[\s\S]*?<h2>([\s\S]*?)<\/h2>\s*<p>([\s\S]*?)<\/p>/g)];
+  const items = [...cards, ...main.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
     .map((m) => [plain(m[1]), plain(m[2])])
     .filter(([q, a]) => /[?؟]$/.test(q) && a);
   return items.length > 1

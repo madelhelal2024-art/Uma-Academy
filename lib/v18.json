@@ -1,51 +1,44 @@
 {
   "pages": {
     "home": {
-      "cls": "page active",
+      "cls": "page uma",
       "layers": [
-        "home-0",
-        "home-1",
-        "home-2",
-        "home-3",
-        "home-4",
-        "home-5",
-        "home-6"
+        "uma-0",
+        "uma-1",
+        "uma-2",
+        "uma-3",
+        "uma-4",
+        "uma-5"
       ]
     },
     "about": {
-      "cls": "page about-page",
+      "cls": "page uma",
       "layers": [
-        "about-0",
-        "about-1",
-        "about-2",
-        "about-3",
-        "about-4"
+        "uma-8",
+        "uma-9",
+        "uma-10",
+        "uma-11",
+        "uma-7"
       ]
     },
     "programs": {
-      "cls": "page courses-page",
+      "cls": "page uma",
       "layers": [
-        "programs-0",
-        "programs-intro",
-        "programs-1",
-        "programs-2",
-        "programs-faq",
-        "programs-3"
+        "uma-12",
+        "uma-13",
+        "uma-14",
+        "uma-15",
+        "uma-7"
       ]
     },
     "arabic": {
-      "cls": "page courses-page arabic-page",
+      "cls": "page uma",
       "layers": [
-        "arabic-0",
-        "arabic-intro",
-        "arabic-who",
-        "arabic-1",
-        "arabic-8",
-        "arabic-9",
-        "arabic-3",
-        "arabic-steps",
-        "arabic-faq",
-        "arabic-7"
+        "uma-23",
+        "uma-24",
+        "uma-25",
+        "uma-26",
+        "uma-7"
       ]
     },
     "quran": {
@@ -104,29 +97,20 @@
       ]
     },
     "islamic": {
-      "cls": "page courses-page q9-page i10-page",
+      "cls": "page uma",
       "layers": [
-        "islamic-0",
-        "islamic-intro",
-        "islamic-who",
-        "islamic-1",
-        "islamic-2",
-        "islamic-3",
-        "islamic-steps",
-        "islamic-faq",
-        "islamic-4"
+        "uma-29",
+        "uma-30",
+        "uma-31",
+        "uma-7"
       ]
     },
     "quran-tajweed": {
-      "cls": "page courses-page q9-page ala-unified",
+      "cls": "page uma",
       "layers": [
-        "quran-tajweed-0",
-        "quran-tajweed-1",
-        "quran-tajweed-2",
-        "quran-tajweed-3",
-        "quran-tajweed-4",
-        "quran-tajweed-5",
-        "quran-tajweed-6"
+        "uma-27",
+        "uma-28",
+        "uma-7"
       ]
     },
     "pricing": {
@@ -141,20 +125,20 @@
       ]
     },
     "faq": {
-      "cls": "page",
+      "cls": "page uma",
       "layers": [
-        "faq-0",
-        "faq-1"
+        "uma-49",
+        "uma-50",
+        "uma-6"
       ]
     },
     "contact": {
-      "cls": "page v7-page",
+      "cls": "page uma",
       "layers": [
-        "contact-0",
-        "contact-1",
-        "contact-2",
-        "contact-3",
-        "contact-4"
+        "uma-46",
+        "uma-47",
+        "uma-48",
+        "uma-6"
       ]
     },
     "methodology": {
@@ -214,7 +198,6 @@
     "layout": {
       "cls": "",
       "layers": [
-        "top",
         "header",
         "footer"
       ]
@@ -231,6 +214,61 @@
       "layers": [
         "signup-0",
         "signup-1"
+      ]
+    },
+    "children": {
+      "cls": "page uma",
+      "layers": [
+        "uma-16",
+        "uma-17",
+        "uma-18",
+        "uma-6"
+      ]
+    },
+    "women": {
+      "cls": "page uma",
+      "layers": [
+        "uma-19",
+        "uma-20",
+        "uma-21",
+        "uma-22",
+        "uma-6"
+      ]
+    },
+    "english": {
+      "cls": "page uma",
+      "layers": [
+        "uma-32",
+        "uma-33",
+        "uma-34",
+        "uma-35"
+      ]
+    },
+    "academy-life": {
+      "cls": "page uma",
+      "layers": [
+        "uma-36",
+        "uma-37",
+        "uma-38"
+      ]
+    },
+    "admissions": {
+      "cls": "page uma",
+      "layers": [
+        "uma-39",
+        "uma-40",
+        "uma-41",
+        "uma-6"
+      ]
+    },
+    "curriculum": {
+      "cls": "page uma",
+      "layers": [
+        "uma-42",
+        "uma-43",
+        "uma-44",
+        "uma-45",
+        "uma-6"
       ]
     }
   },
@@ -963,10 +1001,10 @@
         "/placement?program=quran"
       ],
       "images": [
-        "/v18/23.webp"
+        "/uma/life-quran.webp"
       ],
       "alts": [
-        "teacher and learner"
+        "Children read the Qur’an in a circle with their teacher"
       ],
       "label": "Programs",
       "ar": [
@@ -1199,10 +1237,10 @@
         "/placement?program=tajweed"
       ],
       "images": [
-        "/v18/29.webp"
+        "/uma/life-quran.webp"
       ],
       "alts": [
-        "teacher and learner"
+        "Children read the Qur’an in a circle with their teacher"
       ],
       "label": "Programs",
       "ar": [
@@ -2024,10 +2062,10 @@
         "/programs"
       ],
       "images": [
-        "/v18/75.webp"
+        "/uma/admissions-hero.webp"
       ],
       "alts": [
-        "academy learning scene"
+        "A mother and her son meet the admissions adviser"
       ],
       "label": "Pricing"
     },
@@ -2048,12 +2086,12 @@
         "/placement"
       ],
       "images": [
-        "/v18/76.webp",
-        "/v18/77.webp"
+        "/uma/admissions-s2.webp",
+        "/uma/life-hero.webp"
       ],
       "alts": [
-        "individual learning",
-        "small group learning"
+        "A mother and her son look at a book",
+        "Three girls read a book together"
       ],
       "label": "Choose Your Learning Option"
     },
@@ -2282,10 +2320,10 @@
         "/"
       ],
       "images": [
-        "/v18/29.webp"
+        "/uma/programs-hero.webp"
       ],
       "alts": [
-        "teacher and learner"
+        "A teacher helps a girl and a boy with their writing"
       ],
       "label": "How we teach"
     },
@@ -2321,10 +2359,10 @@
       ],
       "links": [],
       "images": [
-        "/v18/60.webp"
+        "/uma/curriculum-hero.webp"
       ],
       "alts": [
-        "academy learning scene"
+        "A teacher follows a girl's work in her book"
       ],
       "label": "Our learning cycle"
     },
@@ -2424,10 +2462,10 @@
       ],
       "links": [],
       "images": [
-        "/v18/29.webp"
+        "/uma/curriculum-placement.webp"
       ],
       "alts": [
-        "teacher and learner"
+        "Two women talk about the right level"
       ],
       "label": "FREE PLACEMENT ASSESSMENT"
     },
@@ -2458,10 +2496,10 @@
       ],
       "links": [],
       "images": [
-        "/v18/60.webp"
+        "/uma/faq-hero.webp"
       ],
       "alts": [
-        "academy learning scene"
+        "An admissions adviser talks with a visitor"
       ],
       "label": "In-person class booking: heading"
     },
@@ -2544,10 +2582,10 @@
         "/pricing"
       ],
       "images": [
-        "/v18/3.webp"
+        "/uma/arabic-hero.webp"
       ],
       "alts": [
-        "Qur’anic Arabic lesson"
+        "A teacher shows children a card with the letter ba"
       ],
       "label": "Home",
       "ar": [
@@ -2572,94 +2610,75 @@
       "label": "LEARN ARABIC · READ THE QURAN · UNDERSTAND ISLAM"
     },
     "header": {
-      "html": "<header class=\"header\"><div class=\"wrap nav\"><a aria-label=\"UMA Academy home\" class=\"brand\" href=\"__L0__\"><img alt=\"__A0__\" id=\"logo\" src=\"__I0__\"/></a><nav aria-label=\"Main navigation\" class=\"links\" id=\"nav\">__NAV__</nav><div class=\"actions\"><a class=\"switch\" href=\"__LOCALE__\" id=\"locale\">__LANG__</a><a class=\"btn secondary small\" href=\"__L1__\">__T0__</a><a class=\"btn small enroll\" href=\"__L2__\">__T1__</a><button aria-controls=\"nav\" aria-expanded=\"false\" aria-label=\"Open navigation\" class=\"btn secondary small menu\" id=\"menu\">☰</button></div></div></header>",
+      "html": "<header class=\"header\"><div class=\"wrap nav\"><a aria-label=\"UMA Academy home\" class=\"brand\" href=\"__L0__\"><img alt=\"\" id=\"logo\" src=\"__I0__\"/><span class=\"brand-name\" aria-hidden=\"true\">__T1__</span></a><nav aria-label=\"Main navigation\" class=\"links\" id=\"nav\">__NAV__</nav><div class=\"actions\"><a class=\"switch\" href=\"__LOCALE__\" id=\"locale\">__LANG__</a><a class=\"btn small um-login\" href=\"__L1__\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M13 4h6a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20h-6M3 12h12M11 8l4 4-4 4\"/></svg><span>__T0__</span></a><button aria-controls=\"nav\" aria-expanded=\"false\" aria-label=\"Open navigation\" class=\"btn secondary small menu\" id=\"menu\">☰</button></div></div></header>",
       "texts": [
-        "Login",
-        "Free Placement Test"
+        "LMS Login",
+        "UMA Academy"
+      ],
+      "ar": [
+        "دخول المنصة",
+        "أكاديمية أمة"
       ],
       "links": [
         "/",
-        "/login",
-        "/placement"
+        "/login"
       ],
       "images": [
-        "/v18/logo.png"
+        "/brand/mark-arch.webp"
       ],
       "alts": [
         "UMA Academy"
       ],
-      "label": "Login"
+      "label": "Header"
     },
     "footer": {
-      "html": "<footer><div class=\"wrap\"><div class=\"footer-grid\"><div><div class=\"brand footer-brand\"><img alt=\"__A0__\" src=\"__I0__\"/></div><p>__T0__</p></div><div><h2>__T1__</h2><a href=\"__L0__\">__T2__</a><a href=\"__L1__\">__T3__</a><a href=\"__L2__\">__T4__</a><a href=\"__L3__\">__T5__</a><a href=\"__L4__\">__T6__</a></div><div><h2>__T7__</h2><a href=\"__L5__\">__T8__</a><a href=\"__L6__\">__T9__</a><a href=\"__L7__\">__T10__</a><a href=\"__L8__\">__T11__</a><a href=\"__L14__\">__T19__</a></div><div><h2>__T12__</h2><a href=\"__L9__\">__T13__</a><a href=\"__L10__\">__T14__</a><a href=\"__L11__\">__T15__</a><a href=\"__L12__\">__T16__</a><a href=\"__L13__\">__T17__</a></div></div><div class=\"copyright\">__T18__</div></div></footer>",
+      "html": "<footer class=\"um-footer\"><div class=\"wrap\"><div class=\"footer-grid\"><div><a class=\"brand footer-brand\" href=\"__L0__\"><img alt=\"\" loading=\"lazy\" src=\"__I0__\"/><span class=\"brand-name\">__T0__</span></a></div><div class=\"um-place\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><span>__T1__</span></div><div class=\"um-quick\"><h2>__T2__</h2><a href=\"__L1__\">__T3__</a><a href=\"__L2__\">__T4__</a><a href=\"__L3__\">__T5__</a></div></div><div class=\"um-foot-more\"><a href=\"__L4__\">__T6__</a><a href=\"__L5__\">__T7__</a><a href=\"__L6__\">__T8__</a><a href=\"__L7__\">__T9__</a><a href=\"__L8__\">__T10__</a></div><div class=\"copyright\">__T11__</div></div></footer>",
       "texts": [
-        "Learn Arabic, the Qur’an and Islamic Studies in a supportive learning environment.",
-        "Quick links",
-        "Home",
-        "About Us",
-        "Our Methodology",
-        "Placement Test",
-        "Pricing",
-        "Our Programs",
-        "Arabic Language",
-        "Qur’an Reading",
-        "Tajweed",
-        "Islamic Studies",
-        "Support",
-        "Contact Us",
+        "UMA Academy",
+        "Gateway Mall, El Rehab, New Cairo",
+        "Quick Links:",
         "FAQs",
-        "Request a Free Placement Test",
-        "Login",
-        "Policies & terms (draft)",
-        "© 2026 UMA Academy · Website design preview",
-        "Qur’anic Arabic"
+        "Curriculum",
+        "Contact Us",
+        "Library",
+        "Blog",
+        "Placement test",
+        "Book a Class",
+        "Policies",
+        "© 2026 UMA Academy"
+      ],
+      "ar": [
+        "أكاديمية أمة",
+        "جيت واي مول، الرحاب، القاهرة الجديدة",
+        "روابط سريعة:",
+        "الأسئلة الشائعة",
+        "المنهج",
+        "تواصل معنا",
+        "المكتبة",
+        "المدونة",
+        "تحديد المستوى",
+        "احجز حصة",
+        "السياسات",
+        "© ٢٠٢٦ أكاديمية أمة"
       ],
       "links": [
         "/",
-        "/about",
-        "/methodology",
-        "/placement",
-        "/pricing",
-        "/arabic",
-        "/quran",
-        "/tajweed",
-        "/islamic",
-        "/contact",
         "/faq",
+        "/curriculum",
+        "/contact",
+        "/library",
+        "/blog",
         "/placement",
-        "/login",
-        "/policies",
-        "/quranic-arabic"
+        "/book-class",
+        "/policies"
       ],
       "images": [
-        "/brand/logo-white-wide.png"
+        "/brand/mark-arch.webp"
       ],
       "alts": [
         "UMA Academy"
       ],
-      "label": "Learn Arabic, the Qur’an and Islamic Studies in a supportive",
-      "ar": [
-        "تعلّم العربية والقرآن والدراسات الإسلامية في بيئة مشجّعة.",
-        "روابط سريعة",
-        "الرئيسية",
-        "من نحن",
-        "منهجيتنا",
-        "تحديد المستوى",
-        "الأسعار",
-        "برامجنا",
-        "اللغة العربية",
-        "قراءة القرآن الكريم",
-        "التجويد",
-        "الدراسات الإسلامية",
-        "الدعم",
-        "تواصل معنا",
-        "الأسئلة الشائعة",
-        "اطلب تحديد المستوى مجانًا",
-        "دخول",
-        "السياسات والشروط (مسودة)",
-        "© ٢٠٢٦ أكاديمية أمة · نسخة للمعاينة",
-        "عربية القرآن"
-      ]
+      "label": "Footer"
     },
     "quranic-arabic-1": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols4\"><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article></div></div>",
@@ -2995,11 +3014,11 @@
       ],
       "links": [],
       "images": [
-        "/v18/70.webp",
-        "/v18/67.webp",
+        "/uma/children-quran.webp",
+        "/uma/women-quran.webp",
         "/v18/24.webp",
-        "/v18/29.webp",
-        "/v18/77.webp",
+        "/uma/faq-subjects.webp",
+        "/uma/islamic-hero.webp",
         "/v18/73.webp"
       ],
       "alts": [
@@ -3084,10 +3103,10 @@
       ],
       "links": [],
       "images": [
-        "/v18/60.webp",
+        "/uma/children-quran.webp",
         "/v18/31.webp",
-        "/v18/4.webp",
-        "/v18/72.webp",
+        "/uma/programs-quran.webp",
+        "/uma/women-quran.webp",
         "/v18/28.webp",
         "/v18/33.webp"
       ],
@@ -3239,6 +3258,1428 @@
       "images": [],
       "alts": [],
       "label": "Frequently asked questions"
+    },
+    "uma-0": {
+      "html": "<div class=\"um-hero um-tall\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><p class=\"um-place\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><span>__T0__</span></p><h1><span>__T1__</span> <span>__T2__</span></h1><p class=\"lead\">__T3__</p><div class=\"actions\"><a class=\"btn\" href=\"__L0__\">__T4__</a><a class=\"btn um-gold\" href=\"__L1__\">__T5__</a></div></div></div></div>",
+      "texts": [
+        "El Rehab, New Cairo",
+        "Learn together.",
+        "Grow in faith.",
+        "In-person classes for children and women from international families living in Egypt.",
+        "For Children",
+        "For Women"
+      ],
+      "links": [
+        "/children",
+        "/women"
+      ],
+      "images": [
+        "/uma/home-hero.webp"
+      ],
+      "alts": [
+        "A teacher and a mother read an Arabic picture book with a girl"
+      ],
+      "label": "Welcome photo",
+      "ar": [
+        "الرحاب، القاهرة الجديدة",
+        "نتعلم معًا.",
+        "وننمو في الإيمان.",
+        "حصص حضورية للأطفال والسيدات من العائلات الدولية المقيمة في مصر.",
+        "للأطفال",
+        "للسيدات"
+      ]
+    },
+    "uma-1": {
+      "html": "<div class=\"um-strip\"><div class=\"wrap\"><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"9\" r=\"2.5\"/><path d=\"M2 20v-2a4 4 0 0 1 8 0v2\"/><path d=\"M9 13.5V5h13v10h-9\"/></svg><span>__T0__</span></div><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20z\"/><circle cx=\"4.5\" cy=\"9.5\" r=\"2\"/><circle cx=\"19.5\" cy=\"9.5\" r=\"2\"/><path d=\"M4 20H1.5v-2A3.5 3.5 0 0 1 5 14.5M20 20h2.5v-2a3.5 3.5 0 0 0-3.5-3.5\"/></svg><span>__T1__</span></div><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M4 20v-5a8 8 0 0 1 16 0v5M2.5 20h19M12 7V5.5\"/><path d=\"M13.8 3.8a2 2 0 1 1-1.9-2.3 1.6 1.6 0 0 0 1.9 2.3Z\"/></svg><span>__T2__</span></div></div></div>",
+      "texts": [
+        "In-person learning",
+        "Multicultural community",
+        "Islamic values"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Three strengths",
+      "ar": [
+        "تعلّم حضوري",
+        "مجتمع متعدد الثقافات",
+        "قيم إسلامية"
+      ]
+    },
+    "uma-2": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T1__</h3><p>__T2__</p><a class=\"um-more\" href=\"__L0__\">__T3__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p>__T5__</p><a class=\"um-more\" href=\"__L1__\">__T6__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T7__</h3><p>__T8__</p><a class=\"um-more\" href=\"__L2__\">__T9__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"um-card-body\"><h3>__T10__</h3><p>__T11__</p><a class=\"um-more\" href=\"__L3__\">__T12__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
+      "texts": [
+        "Our Programs",
+        "Arabic Language",
+        "Build confident communication in Arabic.",
+        "Learn more",
+        "Quran & Tajweed",
+        "Read the Quran correctly with proper Tajweed.",
+        "Learn more",
+        "Islamic Studies",
+        "Build a sound understanding of Islam for daily life.",
+        "Learn more",
+        "English Language",
+        "Strengthen reading, writing and communication skills.",
+        "Learn more"
+      ],
+      "links": [
+        "/arabic",
+        "/quran-tajweed",
+        "/islamic",
+        "/english"
+      ],
+      "images": [
+        "/uma/children-arabic.webp",
+        "/uma/children-quran.webp",
+        "/uma/children-islamic.webp",
+        "/uma/children-english.webp"
+      ],
+      "alts": [
+        "A girl practises writing Arabic letters",
+        "A boy reads from the Qur’an",
+        "A girl writes at her desk beside bookshelves",
+        "A boy smiles as he writes"
+      ],
+      "label": "Program cards",
+      "ar": [
+        "برامجنا",
+        "اللغة العربية",
+        "تواصل بالعربية بثقة.",
+        "اعرف المزيد",
+        "القرآن والتجويد",
+        "اقرأ القرآن قراءة صحيحة بالتجويد.",
+        "اعرف المزيد",
+        "الدراسات الإسلامية",
+        "فهم سليم للإسلام في الحياة اليومية.",
+        "اعرف المزيد",
+        "اللغة الإنجليزية",
+        "طوّر مهارات القراءة والكتابة والتواصل.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-3": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><a class=\"um-more\" href=\"__L0__\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div></div>",
+      "texts": [
+        "A community for international families",
+        "UMA Academy is a welcoming space for children and women from international families in Egypt to learn, grow and strengthen their faith together.",
+        "About UMA"
+      ],
+      "links": [
+        "/about"
+      ],
+      "images": [
+        "/uma/home-community.webp"
+      ],
+      "alts": [
+        "Women talk with their teacher in class"
+      ],
+      "label": "Photo and text",
+      "ar": [
+        "مجتمع للعائلات الدولية",
+        "أكاديمية أمة مكان يرحب بالأطفال والسيدات من العائلات الدولية في مصر، ليتعلموا وينموا ويقوّوا إيمانهم معًا.",
+        "عن أمة"
+      ]
+    },
+    "uma-4": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><ol class=\"um-steps\"><li><b>01</b><span>__T1__</span></li><li><b>02</b><span>__T2__</span></li><li><b>03</b><span>__T3__</span></li></ol></div></div>",
+      "texts": [
+        "How to join",
+        "Choose a program",
+        "Check your level",
+        "Join your class"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "How to join",
+      "ar": [
+        "كيف تنضم؟",
+        "اختر البرنامج",
+        "حدّد مستواك",
+        "انضم إلى حصتك"
+      ]
+    },
+    "uma-5": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Find your starting level",
+        "Contact Admissions"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: starting level",
+      "ar": [
+        "اعرف مستواك وابدأ منه",
+        "تواصل مع القبول"
+      ]
+    },
+    "uma-6": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Ready to join?",
+        "Contact Admissions"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: ready to join",
+      "ar": [
+        "مستعدون للانضمام؟",
+        "تواصل مع القبول"
+      ]
+    },
+    "uma-7": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Contact Admissions",
+        "Contact Admissions"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: contact admissions",
+      "ar": [
+        "تواصل مع القبول",
+        "تواصل مع القبول"
+      ]
+    },
+    "uma-8": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><h1>__T0__</h1><p class=\"lead\">__T1__</p></div></div></div>",
+      "texts": [
+        "About UMA Academy",
+        "A welcoming, in-person learning community for international children and families in Egypt."
+      ],
+      "links": [],
+      "images": [
+        "/uma/about-hero.webp"
+      ],
+      "alts": [
+        "A teacher talks with four children around a table"
+      ],
+      "label": "About: photo",
+      "ar": [
+        "عن أكاديمية أمة",
+        "مجتمع تعليمي حضوري يرحب بالأطفال والعائلات الدولية في مصر."
+      ]
+    },
+    "uma-9": {
+      "html": "<div class=\"um-section\"><div class=\"wrap um-grid um-c2\"><article class=\"um-card um-statement\"><h2>__T0__</h2><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"13\" r=\"8.5\"/><circle cx=\"11\" cy=\"13\" r=\"5\"/><circle cx=\"11\" cy=\"13\" r=\"1.5\"/><path d=\"m11 13 8.5-8.5M17 3.5l.3 3.2 3.2.3 2-2-3-.5-.5-3z\"/></svg><p>__T1__</p></div></article><article class=\"um-card um-statement\"><h2>__T2__</h2><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M2 14s3.5-5.5 10-5.5S22 14 22 14s-3.5 5.5-10 5.5S2 14 2 14Z\"/><circle cx=\"12\" cy=\"14\" r=\"2.8\"/><path d=\"M12 5V2.5M7 6 5.8 4M17 6l1.2-2\"/></svg><p>__T3__</p></div></article></div></div>",
+      "texts": [
+        "Our Mission",
+        "To provide high-quality, in-person education that helps international children in Egypt learn, grow, and strengthen their faith.",
+        "Our Vision",
+        "A thriving, values-based learning community where international families feel at home in Egypt and children are prepared for a bright future."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Mission and vision",
+      "ar": [
+        "رسالتنا",
+        "تقديم تعليم حضوري عالي الجودة يساعد الأطفال من العائلات الدولية في مصر على التعلّم والنمو وتقوية إيمانهم.",
+        "رؤيتنا",
+        "مجتمع تعليمي مزدهر قائم على القيم، تشعر فيه العائلات الدولية بأنها في بيتها في مصر، ويستعد فيه الأطفال لمستقبل مشرق."
+      ]
+    },
+    "uma-10": {
+      "html": "<div class=\"wrap\"><div class=\"um-values\"><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20z\"/><circle cx=\"4.5\" cy=\"9.5\" r=\"2\"/><circle cx=\"19.5\" cy=\"9.5\" r=\"2\"/><path d=\"M4 20H1.5v-2A3.5 3.5 0 0 1 5 14.5M20 20h2.5v-2a3.5 3.5 0 0 0-3.5-3.5\"/></svg><div><h2>__T0__</h2><p>__T1__</p></div></div><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 6.5C10 4.8 6.5 4.3 2.5 4.5v14c4-.2 7.5.3 9.5 2 2-1.7 5.5-2.2 9.5-2v-14c-4-.2-7.5.3-9.5 2ZM12 6.5v14\"/></svg><div><h2>__T2__</h2><p>__T3__</p></div></div><div><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 2.5 20 5.5v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6Z\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/></svg><div><h2>__T4__</h2><p>__T5__</p></div></div></div></div>",
+      "texts": [
+        "Respect",
+        "We value every person and embrace our diverse international community.",
+        "Curiosity",
+        "We encourage a love of learning, asking questions, and exploring new ideas.",
+        "Responsibility",
+        "We help students make positive choices, be reliable, and care for their community and surroundings."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Three values",
+      "ar": [
+        "الاحترام",
+        "نقدّر كل إنسان ونحتفي بتنوع مجتمعنا الدولي.",
+        "حب المعرفة",
+        "نشجّع حب التعلّم وطرح الأسئلة واستكشاف الأفكار الجديدة.",
+        "المسؤولية",
+        "نساعد الطلاب على حسن الاختيار والالتزام والعناية بمجتمعهم وما حولهم."
+      ]
+    },
+    "uma-11": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p></div></div></div>",
+      "texts": [
+        "Family Partnership",
+        "We believe education is stronger when families and teachers work together. We keep open, respectful communication and partner with parents to support each child's learning, growth, and well-being."
+      ],
+      "links": [],
+      "images": [
+        "/uma/about-family.webp"
+      ],
+      "alts": [
+        "A mother talks with a teacher"
+      ],
+      "label": "Family partnership",
+      "ar": [
+        "الشراكة مع الأسرة",
+        "نؤمن بأن التعليم أقوى حين تعمل الأسرة والمعلمون معًا. نحافظ على تواصل مفتوح ومحترم، ونشارك أولياء الأمور في دعم تعلّم كل طفل ونموه وراحته."
+      ]
+    },
+    "uma-12": {
+      "html": "<div class=\"um-hero um-short\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><h1>__T0__</h1><p class=\"lead\">__T1__</p></div></div></div>",
+      "texts": [
+        "Our Programs",
+        "In-person classes for children and women from international families in Egypt."
+      ],
+      "links": [],
+      "images": [
+        "/uma/programs-hero.webp"
+      ],
+      "alts": [
+        "A teacher helps a girl and a boy with their writing"
+      ],
+      "label": "Programs: photo",
+      "ar": [
+        "برامجنا",
+        "حصص حضورية للأطفال والسيدات من العائلات الدولية في مصر."
+      ]
+    },
+    "uma-13": {
+      "html": "<div class=\"um-path um-mint\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn\" href=\"__L0__\">__T1__</a><a class=\"btn um-gold\" href=\"__L1__\">__T2__</a></div></div>",
+      "texts": [
+        "Choose your path.",
+        "For Children",
+        "For Women"
+      ],
+      "links": [
+        "/children",
+        "/women"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Choose your path",
+      "ar": [
+        "اختر مسارك.",
+        "للأطفال",
+        "للسيدات"
+      ]
+    },
+    "uma-14": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-grid um-c2\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T0__</h3><p><b>__T1__</b> __T2__</p><a class=\"um-more\" href=\"__L0__\">__T3__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p><b>__T5__</b> __T6__</p><a class=\"um-more\" href=\"__L1__\">__T7__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T8__</h3><p><b>__T9__</b> __T10__</p><a class=\"um-more\" href=\"__L2__\">__T11__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"um-card-body\"><h3>__T12__</h3><p><b>__T13__</b> __T14__</p><a class=\"um-more\" href=\"__L3__\">__T15__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
+      "texts": [
+        "Arabic Language",
+        "Outcome:",
+        "Build confident communication in Arabic.",
+        "Learn more",
+        "Quran & Tajweed",
+        "Outcome:",
+        "Read the Quran correctly with proper Tajweed.",
+        "Learn more",
+        "Islamic Studies",
+        "Outcome:",
+        "Build a sound understanding of Islam for daily life.",
+        "Learn more",
+        "English Language",
+        "Outcome:",
+        "Strengthen reading, writing and communication skills.",
+        "Learn more"
+      ],
+      "links": [
+        "/arabic",
+        "/quran-tajweed",
+        "/islamic",
+        "/english"
+      ],
+      "images": [
+        "/uma/programs-arabic.webp",
+        "/uma/programs-quran.webp",
+        "/uma/programs-islamic.webp",
+        "/uma/programs-english.webp"
+      ],
+      "alts": [
+        "A girl writes in her notebook in class",
+        "A boy reads from the Qur’an in class",
+        "A young woman takes notes in class",
+        "A boy with glasses writes in class"
+      ],
+      "label": "Programs with outcomes",
+      "ar": [
+        "اللغة العربية",
+        "النتيجة:",
+        "تواصل بالعربية بثقة.",
+        "اعرف المزيد",
+        "القرآن والتجويد",
+        "النتيجة:",
+        "قراءة القرآن قراءة صحيحة بالتجويد.",
+        "اعرف المزيد",
+        "الدراسات الإسلامية",
+        "النتيجة:",
+        "فهم سليم للإسلام في الحياة اليومية.",
+        "اعرف المزيد",
+        "اللغة الإنجليزية",
+        "النتيجة:",
+        "مهارات أقوى في القراءة والكتابة والتواصل.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-15": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p><strong>__T2__</strong></p><a class=\"um-more\" href=\"__L0__\">__T3__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div></div>",
+      "texts": [
+        "Ask about placement.",
+        "We’ll help you choose the right program and class level for you or your child.",
+        "In-person only.",
+        "Request a placement test"
+      ],
+      "links": [
+        "/placement"
+      ],
+      "images": [
+        "/uma/home-community.webp"
+      ],
+      "alts": [
+        "Women talk with their teacher in class"
+      ],
+      "label": "Ask about placement",
+      "ar": [
+        "اسأل عن المستوى المناسب.",
+        "نساعدك على اختيار البرنامج والمستوى المناسبين لك أو لطفلك.",
+        "حضوريًا فقط.",
+        "اطلب تحديد المستوى"
+      ]
+    },
+    "uma-16": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><p class=\"um-place\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><span>__T0__</span></p><h1>__T1__</h1><p class=\"lead\">__T2__</p><span class=\"um-pill\">__T3__</span></div></div></div>",
+      "texts": [
+        "El Rehab, New Cairo",
+        "Children’s Programs",
+        "Faith, language and character in a warm, international learning environment.",
+        "In-person only"
+      ],
+      "links": [],
+      "images": [
+        "/uma/children-hero.webp"
+      ],
+      "alts": [
+        "Children and their teacher make coloured paper shapes"
+      ],
+      "label": "Children: photo",
+      "ar": [
+        "الرحاب، القاهرة الجديدة",
+        "برامج الأطفال",
+        "إيمان ولغة وأخلاق في بيئة تعليمية دولية دافئة.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-17": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T1__</h3><p>__T2__</p><a class=\"um-more\" href=\"__L0__\">__T3__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p>__T5__</p><a class=\"um-more\" href=\"__L1__\">__T6__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T7__</h3><p>__T8__</p><a class=\"um-more\" href=\"__L2__\">__T9__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"um-card-body\"><h3>__T10__</h3><p>__T11__</p><a class=\"um-more\" href=\"__L3__\">__T12__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
+      "texts": [
+        "Our Children’s Programs",
+        "Arabic Language",
+        "Build strong Arabic language skills for confident communication.",
+        "Learn more",
+        "Quran & Tajweed",
+        "Read the Quran correctly with proper Tajweed.",
+        "Learn more",
+        "Islamic Studies",
+        "Build a sound understanding of Islam and good character for daily life.",
+        "Learn more",
+        "English Language",
+        "Strengthen reading, writing and communication skills in English.",
+        "Learn more"
+      ],
+      "links": [
+        "/arabic",
+        "/quran-tajweed",
+        "/islamic",
+        "/english"
+      ],
+      "images": [
+        "/uma/children-arabic.webp",
+        "/uma/children-quran.webp",
+        "/uma/children-islamic.webp",
+        "/uma/children-english.webp"
+      ],
+      "alts": [
+        "A girl practises writing Arabic letters",
+        "A boy reads from the Qur’an",
+        "A girl writes at her desk beside bookshelves",
+        "A boy smiles as he writes"
+      ],
+      "label": "Children's program cards",
+      "ar": [
+        "برامجنا للأطفال",
+        "اللغة العربية",
+        "مهارات عربية قوية لتواصل واثق.",
+        "اعرف المزيد",
+        "القرآن والتجويد",
+        "قراءة القرآن قراءة صحيحة بالتجويد.",
+        "اعرف المزيد",
+        "الدراسات الإسلامية",
+        "فهم سليم للإسلام وأخلاق حسنة في الحياة اليومية.",
+        "اعرف المزيد",
+        "اللغة الإنجليزية",
+        "مهارات أقوى في القراءة والكتابة والتواصل بالإنجليزية.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-18": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split um-two\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><a class=\"um-more\" href=\"__L0__\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div></div>",
+      "texts": [
+        "Parent Partnership",
+        "We work closely with parents to support each child’s learning, values and overall growth through clear communication and a shared commitment to their success.",
+        "Learn more"
+      ],
+      "links": [
+        "/about"
+      ],
+      "images": [
+        "/uma/children-story.webp",
+        "/uma/children-blocks.webp"
+      ],
+      "alts": [
+        "A teacher reads a story to a group of children",
+        "Children build a house with coloured blocks"
+      ],
+      "label": "Two photos and text",
+      "ar": [
+        "الشراكة مع أولياء الأمور",
+        "نعمل عن قرب مع أولياء الأمور لدعم تعلّم كل طفل وقيمه ونموه، بتواصل واضح والتزام مشترك بنجاحه.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-19": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><h1>__T0__</h1><p class=\"lead\">__T1__</p><span class=\"um-pill\">__T2__</span></div></div></div>",
+      "texts": [
+        "Women’s Programs",
+        "In-person classes for women from international families in Egypt to learn, grow and strengthen their faith together.",
+        "In-person only"
+      ],
+      "links": [],
+      "images": [
+        "/uma/women-hero.webp"
+      ],
+      "alts": [
+        "A teacher with three women learning around a table"
+      ],
+      "label": "Women: photo",
+      "ar": [
+        "برامج السيدات",
+        "حصص حضورية للسيدات من العائلات الدولية في مصر، ليتعلمن وينمون ويقوّين إيمانهن معًا.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-20": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T1__</h3><p>__T2__</p><a class=\"um-more\" href=\"__L0__\">__T3__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p>__T5__</p><a class=\"um-more\" href=\"__L1__\">__T6__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T7__</h3><p>__T8__</p><a class=\"um-more\" href=\"__L2__\">__T9__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"um-card-body\"><h3>__T10__</h3><p>__T11__</p><a class=\"um-more\" href=\"__L3__\">__T12__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
+      "texts": [
+        "Our Women’s Programs",
+        "Arabic Language",
+        "Build confident communication in Arabic for everyday life.",
+        "Learn more",
+        "Quran & Tajweed",
+        "Read the Quran correctly with proper Tajweed and beautiful recitation.",
+        "Learn more",
+        "Islamic Studies",
+        "Build a sound understanding of Islam and apply its teachings in daily life.",
+        "Learn more",
+        "English Language",
+        "Strengthen your reading, writing, speaking and listening skills for daily life.",
+        "Learn more"
+      ],
+      "links": [
+        "/arabic",
+        "/quran-tajweed",
+        "/islamic",
+        "/english"
+      ],
+      "images": [
+        "/uma/women-arabic.webp",
+        "/uma/women-quran.webp",
+        "/uma/women-islamic.webp",
+        "/uma/women-english.webp"
+      ],
+      "alts": [
+        "A woman writes in an Arabic class",
+        "A woman reads from the Qur’an",
+        "A woman studies and takes notes",
+        "A woman smiles as she writes in class"
+      ],
+      "label": "Women's program cards",
+      "ar": [
+        "برامجنا للسيدات",
+        "اللغة العربية",
+        "تواصل واثق بالعربية في الحياة اليومية.",
+        "اعرف المزيد",
+        "القرآن والتجويد",
+        "قراءة القرآن قراءة صحيحة بالتجويد وحسن التلاوة.",
+        "اعرف المزيد",
+        "الدراسات الإسلامية",
+        "فهم سليم للإسلام وتطبيق تعاليمه في الحياة اليومية.",
+        "اعرف المزيد",
+        "اللغة الإنجليزية",
+        "مهارات أقوى في القراءة والكتابة والتحدث والاستماع للحياة اليومية.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-21": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-grid um-c2\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T0__</h3><p>__T1__</p></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p></div></article></div></div></div>",
+      "texts": [
+        "Paired Speaking Practice",
+        "Build fluency and confidence through interactive, real-life conversations.",
+        "Guided Reading",
+        "Improve comprehension and vocabulary with careful, step-by-step support from an instructor."
+      ],
+      "links": [],
+      "images": [
+        "/uma/women-speaking.webp",
+        "/uma/women-reading.webp"
+      ],
+      "alts": [
+        "Two women speak together in class",
+        "A teacher guides two women through a text"
+      ],
+      "label": "Women's class activities",
+      "ar": [
+        "التدرب على المحادثة في ثنائيات",
+        "طلاقة وثقة من خلال محادثات تفاعلية من الحياة.",
+        "القراءة الموجّهة",
+        "فهم أفضل ومفردات أكثر بدعم من المعلّمة خطوة بخطوة."
+      ]
+    },
+    "uma-22": {
+      "html": "<div class=\"wrap\"><div class=\"um-ask\"><h2>__T0__</h2><p>__T1__</p><span class=\"um-pill\">__T2__</span></div></div>",
+      "texts": [
+        "Ask about schedules.",
+        "Find a class time that works for you and be part of a supportive community of women learners.",
+        "In-person only"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Ask about schedules",
+      "ar": [
+        "اسألي عن المواعيد.",
+        "اختاري موعدًا يناسبك وكوني جزءًا من مجتمع داعم من السيدات المتعلمات.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-23": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Programs",
+        "Arabic Language",
+        "Arabic Language",
+        "From first letters to everyday conversations.",
+        "In-person only"
+      ],
+      "links": [
+        "/programs"
+      ],
+      "images": [
+        "/uma/arabic-hero.webp"
+      ],
+      "alts": [
+        "A teacher shows children a card with the letter ba"
+      ],
+      "label": "Arabic: photo",
+      "ar": [
+        "البرامج",
+        "اللغة العربية",
+        "اللغة العربية",
+        "من الحروف الأولى إلى المحادثات اليومية.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-24": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-grid um-c4 um-row\"><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M6 9.5a5.5 5.5 0 0 1 11 0c0 4-3.5 4.3-3.5 7.5a3 3 0 0 1-5.7 1.2\"/><path d=\"M9 10a2.5 2.5 0 0 1 5 0c0 1.7-1.8 2-1.8 3.7M19.5 13.5a7 7 0 0 0 0-8\"/></svg><div><h3>__T0__</h3><p>__T1__</p></div></article><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M9 14.5 4 17l1-4A6.3 6.3 0 1 1 9 14.5Z\"/><path d=\"M12.5 17.5a6 6 0 0 0 4.5.8l4 1.7-1-3.5a5.3 5.3 0 0 0-3.3-8\"/></svg><div><h3>__T2__</h3><p>__T3__</p></div></article><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 6.5C10 4.8 6.5 4.3 2.5 4.5v14c4-.2 7.5.3 9.5 2 2-1.7 5.5-2.2 9.5-2v-14c-4-.2-7.5.3-9.5 2ZM12 6.5v14\"/></svg><div><h3>__T4__</h3><p>__T5__</p></div></article><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"m4 20 1.2-5L16.5 3.7a1.7 1.7 0 0 1 2.4 0l1.4 1.4a1.7 1.7 0 0 1 0 2.4L9 18.8 4 20ZM14.5 5.7l3.8 3.8M5.2 15 9 18.8\"/></svg><div><h3>__T6__</h3><p>__T7__</p></div></article></div></div></div>",
+      "texts": [
+        "Listening",
+        "Understand and follow real Arabic.",
+        "Speaking",
+        "Build confidence in daily conversations.",
+        "Reading",
+        "Read Arabic words and simple texts.",
+        "Writing",
+        "Write letters, words, and short sentences."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Four skills with icons",
+      "ar": [
+        "الاستماع",
+        "فهم العربية الحقيقية ومتابعتها.",
+        "التحدث",
+        "ثقة في المحادثات اليومية.",
+        "القراءة",
+        "قراءة الكلمات والنصوص البسيطة.",
+        "الكتابة",
+        "كتابة الحروف والكلمات والجمل القصيرة."
+      ]
+    },
+    "uma-25": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-grid um-c2\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T0__</h3><p>__T1__</p></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p></div></article></div></div></div>",
+      "texts": [
+        "Learn through real practice",
+        "Build vocabulary and use Arabic in meaningful, everyday contexts.",
+        "Speak Arabic with confidence",
+        "Practice real-life conversations and improve your fluency step by step."
+      ],
+      "links": [],
+      "images": [
+        "/uma/arabic-practice.webp",
+        "/uma/arabic-speak.webp"
+      ],
+      "alts": [
+        "Children practise with Arabic word cards",
+        "Two women practise a conversation"
+      ],
+      "label": "Learning in practice",
+      "ar": [
+        "تعلّم بالممارسة الحقيقية",
+        "مفردات جديدة واستخدام للعربية في مواقف يومية لها معنى.",
+        "تحدّث العربية بثقة",
+        "تدرّب على محادثات من الحياة وحسّن طلاقتك خطوة بخطوة."
+      ]
+    },
+    "uma-26": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T2__</h3><p>__T3__</p><a class=\"um-more\" href=\"__L0__\">__T4__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></article><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T5__</h3><p>__T6__</p><a class=\"um-more\" href=\"__L1__\">__T7__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></article><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T8__</h3><p>__T9__</p><a class=\"um-more\" href=\"__L2__\">__T10__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></article></div></div></div>",
+      "texts": [
+        "Explore levels",
+        "A clear, step-by-step path for different ages and goals.",
+        "Beginner",
+        "Learn the Arabic letters, basic vocabulary, and simple phrases.",
+        "Learn more",
+        "Intermediate",
+        "Build your vocabulary, improve understanding, and speak in longer conversations.",
+        "Learn more",
+        "Advanced",
+        "Use Arabic more fluently in everyday, academic, and community settings.",
+        "Learn more"
+      ],
+      "links": [
+        "/curriculum",
+        "/curriculum",
+        "/curriculum"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Three levels",
+      "ar": [
+        "تعرّف على المستويات",
+        "مسار واضح ومتدرج لمختلف الأعمار والأهداف.",
+        "مبتدئ",
+        "الحروف العربية والمفردات الأساسية والعبارات البسيطة.",
+        "اعرف المزيد",
+        "متوسط",
+        "مفردات أكثر وفهم أفضل ومحادثات أطول.",
+        "اعرف المزيد",
+        "متقدم",
+        "استخدام أكثر طلاقة للعربية في الحياة والدراسة والمجتمع.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-27": {
+      "html": "<div class=\"um-hero um-framed\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Programs",
+        "Quran & Tajweed",
+        "Quran & Tajweed",
+        "Read the Quran correctly with proper Tajweed, step by step with your teacher in class.",
+        "In-person only"
+      ],
+      "links": [
+        "/programs"
+      ],
+      "images": [
+        "/uma/programs-quran.webp"
+      ],
+      "alts": [
+        "A boy reads from the Qur’an in class"
+      ],
+      "label": "Quran: photo",
+      "ar": [
+        "البرامج",
+        "القرآن والتجويد",
+        "القرآن والتجويد",
+        "اقرأ القرآن قراءة صحيحة بالتجويد، خطوة بخطوة مع معلمك في الفصل.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-28": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p><a class=\"um-more\" href=\"__L0__\">__T4__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T5__</h3><p>__T6__</p><a class=\"um-more\" href=\"__L1__\">__T7__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T8__</h3><p>__T9__</p><a class=\"um-more\" href=\"__L2__\">__T10__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
+      "texts": [
+        "Explore the paths",
+        "Start from the letters, improve your recitation, or understand what you read.",
+        "Quran Reading",
+        "From letters and vowels to words, verses and surahs.",
+        "Learn more",
+        "Tajweed",
+        "Articulation points, letter characteristics, elongation and stopping.",
+        "Learn more",
+        "Quranic Arabic",
+        "Understand the vocabulary and grammar of the verses you read.",
+        "Learn more"
+      ],
+      "links": [
+        "/quran",
+        "/tajweed",
+        "/quranic-arabic"
+      ],
+      "images": [
+        "/uma/children-quran.webp",
+        "/uma/life-quran.webp",
+        "/uma/women-quran.webp"
+      ],
+      "alts": [
+        "A boy reads from the Qur’an",
+        "Children read the Qur’an in a circle with their teacher",
+        "A woman reads from the Qur’an"
+      ],
+      "label": "Quran learning paths",
+      "ar": [
+        "تعرّف على المسارات",
+        "ابدأ من الحروف، أو حسّن تلاوتك، أو افهم ما تقرأ.",
+        "قراءة القرآن",
+        "من الحروف والحركات إلى الكلمات والآيات والسور.",
+        "اعرف المزيد",
+        "التجويد",
+        "المخارج والصفات والمدود والوقف.",
+        "اعرف المزيد",
+        "عربية القرآن",
+        "افهم مفردات الآيات التي تقرؤها ونحوها.",
+        "اعرف المزيد"
+      ]
+    },
+    "uma-29": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Programs",
+        "Islamic Studies",
+        "Islamic Studies",
+        "Build a sound understanding of Islam to live with faith, good worship, and noble character.",
+        "In-person only"
+      ],
+      "links": [
+        "/programs"
+      ],
+      "images": [
+        "/uma/islamic-hero.webp"
+      ],
+      "alts": [
+        "A teacher reads a picture book to children in class"
+      ],
+      "label": "Islamic studies: photo",
+      "ar": [
+        "البرامج",
+        "الدراسات الإسلامية",
+        "الدراسات الإسلامية",
+        "فهم سليم للإسلام لنحيا بالإيمان وحسن العبادة ومكارم الأخلاق.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-30": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c4\"><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M4 20v-5a8 8 0 0 1 16 0v5M2.5 20h19M12 7V5.5\"/><path d=\"M13.8 3.8a2 2 0 1 1-1.9-2.3 1.6 1.6 0 0 0 1.9 2.3Z\"/></svg><div><h3>__T2__</h3><p>__T3__</p></div></article><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M11 21v-4.5L7.5 9.8a1.3 1.3 0 0 0-2.3 1l1 3.7L3 11.5V17l4 4M13 21v-4.5l3.5-6.7a1.3 1.3 0 0 1 2.3 1l-1 3.7 3.2-3V17l-4 4M8.5 10V4.5a1.2 1.2 0 0 1 2.4 0V13M15.5 10V4.5a1.2 1.2 0 0 0-2.4 0V13\"/></svg><div><h3>__T4__</h3><p>__T5__</p></div></article><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 6.5C10 4.8 6.5 4.3 2.5 4.5v14c4-.2 7.5.3 9.5 2 2-1.7 5.5-2.2 9.5-2v-14c-4-.2-7.5.3-9.5 2ZM12 6.5v14\"/></svg><div><h3>__T6__</h3><p>__T7__</p></div></article><article class=\"um-icon-card\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"16\" cy=\"8\" r=\"3.2\"/><path d=\"M2 20a6 6 0 0 1 10-4.5A6 6 0 0 1 22 20\"/></svg><div><h3>__T8__</h3><p>__T9__</p></div></article></div></div></div>",
+      "texts": [
+        "What Students Learn",
+        "A balanced program that strengthens belief, nurtures worship, connects with Islamic history, and builds noble character in daily life.",
+        "Faith",
+        "Learn the basics of Islamic belief and strengthen love of Allah.",
+        "Worship",
+        "Understand and practice key acts of worship correctly.",
+        "Seerah",
+        "Explore the life and lessons of the Prophet Muhammad ﷺ and early Muslims.",
+        "Islamic Manners",
+        "Develop good character with kindness, honesty, respect, and responsibility."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Four topics with icons",
+      "ar": [
+        "ماذا يتعلم الطلاب؟",
+        "برنامج متوازن يقوّي العقيدة وينمّي العبادة ويربط الطلاب بالتاريخ الإسلامي ويبني مكارم الأخلاق في الحياة اليومية.",
+        "الإيمان",
+        "أساسيات العقيدة الإسلامية وتقوية محبة الله.",
+        "العبادة",
+        "فهم العبادات الأساسية وأداؤها أداءً صحيحًا.",
+        "السيرة",
+        "حياة النبي محمد ﷺ والمسلمين الأوائل وما فيها من دروس.",
+        "الآداب الإسلامية",
+        "أخلاق حسنة: اللطف والصدق والاحترام والمسؤولية."
+      ]
+    },
+    "uma-31": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p></div></div></div>",
+      "texts": [
+        "Kindness in Practice",
+        "Students put their learning into action through everyday acts of kindness, such as helping classmates, sharing books, and caring for their school community."
+      ],
+      "links": [],
+      "images": [
+        "/uma/islamic-kindness.webp"
+      ],
+      "alts": [
+        "Children share books with one another"
+      ],
+      "label": "Kindness in practice",
+      "ar": [
+        "اللطف في حياتنا",
+        "يطبّق الطلاب ما تعلموه في أفعال يومية لطيفة: مساعدة الزملاء ومشاركة الكتب والعناية بمجتمعهم."
+      ]
+    },
+    "uma-32": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Programs",
+        "English Language",
+        "English Language",
+        "Build strong English skills for confident communication, study, and everyday life.",
+        "In-person only"
+      ],
+      "links": [
+        "/programs"
+      ],
+      "images": [
+        "/uma/english-hero.webp"
+      ],
+      "alts": [
+        "A teacher shows girls an English word card"
+      ],
+      "label": "English: photo",
+      "ar": [
+        "البرامج",
+        "اللغة الإنجليزية",
+        "اللغة الإنجليزية",
+        "مهارات إنجليزية قوية لتواصل واثق وللدراسة والحياة اليومية.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-33": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T1__</h3><p>__T2__</p></article><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T3__</h3><p>__T4__</p></article><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T5__</h3><p>__T6__</p></article><article class=\"um-card um-level\"><h3 class=\"um-pill\">__T7__</h3><p>__T8__</p></article></div></div></div>",
+      "texts": [
+        "Build Core English Skills",
+        "Listening",
+        "Understand and follow clear, everyday English.",
+        "Speaking",
+        "Speak with confidence in real situations.",
+        "Reading",
+        "Read and understand interesting, age-appropriate texts.",
+        "Writing",
+        "Write clear and simple English for everyday purposes."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Four skills",
+      "ar": [
+        "مهارات الإنجليزية الأساسية",
+        "الاستماع",
+        "فهم الإنجليزية اليومية الواضحة ومتابعتها.",
+        "التحدث",
+        "التحدث بثقة في مواقف حقيقية.",
+        "القراءة",
+        "قراءة نصوص شائقة تناسب العمر وفهمها.",
+        "الكتابة",
+        "كتابة إنجليزية واضحة وبسيطة للأغراض اليومية."
+      ]
+    },
+    "uma-34": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p>__T5__</p></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T6__</h3><p>__T7__</p></div></article></div></div></div>",
+      "texts": [
+        "In the Classroom",
+        "Practical, interactive lessons that help learners use English with confidence.",
+        "Partner Conversations",
+        "Practice real-life English through guided conversations with a partner.",
+        "Reading Stories",
+        "Explore fun and meaningful stories to build vocabulary and understanding.",
+        "Writing a Postcard",
+        "Learn to write short, clear messages for real-life situations, like a postcard to a friend."
+      ],
+      "links": [],
+      "images": [
+        "/uma/english-partners.webp",
+        "/uma/english-stories.webp",
+        "/uma/english-postcard.webp"
+      ],
+      "alts": [
+        "Two girls practise a conversation",
+        "A girl reads an English story",
+        "A girl writes a postcard"
+      ],
+      "label": "In the classroom",
+      "ar": [
+        "في الفصل",
+        "دروس عملية وتفاعلية تساعد المتعلمين على استخدام الإنجليزية بثقة.",
+        "محادثات ثنائية",
+        "تدرّب على إنجليزية الحياة في محادثات موجّهة مع زميل.",
+        "قراءة القصص",
+        "قصص ممتعة وهادفة لبناء المفردات والفهم.",
+        "كتابة بطاقة بريدية",
+        "تعلّم كتابة رسائل قصيرة وواضحة لمواقف حقيقية، مثل بطاقة إلى صديق."
+      ]
+    },
+    "uma-35": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><p>__T1__</p><a class=\"btn um-gold\" href=\"__L0__\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Ready to join?",
+        "Give your child the English skills to learn, connect, and grow.",
+        "Contact Admissions"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: English",
+      "ar": [
+        "مستعدون للانضمام؟",
+        "امنح طفلك مهارات الإنجليزية ليتعلم ويتواصل وينمو.",
+        "تواصل مع القبول"
+      ]
+    },
+    "uma-36": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><p class=\"um-place\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><span>__T0__</span></p><h1>__T1__</h1><p class=\"lead\">__T2__</p><span class=\"um-pill\">__T3__</span></div></div></div>",
+      "texts": [
+        "El Rehab, New Cairo",
+        "Life at UMA",
+        "A welcoming, in-person learning environment where children and women grow in knowledge, character, and faith together.",
+        "In-person only"
+      ],
+      "links": [],
+      "images": [
+        "/uma/life-hero.webp"
+      ],
+      "alts": [
+        "Three girls read a book together"
+      ],
+      "label": "Academy life: photo",
+      "ar": [
+        "الرحاب، القاهرة الجديدة",
+        "الحياة في أمة",
+        "بيئة تعليمية حضورية مرحّبة ينمو فيها الأطفال والسيدات معًا في العلم والأخلاق والإيمان.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-37": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p>__T5__</p></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T6__</h3><p>__T7__</p></div></article><article class=\"um-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"um-card-body\"><h3>__T8__</h3><p>__T9__</p></div></article><article class=\"um-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"um-card-body\"><h3>__T10__</h3><p>__T11__</p></div></article><article class=\"um-card\"><img alt=\"__A5__\" loading=\"lazy\" src=\"__I5__\"/><div class=\"um-card-body\"><h3>__T12__</h3><p>__T13__</p></div></article></div></div></div>",
+      "texts": [
+        "A closer look at daily life",
+        "Explore moments from our in-person classes and activities at UMA Academy, where learning, faith, creativity, and community come together.",
+        "Reading Together",
+        "Building a love of reading and learning through shared books and discussion.",
+        "Quran Circle",
+        "Learning and reciting the Quran together with care, focus, and proper Tajweed.",
+        "Creative Projects",
+        "Expressing ideas and learning new skills through hands-on, values-based projects.",
+        "Women’s Classes",
+        "Engaging, in-person classes for women to learn, reflect, and grow together in faith and knowledge.",
+        "Teamwork",
+        "Developing cooperation, respect, and leadership through meaningful group activities.",
+        "Celebrating Progress",
+        "Recognizing effort, growth, and new achievements in a supportive community."
+      ],
+      "links": [],
+      "images": [
+        "/uma/life-reading.webp",
+        "/uma/life-quran.webp",
+        "/uma/life-creative.webp",
+        "/uma/life-women.webp",
+        "/uma/life-teamwork.webp",
+        "/uma/life-progress.webp"
+      ],
+      "alts": [
+        "Two boys read a book together",
+        "Children read the Qur’an in a circle with their teacher",
+        "A girl paints flowers in class",
+        "A women's class in discussion",
+        "Children build a tower together",
+        "A girl receives a certificate from her teacher"
+      ],
+      "label": "Daily life gallery",
+      "ar": [
+        "نظرة أقرب إلى يومنا",
+        "لحظات من حصصنا وأنشطتنا الحضورية في أكاديمية أمة، حيث يجتمع التعلّم والإيمان والإبداع والمجتمع.",
+        "نقرأ معًا",
+        "حب القراءة والتعلّم من خلال الكتب المشتركة والنقاش.",
+        "حلقة القرآن",
+        "تعلّم القرآن وتلاوته معًا بعناية وتركيز وتجويد صحيح.",
+        "مشروعات إبداعية",
+        "تعبير عن الأفكار ومهارات جديدة من خلال مشروعات عملية قائمة على القيم.",
+        "حصص السيدات",
+        "حصص حضورية تفاعلية تتعلم فيها السيدات ويتأملن وينمون معًا في الإيمان والعلم.",
+        "العمل الجماعي",
+        "تعاون واحترام وقيادة من خلال أنشطة جماعية هادفة.",
+        "نحتفل بالتقدّم",
+        "تقدير الجهد والنمو والإنجازات الجديدة في مجتمع داعم."
+      ]
+    },
+    "uma-38": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><p>__T1__</p><a class=\"btn um-gold\" href=\"__L0__\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Ready to join?",
+        "Be part of a learning community for children and women in Egypt.",
+        "Contact Admissions"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: community",
+      "ar": [
+        "مستعدون للانضمام؟",
+        "كونوا جزءًا من مجتمع تعليمي للأطفال والسيدات في مصر.",
+        "تواصل مع القبول"
+      ]
+    },
+    "uma-39": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><h1>__T0__</h1><p class=\"lead\">__T1__</p><div class=\"actions\"><a class=\"btn um-gold\" href=\"__L0__\">__T2__</a></div></div></div></div>",
+      "texts": [
+        "Admissions",
+        "Join UMA Academy’s in-person learning community for international families in Egypt.",
+        "Contact Admissions"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [
+        "/uma/admissions-hero.webp"
+      ],
+      "alts": [
+        "A mother and her son meet the admissions adviser"
+      ],
+      "label": "Admissions: photo",
+      "ar": [
+        "القبول والتسجيل",
+        "انضموا إلى مجتمع أكاديمية أمة الحضوري للعائلات الدولية في مصر.",
+        "تواصل مع القبول"
+      ]
+    },
+    "uma-40": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><ol class=\"um-grid um-c5 um-process\"><li class=\"um-card\"><b class=\"um-num\">01</b><h3>__T2__</h3><p>__T3__</p><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></li><li class=\"um-card\"><b class=\"um-num\">02</b><h3>__T4__</h3><p>__T5__</p><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/></li><li class=\"um-card\"><b class=\"um-num\">03</b><h3>__T6__</h3><p>__T7__</p><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/></li><li class=\"um-card\"><b class=\"um-num\">04</b><h3>__T8__</h3><p>__T9__</p><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/></li><li class=\"um-card\"><b class=\"um-num\">05</b><h3>__T10__</h3><p>__T11__</p><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/></li></ol></div></div>",
+      "texts": [
+        "The Admissions Process",
+        "A simple, clear process to help your child join UMA Academy and start learning in person.",
+        "Contact Us",
+        "Get in touch with our admissions team to begin the process.",
+        "Choose a Program",
+        "Explore our programs and select the right fit for your child.",
+        "Check Your Level",
+        "We assess your child’s current level to ensure the best placement.",
+        "Confirm Your Group",
+        "Receive your child’s group placement based on their level and program.",
+        "Start Classes",
+        "Your child can now begin in-person classes at UMA Academy."
+      ],
+      "links": [],
+      "images": [
+        "/uma/admissions-s1.webp",
+        "/uma/admissions-s2.webp",
+        "/uma/admissions-s3.webp",
+        "/uma/admissions-s4.webp",
+        "/uma/admissions-s5.webp"
+      ],
+      "alts": [
+        "The admissions adviser welcomes a mother",
+        "A mother and her son look at a book",
+        "A boy takes a level assessment",
+        "The adviser confirms the group with a mother",
+        "Two girls in their first class"
+      ],
+      "label": "Admissions steps",
+      "ar": [
+        "خطوات القبول",
+        "خطوات بسيطة وواضحة لينضم طفلك إلى أكاديمية أمة ويبدأ التعلّم حضوريًا.",
+        "تواصل معنا",
+        "تواصل مع فريق القبول لبدء الخطوات.",
+        "اختر البرنامج",
+        "تعرّف على برامجنا واختر الأنسب لطفلك.",
+        "تحديد المستوى",
+        "نقيّم مستوى طفلك الحالي لنضعه في المكان المناسب.",
+        "تأكيد المجموعة",
+        "تعرف مجموعة طفلك حسب مستواه وبرنامجه.",
+        "بدء الحصص",
+        "يبدأ طفلك حصصه الحضورية في أكاديمية أمة."
+      ]
+    },
+    "uma-41": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><a class=\"um-more\" href=\"__L0__\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div></div>",
+      "texts": [
+        "Tuition & Schedules",
+        "For current tuition fees and class availability (in-person only), please contact our team.",
+        "Contact Our Team"
+      ],
+      "links": [
+        "/contact"
+      ],
+      "images": [
+        "/uma/admissions-tuition.webp"
+      ],
+      "alts": [
+        "A boy writes while his classmates study"
+      ],
+      "label": "Tuition and schedules",
+      "ar": [
+        "الرسوم والمواعيد",
+        "لمعرفة الرسوم الحالية والأماكن المتاحة (حضوريًا فقط)، تواصل مع فريقنا.",
+        "تواصل مع فريقنا"
+      ]
+    },
+    "uma-42": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Programs",
+        "Curriculum & Levels",
+        "Curriculum & Levels",
+        "A clear, structured Arabic and Islamic curriculum that helps children and women learn, build skills, and use what they learn with confidence. In-person classes only, in El Rehab, New Cairo.",
+        "In-person only"
+      ],
+      "links": [
+        "/programs"
+      ],
+      "images": [
+        "/uma/curriculum-hero.webp"
+      ],
+      "alts": [
+        "A teacher follows a girl's work in her book"
+      ],
+      "label": "Curriculum: photo",
+      "ar": [
+        "البرامج",
+        "المنهج والمستويات",
+        "المنهج والمستويات",
+        "منهج عربي وإسلامي واضح ومنظّم يساعد الأطفال والسيدات على التعلّم وبناء المهارات واستخدام ما يتعلمونه بثقة. حصص حضورية فقط في الرحاب، القاهرة الجديدة.",
+        "حضوريًا فقط"
+      ]
+    },
+    "uma-43": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T4__</h3><p>__T5__</p></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T6__</h3><p>__T7__</p></div></article></div></div></div>",
+      "texts": [
+        "Learning Pathway",
+        "A simple, step-by-step path that builds understanding, language skills, and confidence.",
+        "Foundations",
+        "Build a strong start in Arabic and Islamic basics through clear, age-appropriate lessons.",
+        "Building Skills",
+        "Develop reading, writing, and understanding with practical, structured practice.",
+        "Independent Practice",
+        "Use Arabic with greater fluency and confidence through reading, writing, and real classroom activities."
+      ],
+      "links": [],
+      "images": [
+        "/uma/curriculum-foundations.webp",
+        "/uma/curriculum-skills.webp",
+        "/uma/curriculum-independent.webp"
+      ],
+      "alts": [
+        "A boy starts writing in his workbook",
+        "A girl reads an Arabic book",
+        "A woman writes on her own"
+      ],
+      "label": "Learning pathway",
+      "ar": [
+        "مسار التعلّم",
+        "مسار بسيط ومتدرج يبني الفهم والمهارات اللغوية والثقة.",
+        "الأساسيات",
+        "بداية قوية في أساسيات العربية والإسلام بدروس واضحة تناسب العمر.",
+        "بناء المهارات",
+        "تطوير القراءة والكتابة والفهم بتدريب عملي منظّم.",
+        "الممارسة المستقلة",
+        "استخدام العربية بطلاقة وثقة أكبر في القراءة والكتابة وأنشطة الفصل."
+      ]
+    },
+    "uma-44": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-book\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div><h3>__T2__</h3><p>__T3__</p></div></article><article class=\"um-card um-book\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div><h3>__T4__</h3><p>__T5__</p></div></article><article class=\"um-card um-book\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div><h3>__T6__</h3><p>__T7__</p></div></article></div></div></div>",
+      "texts": [
+        "Arabic Learning Materials",
+        "Carefully selected, age-appropriate books that support our curriculum at every level.",
+        "At-Takallum",
+        "A practical Arabic series that builds speaking and everyday communication.",
+        "Al-Alami for Children",
+        "A comprehensive Arabic series for young learners.",
+        "Al-Alami for Adults",
+        "A structured series for adult learners to build Arabic step by step."
+      ],
+      "links": [],
+      "images": [
+        "/uma/curriculum-b1.webp",
+        "/uma/curriculum-b2.webp",
+        "/uma/curriculum-b3.webp"
+      ],
+      "alts": [
+        "At-Takallum book",
+        "Al-Alami for Children book",
+        "Al-Alami for Adults book"
+      ],
+      "label": "Learning materials",
+      "ar": [
+        "كتب تعلّم العربية",
+        "كتب مختارة بعناية تناسب العمر وتدعم منهجنا في كل مستوى.",
+        "التكلم",
+        "سلسلة عربية عملية تبني التحدث والتواصل اليومي.",
+        "العالمي للأطفال",
+        "سلسلة عربية شاملة للمتعلمين الصغار.",
+        "العالمي للكبار",
+        "سلسلة منظّمة للكبار لبناء العربية خطوة بخطوة."
+      ]
+    },
+    "uma-45": {
+      "html": "<div class=\"um-section\"><div class=\"wrap um-split\"><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><a class=\"btn um-gold\" href=\"__L0__\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div></div>",
+      "texts": [
+        "Ask About Placement",
+        "Not sure which level is right for you or your child? Talk with our team to find the best fit based on current knowledge and learning goals.",
+        "Ask About Placement"
+      ],
+      "links": [
+        "/placement"
+      ],
+      "images": [
+        "/uma/curriculum-placement.webp"
+      ],
+      "alts": [
+        "Two women talk about the right level"
+      ],
+      "label": "Placement with button",
+      "ar": [
+        "اسأل عن المستوى",
+        "لست متأكدًا من المستوى المناسب لك أو لطفلك؟ تحدث مع فريقنا لنختار الأنسب حسب المستوى الحالي والأهداف.",
+        "اسأل عن المستوى"
+      ]
+    },
+    "uma-46": {
+      "html": "<div class=\"um-hero um-end\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><h1>__T0__</h1><p class=\"lead\">__T1__</p><p class=\"um-sub\">__T2__</p></div></div></div>",
+      "texts": [
+        "Contact Us",
+        "We’re here to help you find the right program for your family at UMA Academy.",
+        "In-person classes only at our campus in Gateway Mall, El Rehab, New Cairo."
+      ],
+      "links": [],
+      "images": [
+        "/uma/contact-hero.webp"
+      ],
+      "alts": [
+        "A member of the admissions team at the reception desk"
+      ],
+      "label": "Contact: photo",
+      "ar": [
+        "تواصل معنا",
+        "نحن هنا لنساعدك في اختيار البرنامج المناسب لعائلتك في أكاديمية أمة.",
+        "حصص حضورية فقط في مقرنا بجيت واي مول، الرحاب، القاهرة الجديدة."
+      ]
+    },
+    "uma-47": {
+      "html": "<div class=\"um-section\"><div class=\"wrap um-grid um-c2\"><article class=\"um-card um-way\"><svg aria-hidden=\"true\" class=\"um-i um-pin\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><div><h2>__T0__</h2><p>__T1__</p><a class=\"btn\" href=\"__L0__\" rel=\"noopener\" target=\"_blank\">__T2__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card um-way\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M3 21l1.4-4.7A9 9 0 1 1 7.8 19.7Z\"/><path d=\"M8.7 8c.3-.6 1.2-.7 1.5 0l.6 1.4c.1.4-.6 1.1-.6 1.4.7 1.4 1.7 2.3 3.1 2.9.4.1 1-.9 1.4-.8l1.5.7c.6.3.4 1.3 0 1.7-2.5 2.2-9.4-3.7-7.5-7.3Z\" fill=\"currentColor\" stroke=\"none\"/></svg><div><h2>__T3__</h2><p>__T4__</p><a class=\"btn um-gold um-wa\" href=\"__L1__\">__T5__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div>",
+      "texts": [
+        "Get Directions",
+        "Visit us at Gateway Mall, El Rehab, New Cairo.",
+        "Get Directions",
+        "WhatsApp Admissions",
+        "Chat with our admissions team for program guidance.",
+        "WhatsApp Admissions"
+      ],
+      "links": [
+        "https://www.google.com/maps/search/?api=1&query=Gateway+Mall+El+Rehab+New+Cairo",
+        "/contact#inquiry"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Directions and WhatsApp",
+      "ar": [
+        "الوصول إلينا",
+        "زورونا في جيت واي مول، الرحاب، القاهرة الجديدة.",
+        "افتح الخريطة",
+        "واتساب القبول",
+        "راسل فريق القبول ليساعدك في اختيار البرنامج.",
+        "راسلنا على واتساب"
+      ]
+    },
+    "uma-48": {
+      "html": "<div class=\"um-section um-mint\" id=\"inquiry\"><div class=\"wrap um-inquiry\"><div class=\"um-inquiry-photos\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/></div><div class=\"um-card\"><h2>__T0__</h2><p>__T1__</p><form class=\"form\" id=\"contact-form\"></form></div></div></div>",
+      "texts": [
+        "Send Us an Inquiry",
+        "Tell us about your interest and we’ll get back to you soon."
+      ],
+      "links": [],
+      "images": [
+        "/uma/contact-class.webp",
+        "/uma/contact-friends.webp"
+      ],
+      "alts": [
+        "A teacher helps two children read",
+        "Three girls talk and learn together"
+      ],
+      "label": "Inquiry form",
+      "ar": [
+        "أرسل استفسارك",
+        "أخبرنا بما يهمك وسنرد عليك قريبًا."
+      ]
+    },
+    "uma-49": {
+      "html": "<div class=\"um-hero um-short\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><h1>__T0__</h1><p class=\"lead\">__T1__</p></div></div></div>",
+      "texts": [
+        "Frequently Asked Questions",
+        "Find clear answers to common questions about UMA Academy and our programs."
+      ],
+      "links": [],
+      "images": [
+        "/uma/faq-hero.webp"
+      ],
+      "alts": [
+        "An admissions adviser talks with a visitor"
+      ],
+      "label": "Questions: photo",
+      "ar": [
+        "الأسئلة الشائعة",
+        "إجابات واضحة عن الأسئلة الشائعة حول أكاديمية أمة وبرامجنا."
+      ]
+    },
+    "uma-50": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-answers\"><article class=\"um-card um-answer\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div><h2>__T0__</h2><p>__T1__</p></div></article><article class=\"um-card um-answer\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div><h2>__T2__</h2><p>__T3__</p></div></article><article class=\"um-card um-answer\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div><h2>__T4__</h2><p>__T5__</p></div></article><article class=\"um-card um-answer\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div><h2>__T6__</h2><p>__T7__</p></div></article><article class=\"um-card um-answer\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div><h2>__T8__</h2><p>__T9__</p></div></article></div></div>",
+      "texts": [
+        "Who can join?",
+        "Children and women from international families living in Egypt.",
+        "Where?",
+        "At Gateway Mall, El Rehab, New Cairo.",
+        "Online classes?",
+        "All classes are in person.",
+        "Subjects?",
+        "Arabic, Quran & Tajweed, Islamic Studies and English.",
+        "Fees?",
+        "Contact admissions for current fees."
+      ],
+      "links": [],
+      "images": [
+        "/uma/faq-join.webp",
+        "/uma/faq-where.webp",
+        "/uma/faq-inperson.webp",
+        "/uma/faq-subjects.webp",
+        "/uma/faq-fees.webp"
+      ],
+      "alts": [
+        "Two smiling children in class",
+        "The front of Gateway Mall",
+        "A teacher sits with two children in class",
+        "A boy reads beside the bookshelves",
+        "The admissions adviser answers a visitor"
+      ],
+      "label": "Questions with photos",
+      "ar": [
+        "من يمكنه الانضمام؟",
+        "الأطفال والسيدات من العائلات الدولية المقيمة في مصر.",
+        "أين تقع الأكاديمية؟",
+        "في جيت واي مول، الرحاب، القاهرة الجديدة.",
+        "هل توجد حصص عن بُعد؟",
+        "كل الحصص حضورية.",
+        "ما المواد التي تدرّسونها؟",
+        "العربية والقرآن والتجويد والدراسات الإسلامية والإنجليزية.",
+        "كم الرسوم؟",
+        "تواصل مع القبول لمعرفة الرسوم الحالية."
+      ]
     }
   }
 }

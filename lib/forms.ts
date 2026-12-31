@@ -29,12 +29,15 @@ const programs: [string, string][] = [
 export const ACADEMY_ZONE = "Africa/Cairo";
 export function requestForm(kind: RequestKind, lang: "en" | "ar") {
   const ar = lang === "ar",
-    t = (en: string, arabic: string) => (ar ? arabic : en);
+    t = (en: string, arabic: string) => (ar ? arabic : en),
+    // Every field of the inquiry form is required, and marked so.
+    label = (title: string) =>
+      kind === "contact" ? "<span>" + title + ' <span class="req" aria-hidden="true">*</span></span>' : title;
   const field = (name: string, title: string, more: string) =>
-    "<label>" + title + '<input name="' + name + '" ' + more + "></label>";
+    "<label>" + label(title) + '<input name="' + name + '" ' + more + "></label>";
   const options = (name: string, title: string, items: [string, string][], empty = "") =>
     "<label>" +
-    title +
+    label(title) +
     '<select required name="' +
     name +
     '">' +
@@ -46,13 +49,15 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
     Object.entries({ action: "request", kind, lang, website: "", ...(kind === "contact" ? {} : { zone: ACADEMY_ZONE }) })
       .map(([k, v]) => '<input type="hidden" name="' + k + '" value="' + v + '">')
       .join("") +
-    field("name", t("Learner or guardian name", "اسم الطالب أو ولي الأمر"), 'type="text" required maxlength="100" autocomplete="name"') +
+    field("name", kind === "contact" ? t("Full name", "الاسم بالكامل") : t("Learner or guardian name", "اسم الطالب أو ولي الأمر"), 'type="text" required maxlength="100" autocomplete="name"') +
     field("email", t("Email", "البريد الإلكتروني"), 'type="email" required maxlength="100" autocomplete="email"') +
     (kind === "contact"
-      ? program +
+      ? options("program", t("Program of interest", "البرنامج المطلوب"), programs.map(([en, arabic]) => [en, t(en, arabic)]), t("Select a program", "اختر البرنامج")) +
         "<label>" +
-        t("Message", "الرسالة") +
-        '<textarea required maxlength="3000" name="body"></textarea></label>'
+        label(t("Message", "الرسالة")) +
+        '<textarea required maxlength="3000" rows="4" name="body" placeholder="' +
+        t("Write your message here…", "اكتب رسالتك هنا…") +
+        '"></textarea></label>'
       : kind === "placement"
         ? field("country", t("Country", "البلد"), 'type="text" required maxlength="80" autocomplete="country-name"') +
           program +
@@ -76,7 +81,7 @@ export function requestForm(kind: RequestKind, lang: "en" | "ar") {
       ? t("We use these details only to arrange your class.", "نستخدم هذه البيانات لترتيب حصتك فقط.")
       : t("We use these details only to answer your request.", "نستخدم هذه البيانات للرد على طلبك فقط.")) +
     '</p><button class="btn" type="submit">' +
-    (kind === "booking" ? t("Book my in-person class", "احجز حصتي الحضورية") : t("Send request", "إرسال الطلب")) +
+    (kind === "booking" ? t("Book my in-person class", "احجز حصتي الحضورية") : kind === "contact" ? t("Send inquiry", "أرسل الاستفسار") : t("Send request", "إرسال الطلب")) +
     '</button><p role="status"></p></div>'
   );
 }

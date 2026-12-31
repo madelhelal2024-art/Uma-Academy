@@ -21,6 +21,7 @@ const SITE_CSS = ["/v18/site.css", "/website.css"];
 // Page groups for the component list, named as the dashboard names them.
 const groups: Record<string, [string, string]> = {
   basic: ["Basic sections", "أقسام أساسية"],
+  uma: ["UMA design", "تصميم أمة"],
   home: ["Home", "الرئيسية"],
   about: ["About", "من نحن"],
   programs: ["Programs", "البرامج"],

@@ -129,7 +129,7 @@ export async function GET(
     const origin = siteOrigin(req.url);
     const line = (path: string, title: string, about = "") =>
       "- [" + title.replace(/[\[\]]/g, "") + "](" + origin + path + ")" + (about ? ": " + about.replace(/\s+/g, " ").trim().slice(0, 160) : "");
-    const core = ["about", "programs", "arabic", "quran", "tajweed", "islamic", "pricing", "placement", "book-class", "contact", "blog"]
+    const core = ["about", "programs", "children", "women", "arabic", "quran-tajweed", "quran", "tajweed", "islamic", "english", "curriculum", "admissions", "academy-life", "pricing", "placement", "book-class", "contact", "blog"]
       .map((n) => [n, published(state, n)] as const)
       .filter(([, p]) => p && !p.noindex)
       .map(([n, p]) => line("/" + n, p!.title, p!.description || p!.blocks[0]?.en.find((x) => x.length > 45) || ""));
@@ -559,6 +559,11 @@ export async function GET(
       .replace("</head>", (_m: string, _at: number, whole: string) => seo(page!, whole) + brandStyle(state, lang) + settingsStyle(settings) + analyticsTags({ ga: secret("GA_ID"), pixel: secret("PIXEL_ID"), adsense: secret("ADSENSE_ID") }, nonce) + "</head>")
       // The footer's social links and the help button's WhatsApp number.
       .replace('<div class="copyright">', () => socialRow(settings, lang) + '<div class="copyright">')
+      // The contact page's WhatsApp button opens the inquiry form until the
+      // academy's number is saved in the website's settings.
+      .replace(/(<a class="btn um-gold um-wa" href=")[^"]*"/g, (all, a) =>
+        settings?.whatsapp ? a + "https://wa.me/" + esc(settings.whatsapp) + '" target="_blank" rel="noopener"' : all,
+      )
       .replace(/<body\b/, () => '<body data-wa="' + (settings?.whatsapp || "") + '"')
       // The offer popup (?promo=1 shows it at once to an administrator).
       // (Before the page's scripts, which look for it when they run.)

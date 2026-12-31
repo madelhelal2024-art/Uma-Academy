@@ -1,3 +1,4 @@
+import { autoDir } from "./direction";
 import model from "./v18.json";
 import dictionary from "./ar.json";
 import { formatArticle } from "./rich.ts";
@@ -120,6 +121,24 @@ export const extras: Record<string, string> = {
   faq: "FAQ",
   picture: "Image",
   cards: "Feature cards",
+  "uma-0": "Welcome photo",
+  "uma-1": "Three strengths",
+  "uma-2": "Program cards",
+  "uma-3": "Photo and text",
+  "uma-18": "Two photos and text",
+  "uma-4": "How to join",
+  "uma-13": "Choose your path",
+  "uma-9": "Mission and vision",
+  "uma-10": "Three values",
+  "uma-24": "Four skills with icons",
+  "uma-26": "Three levels",
+  "uma-34": "In the classroom",
+  "uma-40": "Admissions steps",
+  "uma-44": "Learning materials",
+  "uma-47": "Directions and WhatsApp",
+  "uma-50": "Questions with photos",
+  "uma-22": "Ask about schedules",
+  "uma-6": "Banner: ready to join",
   "home-0": "V18 · Welcome",
   "home-1": "V18 · About",
   "home-2": "V18 · Programs",
@@ -133,15 +152,13 @@ export const extras: Record<string, string> = {
   "methodology-2": "Learning cycle",
 };
 export const dict: Record<string, string> = dictionary;
-// The main menu, in the original academy site's order.
+// The main menu, as in the academy's approved design.
 const initialMenu = [
   ["Home", "الرئيسية", "/"],
+  ["About", "من نحن", "/about"],
   ["Programs", "البرامج", "/programs"],
-  ["About Us", "من نحن", "/about"],
-  ["Library", "المكتبة", "/library"],
-  ["Blog", "المدونة", "/blog"],
-  ["Pricing", "الأسعار", "/pricing"],
-  ["Book a Class", "احجز حصة", "/book-class"],
+  ["Academy Life", "الحياة في الأكاديمية", "/academy-life"],
+  ["Admissions", "القبول", "/admissions"],
   ["Contact Us", "تواصل معنا", "/contact"],
 ];
 // Menus saved before the order changed follow the new default; a menu the
@@ -174,11 +191,13 @@ export function siteMenu(page: Page) {
 }
 // The academy's programs, under "Programs" in the header.
 const programPages = [
+  ["For Children", "للأطفال", "/children"],
+  ["For Women", "للسيدات", "/women"],
   ["Arabic Language", "اللغة العربية", "/arabic"],
-  ["Qur’an Reading", "قراءة القرآن الكريم", "/quran"],
-  ["Tajweed", "التجويد", "/tajweed"],
+  ["Quran & Tajweed", "القرآن والتجويد", "/quran-tajweed"],
   ["Islamic Studies", "الدراسات الإسلامية", "/islamic"],
-  ["Qur’anic Arabic", "عربية القرآن", "/quranic-arabic"],
+  ["English Language", "اللغة الإنجليزية", "/english"],
+  ["Curriculum & Levels", "المنهج والمستويات", "/curriculum"],
 ];
 // Turns the header's Programs link into a dropdown of the programs, keeping
 // the link's own label and a first entry for the programs overview page.
@@ -205,7 +224,7 @@ export function programsMenu(html: string, lang: "en" | "ar") {
             base +
             href +
             '">' +
-            (lang === "ar" ? ar : en) +
+            esc(lang === "ar" ? ar : en) +
             "</a>",
         )
         .join("") +
@@ -297,13 +316,19 @@ export function block(type: string, key: string = crypto.randomUUID()): Block {
 // characters, written from what each page says. The Website Studio can still
 // replace them per page.
 const descriptions: Record<string, [string, string]> = {
-  "home": ["Learn Arabic, the Qur'an and Islamic studies in interactive in-person classes with qualified male and female teachers, for children, teens and adults.", "تعلّم العربية والقرآن والدراسات الإسلامية في حصص حضورية وتفاعلية مع معلّمين ومعلّمات مؤهّلين، للأطفال والناشئين والكبار من الناطقين بغير العربية."],
-  "about": ["UMA Academy is a specialized in-person academy helping non-native speakers learn Arabic, read the Qur'an and understand Islamic studies with in-person lessons.", "أكاديمية أمة أكاديمية حضورية متخصصة تساعد الناطقين بغير العربية على تعلّم اللغة وقراءة القرآن وفهم العلوم الإسلامية بدروس حضورية ومتابعة فردية."],
-  "programs": ["Explore our Arabic, Qur'an, Tajweed, Quranic Arabic and Islamic studies programs: structured, interactive in-person classes designed for every age and level.", "تعرّف على برامجنا في اللغة العربية والقرآن والتجويد وعربية القرآن والدراسات الإسلامية: حصص حضورية منظّمة وتفاعلية تناسب كل عمر ومستوى."],
-  "arabic": ["In-person Arabic classes for non-native speakers: children and adults build listening, speaking, reading and writing with specialist teachers, step by step.", "حصص عربية حضورية للناطقين بغير العربية: يطوّر الأطفال والكبار الاستماع والتحدث والقراءة والكتابة مع معلمين متخصصين ومسار متدرّج يناسب كل مستوى."],
+  "curriculum": ["UMA Academy's curriculum and levels: a clear path from foundations to independent practice, with the At-Takallum and Al-Alami Arabic book series.", "منهج أكاديمية أمة ومستوياتها: مسار واضح من الأساسيات إلى الممارسة المستقلة، مع سلسلتي التكلم والعالمي لتعليم العربية للأطفال والكبار."],
+  "admissions": ["How to join UMA Academy in New Cairo: contact us, choose a program, check your child's level, confirm the group and start in-person classes.", "كيف تنضم إلى أكاديمية أمة في القاهرة الجديدة: تواصل معنا، واختر البرنامج، وحدّد المستوى، وأكّد المجموعة، ثم ابدأ الحصص الحضورية."],
+  "academy-life": ["See daily life at UMA Academy in El Rehab: reading together, Quran circles, creative projects, women's classes, teamwork and celebrating progress.", "شاهد الحياة اليومية في أكاديمية أمة بالرحاب: القراءة معًا وحلقات القرآن والمشروعات الإبداعية وحصص السيدات والعمل الجماعي والاحتفال بالتقدّم."],
+  "english": ["In-person English classes in New Cairo: build listening, speaking, reading and writing through partner conversations, stories and practical writing.", "حصص إنجليزية حضورية في القاهرة الجديدة: استماع وتحدث وقراءة وكتابة من خلال المحادثات الثنائية والقصص والكتابة العملية في الفصل."],
+  "women": ["Women's programs at UMA Academy in New Cairo: in-person Arabic, Quran and Tajweed, Islamic studies and English classes in a supportive community.", "برامج السيدات في أكاديمية أمة بالقاهرة الجديدة: حصص حضورية في العربية والقرآن والتجويد والدراسات الإسلامية والإنجليزية في مجتمع داعم."],
+  "children": ["Children's programs at UMA Academy in El Rehab: Arabic, Quran and Tajweed, Islamic studies and English in a warm, international, in-person environment.", "برامج الأطفال في أكاديمية أمة بالرحاب: العربية والقرآن والتجويد والدراسات الإسلامية والإنجليزية في بيئة تعليمية حضورية دولية ودافئة."],
+  "home": ["In-person Arabic, Quran and Tajweed, Islamic studies and English classes for children and women from international families in El Rehab, New Cairo.", "حصص حضورية في العربية والقرآن والتجويد والدراسات الإسلامية والإنجليزية للأطفال والسيدات من العائلات الدولية في الرحاب بالقاهرة الجديدة."],
+  "about": ["About UMA Academy in New Cairo: our mission, vision and values, and how we work with international families to support each child's learning and faith.", "عن أكاديمية أمة في القاهرة الجديدة: رسالتنا ورؤيتنا وقيمنا، وكيف نعمل مع العائلات الدولية لدعم تعلّم كل طفل ونموه وتقوية إيمانه."],
+  "programs": ["Choose a program at UMA Academy: Arabic, Quran and Tajweed, Islamic studies or English, taught in person to children and women in New Cairo, Egypt.", "اختر برنامجك في أكاديمية أمة: العربية أو القرآن والتجويد أو الدراسات الإسلامية أو الإنجليزية، حضوريًا للأطفال والسيدات في القاهرة الجديدة."],
+  "arabic": ["Learn Arabic in person in New Cairo, from first letters to everyday conversations: listening, speaking, reading and writing at three clear levels.", "تعلّم العربية حضوريًا في القاهرة الجديدة، من الحروف الأولى إلى المحادثات اليومية: استماع وتحدث وقراءة وكتابة في ثلاثة مستويات واضحة."],
   "quran": ["Learn to read the Qur'an in person: classes for children and adults start with letters and vowels, then words, verses and surahs, with direct correction.", "تعلّم قراءة القرآن في حصص حضورية للأطفال والكبار تبدأ بالحروف والحركات ثم الكلمات والآيات والسور، مع معلمين متخصصين وتصحيح مباشر أثناء الحصة."],
   "tajweed": ["Improve your Qur'an recitation in in-person Tajweed classes: articulation points, letter characteristics, elongation and stopping, with teacher correction.", "حسّن تلاوتك للقرآن في حصص تجويد حضورية: المخارج والصفات والمدود والوقف والابتداء، بتدرّج وتطبيق عملي وتصحيح مباشر من المعلم."],
-  "islamic": ["In-person Islamic studies for children and adults: study creed, fiqh and worship, the Prophet's Seerah or hadith with a plan suited to your age and level.", "دراسات إسلامية حضورية للأطفال والكبار: ادرس العقيدة أو الفقه والعبادات أو السيرة النبوية أو الحديث بخطة تناسب عمرك ومستواك وأهدافك."],
+  "islamic": ["In-person Islamic studies in New Cairo: faith, worship, the Prophet's Seerah and Islamic manners, in a balanced program for children and women.", "دراسات إسلامية حضورية في القاهرة الجديدة: الإيمان والعبادة والسيرة النبوية والآداب الإسلامية، في برنامج متوازن للأطفال والسيدات."],
   "attakallum-kids": ["At-Takallum for Kids: a fun, interactive Arabic program based on the At-Takallum series, with stories, songs and games for listening, speaking and reading.", "التكلّم للأطفال: برنامج عربي ممتع وتفاعلي مبني على سلسلة التكلّم، بالقصص والأناشيد والألعاب لتنمية الاستماع والتحدث وبدايات القراءة والكتابة."],
   "arabic-teens": ["Arabic Between Your Hands for Teens (13–17): a structured, interactive in-person Arabic program that builds real communication skills and cultural understanding.", "العربية بين يديك للناشئين (13–17): برنامج عربي متدرّج وتفاعلي حضوري يبني مهارات التواصل الحقيقي والفهم الثقافي لاستخدام العربية بثقة في الحياة اليومية."],
   "arabic-adults": ["Arabic Between Your Hands for Adults: a practical in-person Arabic program for non-native speakers, designed for real-life communication, study, work and travel.", "العربية بين يديك للكبار: برنامج عربي عملي حضوري للناطقين بغير العربية، مصمم للتواصل بثقة في مواقف الحياة اليومية والدراسة والعمل والسفر."],
@@ -313,8 +338,8 @@ const descriptions: Record<string, [string, string]> = {
   "pricing": ["Compare UMA Academy plans: one-to-one or small-group in-person classes, monthly hours from 5 to 40, and a flexible option that fits your goals and schedule.", "قارن باقات أكاديمية أمة: حصص حضورية فردية أو في مجموعات صغيرة، وساعات شهرية من 5 إلى 40، مع خيار مرن يناسب أهدافك وجدولك."],
   "placement": ["Request a free placement test: tell us your learning preferences and our team will arrange an assessment and recommend the right level and program for you.", "اطلب تحديد المستوى مجانًا: أخبرنا بتفضيلاتك الدراسية وسيتواصل معك فريقنا لترتيب التقييم واقتراح المستوى والبرنامج المناسبين لك."],
   "book-class": ["Book an in-person class in Arabic, the Qur'an, Tajweed or Islamic studies: choose the program, day and time that suit you, and our team will confirm with you.", "احجز حصة حضورية في اللغة العربية أو القرآن والتجويد أو الدراسات الإسلامية: اختر البرنامج واليوم والوقت المناسب لك، وسيتواصل معك فريقنا لتأكيد الموعد."],
-  "contact": ["Contact UMA Academy: send us a message or reach us on WhatsApp with questions about classes, programs, schedules and placement. We're here to help.", "تواصل مع أكاديمية أمة: أرسل رسالتك أو راسلنا على واتساب لأي سؤال عن الحصص والبرامج والمواعيد وتحديد المستوى. نحن هنا لمساعدتك."],
-  "faq": ["Answers to common questions about UMA Academy: class duration and scheduling, monthly plans and hours, plan changes and arranging a trial or placement.", "إجابات الأسئلة الشائعة عن أكاديمية أمة: مدة الحصص ومواعيدها، والباقات والساعات الشهرية، وتغيير الباقة، وترتيب حصة تجريبية أو تحديد المستوى."],
+  "contact": ["Contact UMA Academy admissions: visit us at Gateway Mall, El Rehab, New Cairo, send an inquiry, or ask about programs, levels and current fees.", "تواصل مع قسم القبول في أكاديمية أمة: زرنا في جيت واي مول بالرحاب، القاهرة الجديدة، أو أرسل استفسارك عن البرامج والمستويات والرسوم."],
+  "faq": ["Answers about UMA Academy: who can join, where we are in New Cairo, in-person classes, the subjects we teach and how to ask about current fees.", "إجابات عن أكاديمية أمة: من يمكنه الانضمام، وموقعنا في القاهرة الجديدة، والحصص الحضورية، والمواد التي ندرّسها، وكيف تسأل عن الرسوم."],
   "policies": ["UMA Academy policies: learners' privacy and child protection, guardian consent, and the terms for payment, renewal, cancellation and refunds.", "سياسات أكاديمية أمة: خصوصية الطلاب وحماية الأطفال وموافقة ولي الأمر، وشروط الدفع والتجديد والإلغاء والاسترداد، في صفحة واحدة لأولياء الأمور والطلاب."],
   "blog": ["Articles and learning resources from UMA Academy about learning Arabic, reading the Qur'an, Tajweed and Islamic studies for children and adults.", "مقالات وموارد تعليمية من أكاديمية أمة عن تعلّم اللغة العربية وقراءة القرآن الكريم والتجويد والدراسات الإسلامية للأطفال والكبار."],
   "bookstore": ["The UMA Academy library: PDF and interactive books for learning Arabic and the Qur'an, read inside the platform with your account, with free lessons.", "مكتبة أكاديمية أمة: كتب PDF وكتب تفاعلية لتعلّم العربية والقرآن، تقرؤها داخل المنصة بحسابك، ومنها دروس مجانية تبدأ بها الآن."],
@@ -326,9 +351,9 @@ const descriptions: Record<string, [string, string]> = {
 // only; the page's own heading is unchanged. A title renamed in the Website
 // Studio wins.
 export const searchTitles: Record<string, [string, string]> = {
-  "home": ["Arabic & Quran Classes In Person | UMA Academy", "تعلّم العربية والقرآن حضوريًا | أكاديمية أمة"],
-  "about": ["About Our Arabic & Quran Academy | UMA Academy", "من نحن: تعليم العربية والقرآن حضوريًا | أكاديمية أمة"],
-  "programs": ["Arabic, Quran & Islamic Programs | UMA Academy", "برامج العربية والقرآن والدراسات الإسلامية | أكاديمية أمة"],
+  "home": ["Arabic, Quran & Islamic Classes | UMA Academy", "العربية والقرآن في القاهرة الجديدة | أكاديمية أمة"],
+  "about": ["About Us: Mission, Vision, Values | UMA Academy", "من نحن: رسالتنا ورؤيتنا وقيمنا | أكاديمية أمة"],
+  "programs": ["Arabic, Quran & English Programs | UMA Academy", "برامج العربية والقرآن والإنجليزية | أكاديمية أمة"],
   "arabic": ["Learn Arabic: In-Person Classes | UMA Academy", "تعلّم اللغة العربية بحصص حضورية | أكاديمية أمة"],
   "quran": ["Quran Classes for Kids & Adults | UMA Academy", "تعلّم قراءة القرآن حضوريًا للأطفال والكبار | أكاديمية أمة"],
   "tajweed": ["In-Person Tajweed Classes | UMA Academy", "دروس تجويد حضورية مع معلمين متخصصين | أكاديمية أمة"],
@@ -342,13 +367,35 @@ export const searchTitles: Record<string, [string, string]> = {
   "pricing": ["Arabic & Quran Class Plans and Prices | UMA Academy", "أسعار وباقات حصص العربية والقرآن | أكاديمية أمة"],
   "placement": ["Free Arabic & Quran Placement Test | UMA Academy", "اختبار تحديد المستوى مجانًا | أكاديمية أمة"],
   "book-class": ["Book an Arabic or Quran Class | UMA Academy", "احجز حصة حضورية في العربية أو القرآن | أكاديمية أمة"],
-  "contact": ["Contact Us: Arabic & Quran Classes | UMA Academy", "تواصل معنا: حصص العربية والقرآن | أكاديمية أمة"],
+  "contact": ["Contact Admissions, New Cairo | UMA Academy", "تواصل مع القبول في القاهرة الجديدة | أكاديمية أمة"],
   "faq": ["Frequently Asked Questions | UMA Academy", "الأسئلة الشائعة | أكاديمية أمة"],
   "policies": ["Academy Policies and Terms | UMA Academy", "سياسات الأكاديمية وشروطها | أكاديمية أمة"],
   "blog": ["Arabic & Quran Learning Blog | UMA Academy", "مدونة تعلّم العربية والقرآن | أكاديمية أمة"],
   "bookstore": ["Arabic & Quran Books Library | UMA Academy", "مكتبة كتب العربية والقرآن | أكاديمية أمة"],
   "courses": ["Recorded Arabic & Quran Courses | UMA Academy", "دورات العربية والقرآن المسجّلة | أكاديمية أمة"],
   "signup": ["Create Your Free Account | UMA Academy", "أنشئ حسابك المجاني | أكاديمية أمة"],
+  "children": ["Children's Arabic & Quran Programs | UMA Academy", "برامج العربية والقرآن للأطفال | أكاديمية أمة"],
+  "women": ["Women's Arabic & Quran Programs | UMA Academy", "برامج العربية والقرآن للسيدات | أكاديمية أمة"],
+  "english": ["In-Person English Classes, New Cairo | UMA Academy", "حصص اللغة الإنجليزية حضوريًا | أكاديمية أمة"],
+  "academy-life": ["Academy Life: Classes & Activities | UMA Academy", "الحياة في الأكاديمية: حصص وأنشطة | أكاديمية أمة"],
+  "admissions": ["Admissions: How to Join Us | UMA Academy", "القبول والتسجيل: كيف تنضم إلينا | أكاديمية أمة"],
+  "curriculum": ["Arabic Curriculum & Levels | UMA Academy", "منهج العربية والمستويات | أكاديمية أمة"],
+};
+// Names of the pages whose address does not spell their title.
+const pageTitles: Record<string, [string, string]> = {
+  about: ["About Us", "من نحن"],
+  programs: ["Our Programs", "برامجنا"],
+  children: ["Children’s Programs", "برامج الأطفال"],
+  women: ["Women’s Programs", "برامج السيدات"],
+  arabic: ["Arabic Language", "اللغة العربية"],
+  english: ["English Language", "اللغة الإنجليزية"],
+  islamic: ["Islamic Studies", "الدراسات الإسلامية"],
+  "quran-tajweed": ["Quran & Tajweed", "القرآن والتجويد"],
+  "academy-life": ["Academy Life", "الحياة في الأكاديمية"],
+  admissions: ["Admissions", "القبول والتسجيل"],
+  curriculum: ["Curriculum & Levels", "المنهج والمستويات"],
+  contact: ["Contact Us", "تواصل معنا"],
+  faq: ["Frequently Asked Questions", "الأسئلة الشائعة"],
 };
 export function initialPage(slug: string, post = false): Page {
   const title =
@@ -356,7 +403,7 @@ export function initialPage(slug: string, post = false): Page {
       ? "UMA Academy"
       : slug === "book-class"
       ? "Book an In-Person Class"
-      : slug.replaceAll("-", " ").replace(/\b[a-z]/g, (c) => c.toUpperCase());
+      : pageTitles[slug]?.[0] || slug.replaceAll("-", " ").replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const spec = Object.hasOwn(builtins, slug) ? builtins[slug] : null;
   return {
     slug,
@@ -378,6 +425,7 @@ export function initialPage(slug: string, post = false): Page {
           home: "أكاديمية أمة",
         } as Record<string, string>
       )[slug] ||
+      pageTitles[slug]?.[1] ||
       dict[title] ||
       title,
     description: descriptions[slug]?.[0] || "",
@@ -562,7 +610,7 @@ export function validatePage(p: Page) {
       if (n != null)
         check(Number.isFinite(n) && n >= 0 && n <= 140, "Invalid size", 400);
   }
-  for (const singleton of ["pricing-3", "placement-1", "contact-1", "book-class-1"])
+  for (const singleton of ["pricing-3", "placement-1", "contact-1", "uma-48", "book-class-1"])
     check(
       p.blocks.filter((b) => b.type === singleton).length <= 1,
       "Only one instance of each form or price calculator per page",
@@ -684,15 +732,7 @@ function url(raw: string, l: Locale) {
   }
 }
 
-// Written content takes its direction from each paragraph's own first
-// letters: an English paragraph on an Arabic page reads left to right, and
-// an Arabic one on an English page right to left.
-export function autoDir(html: string) {
-  return html.replace(
-    /<(p|li|h[1-6]|blockquote|ul|ol|dt|dd|figcaption|td|th)(\s(?![^>]*\bdir=)[^>]*)?>/gi,
-    (_m, tag: string, rest = "") => "<" + tag + ' dir="auto"' + rest + ">",
-  );
-}
+export { autoDir };
 export function richText(src: string, l: Locale) {
   return formatArticle(src, (path) => url(path, l), esc);
 }

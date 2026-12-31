@@ -65,8 +65,8 @@ test("Public V18 pages, plans, 6 placement fields, Arabic and mobile menu", asyn
 }) => {
   await page.goto("/");
   await expect(page.locator("#logo")).toBeVisible();
-  await expect(page.locator("#home h1")).toContainText("Learn Arabic");
-  await expect(page.locator("#home .ala-card")).toHaveCount(4);
+  await expect(page.locator("#home h1")).toContainText("Learn together.");
+  await expect(page.locator("#home .um-c4 > .um-card")).toHaveCount(4);
   await page.screenshot({ path: "test-results/website.png" });
   await page.goto("/pricing");
   await page.locator("[data-plans] select").first().selectOption("7");
@@ -149,6 +149,7 @@ test("Website shell: 404 page, skip link, forms without scripts, sitemap and cac
   await p.goto("/contact");
   await p.locator("[name=name]").fill("No script");
   await p.locator("[name=email]").fill("noscript@example.test");
+  await p.locator("#contact-form [name=program]").selectOption("Arabic Language");
   await p.locator("[name=body]").fill("Sent without JavaScript");
   await p.locator("#contact-form button").click();
   await expect(p.locator("#contact-form [role=status]")).toContainText("saved");
@@ -996,6 +997,7 @@ test("Account provisioning, user-controlled passwords in test mode, disabled ses
   const f = fresh.locator("#contact-form");
   await f.locator("[name=name]").fill("Review contact");
   await f.locator("[name=email]").fill("review-contact@example.test");
+  await f.locator("[name=program]").selectOption("English Language");
   await f.locator("[name=body]").fill("اختبار الرسائل");
   await f.locator("button").click();
   await expect(f.getByRole("status")).toContainText("تم استلام الطلب");
@@ -1795,7 +1797,7 @@ test("Website and platform: course catalogue, sign-up, free and paid enrolment",
   );
   const visitor = await browser.newPage({ baseURL: base });
   await visitor.goto("/ar/courses");
-  await expect(visitor.locator("#nav")).toContainText("المكتبة");
+  await expect(visitor.locator("footer")).toContainText("المكتبة");
   // Courses live in the library, beside the books; old addresses move there.
   await expect(visitor).toHaveURL(/\/ar\/library\/courses$/);
   await expect(visitor.locator(".library-tabs a")).toHaveText([
@@ -1813,10 +1815,8 @@ test("Website and platform: course catalogue, sign-up, free and paid enrolment",
   await expect(nav.locator(":scope > a")).toHaveText([
     "الرئيسية",
     "من نحن",
-    "المكتبة",
-    "المدونة",
-    "الأسعار",
-    "احجز حصة",
+    "الحياة في الأكاديمية",
+    "القبول",
     "تواصل معنا",
   ]);
   await expect(nav.locator(":scope > details > summary")).toHaveText([
@@ -1826,11 +1826,13 @@ test("Website and platform: course catalogue, sign-up, free and paid enrolment",
   await nav.locator(".programs-menu summary").click();
   await expect(nav.locator(".programs-menu a")).toHaveText([
     "كل البرامج",
+    "للأطفال",
+    "للسيدات",
     "اللغة العربية",
-    "قراءة القرآن الكريم",
-    "التجويد",
+    "القرآن والتجويد",
     "الدراسات الإسلامية",
-    "عربية القرآن",
+    "اللغة الإنجليزية",
+    "المنهج والمستويات",
   ]);
   await nav.locator(".programs-menu summary").click();
   // A category filter still works from the courses page address.
@@ -3843,7 +3845,7 @@ test("SEO: canonical, language versions, sharing cards, structured data, robots 
   expect(about.html.match(/rel="canonical"/g)!.length).toBe(1);
   // The site's own pictures carry their size.
   const home = await head("/");
-  expect(home.html).not.toMatch(/<img (?![^>]*width=)[^>]*src="\/v18\//);
+  expect(home.html).not.toMatch(/<img (?![^>]*width=)[^>]*src="\/(v18|uma)\//);
   expect(home.html).toContain('rel="preload" as="image"');
   // A course page describes the course as shown: price, provider, taught in person.
   const cp = await head("/courses/" + course.id);
@@ -3914,7 +3916,7 @@ test("Search titles: built-in pages have keyword titles; renamed pages and cours
 }) => {
   const titleOf = async (path: string) =>
     /<title>([^<]*)<\/title>/.exec(await (await request.get(path)).text())![1].replace(/&amp;/g, "&");
-  expect(await titleOf("/")).toBe("Arabic & Quran Classes In Person | UMA Academy");
+  expect(await titleOf("/")).toBe("Arabic, Quran & Islamic Classes | UMA Academy");
   expect(await titleOf("/ar/quran")).toBe("تعلّم قراءة القرآن حضوريًا للأطفال والكبار | أكاديمية أمة");
   expect(await titleOf("/library/courses")).toBe("Recorded Arabic & Quran Courses | UMA Academy");
   for (const p of ["/", "/about", "/quran", "/pricing", "/placement", "/book-class", "/contact"])
@@ -4311,7 +4313,7 @@ test("A dashboard page opened in its own tab never shows the Dashboard first; Bo
   await tab.goto("/lms/admin");
   await expect(tab.locator("#content h1")).toHaveText("Dashboard");
 
-  for (const [home, label, to] of [["/", "Book a Class", "/book-class"], ["/ar", "احجز حصة", "/ar/book-class"]]) {
+  for (const [home, label, to] of [["/", "Admissions", "/admissions"], ["/ar", "القبول", "/ar/admissions"]]) {
     await tab.goto(home);
     await tab.locator("#nav").getByRole("link", { name: label, exact: true }).click();
     await expect(tab).toHaveURL(new RegExp(to + "$"));
@@ -4506,35 +4508,47 @@ test("Lesson board: the printed Madani mushaf, two facing pages with tappable wo
   await expect(page.locator(".bd-credit")).toContainText("الملك فهد");
 });
 
-test("Programs page: five programs with who they suit, and a FAQ; program pages' new sections", async ({ page }) => {
+test("The approved design: every page in both languages, its programs, admissions and questions", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/ar/programs");
-  await expect(page.locator(".ala-program")).toHaveCount(5);
-  await expect(page.locator(".ala-program h3")).toHaveText([
-    "برنامج اللغة العربية",
-    "برنامج قراءة القرآن الكريم",
-    "برنامج التجويد",
-    "برنامج الدراسات الإسلامية",
-    "برنامج عربية القرآن",
+  await expect(page.locator("#programs .um-card h3")).toHaveText(["اللغة العربية", "القرآن والتجويد", "الدراسات الإسلامية", "اللغة الإنجليزية"]);
+  expect(await page.locator("#programs .um-card a").evaluateAll((a) => a.map((x) => new URL((x as HTMLAnchorElement).href).pathname))).toEqual([
+    "/ar/arabic", "/ar/quran-tajweed", "/ar/islamic", "/ar/english",
   ]);
-  expect(await page.locator(".ala-program a").evaluateAll((a) => a.map((x) => new URL((x as HTMLAnchorElement).href).pathname))).toEqual([
-    "/ar/arabic", "/ar/quran", "/ar/tajweed", "/ar/islamic", "/ar/quranic-arabic",
-  ]);
-  await expect(page.locator(".ala-faq details")).toHaveCount(7);
-  await expect(page.locator(".ala-lead-panel")).toContainText("حصص حضورية مع معلمين متخصصين");
-  // English stays in step.
-  await page.goto("/programs");
-  await expect(page.locator(".ala-program h3").first()).toHaveText("Arabic Language Program");
-  await expect(page.locator("footer")).toContainText("Qur’an Reading");
-  // Program pages.
+  // One heading, every picture there and described, nothing wider than a phone.
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const slug of ["", "about", "programs", "children", "women", "arabic", "quran-tajweed", "islamic", "english", "academy-life", "admissions", "curriculum", "contact", "faq"])
+    for (const lang of ["", "/ar"]) {
+      const path = lang + "/" + slug;
+      expect((await page.goto(path))!.status(), path).toBe(200);
+      await expect(page.locator("h1"), path).toHaveCount(1);
+      const seen = await page.evaluate(async () => {
+        const pics = [...document.querySelectorAll<HTMLImageElement>("main img")];
+        for (const i of pics) i.loading = "eager";
+        await Promise.all(pics.map((i) => i.decode().catch(() => {})));
+        return {
+          broken: pics.filter((i) => !i.naturalWidth || !i.alt).map((i) => i.src),
+          wide: document.documentElement.scrollWidth - innerWidth,
+          latin: [...document.querySelectorAll("main :is(h1, h2, h3)")].filter((h) => /^[\x20-\x7e]+$/.test(h.textContent || "")).length,
+        };
+      });
+      expect(seen.broken, path).toEqual([]);
+      expect(seen.wide, path).toBeLessThanOrEqual(0);
+      if (lang) expect(seen.latin, path).toBe(0);
+    }
+  await page.goto("/admissions");
+  await expect(page.locator(".um-process li")).toHaveCount(5);
+  await page.goto("/faq");
+  await expect(page.locator(".um-answer")).toHaveCount(5);
+  expect(await page.content()).toContain('"@type":"FAQPage"');
+  // Without the academy's number the WhatsApp button opens the inquiry form.
+  await page.goto("/ar/contact");
+  await expect(page.locator(".um-wa")).toHaveAttribute("href", "/ar/contact#inquiry");
+  // The detailed program pages stay.
   await page.goto("/ar/quran");
   await expect(page.locator(".ala-stage")).toHaveCount(5);
-  await expect(page.locator(".ala-stage h3").nth(4)).toHaveText("القراءة المستقلة");
   await page.goto("/ar/tajweed");
   await expect(page.locator(".ala-stage h3").nth(2)).toHaveText("صفات الحروف ودقة النطق");
-  await page.goto("/ar/islamic");
-  await expect(page.getByRole("heading", { name: "اختر مسارك الدراسي" })).toBeVisible();
-  await page.goto("/ar/arabic");
-  await expect(page.getByRole("heading", { name: "المرحلة الرابعة: المتميزة" })).toBeVisible();
 });
 
 test("Groups: by teacher, classrooms, a class's page and attendance by course", async ({ page }) => {

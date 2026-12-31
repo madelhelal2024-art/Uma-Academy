@@ -1,3 +1,11 @@
 /* Hand-written dark-theme rules for the website (appended to public/dark-site.css). */
 /* The word being read stays dark on gold. */
 html[data-theme="dark"] ::highlight(read-along){background-color:#e1cc7f;color:#14251e}
+/* Gold keeps its dark text on dark pages. */
+html[data-theme="dark"] :is(.btn.um-gold, .um-pill, .um-level h3.um-pill, .um-num, .blog-card .badge) { color: #0d2417; }
+html[data-theme="dark"] .header .links > a:is([href="/contact"], [href="/ar/contact"], [aria-current="page"]), html[data-theme="dark"] .header .links summary[aria-current="page"] { background: #e9bd4f; color: #0d2417; }
+html[data-theme="dark"] #nav a[aria-current="page"] { color: #0d2417; }
+html[data-theme="dark"] .um-place svg circle { fill: #14201a; }
+html[data-theme="dark"] .um-book > img { mix-blend-mode: normal; border-radius: 8px; }
+html[data-theme="dark"] footer.um-footer { background: #101a15 !important; }
+html[data-theme="dark"] :is(.um-statement .um-i, .um-steps li b, .um-card p b) { color: #e9bd4f; }
