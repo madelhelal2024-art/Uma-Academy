@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { operate, record, view, cairoMonth } from "../lib/domain.ts";
+import { readFileSync } from "node:fs";
+import { operate, record, view, cairoMonth, ARCHIVE_DAYS } from "../lib/domain.ts";
 import { addMonths, advanceLeft, cairoDay, contractFor, monthlySummary, payrollFigures, slipPaid, statement } from "../lib/accounts.ts";
 
 function setup() {
@@ -280,4 +281,20 @@ test("a missed class costs what the administration chose in the contract", () =>
   assert.equal(cut({ ...monthly, absentMode: "Share of the salary" }), 1500); // 90 of 240 minutes
   assert.throws(() => cut({ absentMode: "Share of the salary" }), /monthly salaries only/);
   assert.throws(() => cut({ ...monthly, absentMode: "Fixed amount per class" }), /valid amount/);
+});
+
+test("last month can still be calculated on the last day of every month", (c) => {
+  for (const day of ["2026-03-31", "2026-08-31", "2026-12-31", "2027-01-31"]) {
+    c.mock.timers.enable({ apis: ["Date"], now: Date.parse(day + "T20:00:00Z") });
+    const x = setup();
+    x.contract(x.t1, {});
+    x.lesson(x.t1, 1);
+    x.run(x.acc, { action: "payrollPrepare", month: x.month });
+    assert.equal(x.last("payslip").amount, 100, day);
+    c.mock.timers.reset();
+  }
+});
+test("the nightly archive keeps classes as long as the payroll needs them", () => {
+  const days = Number(/academy_archive_old\((\d+)\)/.exec(readFileSync(new URL("../supabase/cron.sql", import.meta.url), "utf8"))[1]);
+  assert.equal(days, ARCHIVE_DAYS);
 });

@@ -33,7 +33,8 @@ function world() {
   const sessions = [60, 60, 45].map((min, i) => {
     // Within this Cairo month and in the past: the start of the month plus
     // a few hours, or an hour ago when the month has only just begun.
-    const first = Date.parse(month + "-01T00:00:00+02:00");
+    // At most four weeks ago, so the 30-day figures count them on the 31st too.
+    const first = Math.max(Date.parse(month + "-01T00:00:00+02:00"), now - 28 * 864e5);
     const start = Math.min(now - 3 * 36e5, first + (i + 1) * 36e5);
     const r = {
       id: crypto.randomUUID(),

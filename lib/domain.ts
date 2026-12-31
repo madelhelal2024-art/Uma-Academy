@@ -298,7 +298,9 @@ export type Row = {
 };
 // Sessions that ended longer ago than this may move to the archive, so new or
 // moved sessions must start later than this to be checked for conflicts.
-export const ARCHIVE_DAYS = 60;
+// Two 31-day months and a day of margin: on the 31st, all of last month's
+// classes are still here for the payroll. Keep supabase/cron.sql the same.
+export const ARCHIVE_DAYS = 63;
 function withinArchiveWindow(start: string) {
   check(
     Date.parse(start) >= Date.now() - ARCHIVE_DAYS * 864e5,
