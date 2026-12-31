@@ -1,7 +1,7 @@
 // Lesson board pages, kept apart from the academy state (see the migration
 // 20261223120000_lesson_board.sql). The caller checks who may read or write.
 import { readFile, rename, writeFile } from "node:fs/promises";
-import { gateway } from "../scripts/bridge.mjs";
+import { gateway } from "./gateway";
 import { hosted, local } from "./server";
 import { Failure } from "./domain";
 

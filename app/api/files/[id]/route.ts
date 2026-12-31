@@ -6,7 +6,9 @@ import {
   fetchFile,
   signedDownload,
   local,
+  own,
 } from "../../../../lib/server";
+import { putFile, streamFile } from "../../../../lib/files";
 import { writeFile, access } from "node:fs/promises";
 export async function GET(
   req: Request,
@@ -66,8 +68,11 @@ export async function GET(
           headers: { Location: link, "Cache-Control": "private, no-store" },
         });
     }
-    return new Response(await fetchFile(id), {
+    const part = own ? await streamFile(id, req.headers.get("range")) : null;
+    return new Response(part ? part.body : await fetchFile(id), {
+      status: part?.status || 200,
       headers: {
+        ...part?.headers,
         "Content-Type": file.mode!,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
@@ -89,18 +94,26 @@ export async function GET(
   }
 }
 
-// Local runs only (tests): the upload a hosted academy sends to storage.
+// The upload Supabase would take itself: for a site with its own disk, and
+// for local runs (tests).
 export async function PUT(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    check(local, "Not found", 404);
+    check(own || local, "Not found", 404);
     const { id } = await params,
       { state } = await load(),
       u = await identify(state),
       file = state.rows.find((r) => r.id === id && r.kind === "file");
     check(u?.role === "admin" && file?.direct, "Not allowed", 403);
+    check(Number(req.headers.get("content-length") || 0) <= 50000000, "Files must be under 50 MB", 413);
+    if (own) {
+      const bytes = new Uint8Array(await req.arrayBuffer());
+      check(bytes.length > 0 && bytes.length <= 50000000, "Files must be under 50 MB", 413);
+      await putFile(id, bytes);
+      return Response.json({ ok: true });
+    }
     const there = await access(".test-state-" + id).then(
       () => true,
       () => false,

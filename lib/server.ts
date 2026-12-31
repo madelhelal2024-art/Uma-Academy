@@ -1,5 +1,6 @@
 import { applyIntegrations } from "./secrets";
-import { gateway } from "../scripts/bridge.mjs";
+import { gateway, own } from "./gateway";
+import { getFile, putFile } from "./files";
 import { createClient } from "@supabase/supabase-js";
 
 import { cookies } from "next/headers";
@@ -26,7 +27,9 @@ import { cleanRich } from "./richtext";
 // Formatted text is cleaned with the full HTML sanitizer on the server.
 richText.clean = cleanRich;
 const env = process.env;
-export const hosted = !!env.SUPABASE_URL;
+// A real database: Supabase, or the academy's own PostgreSQL (`own`).
+export const hosted = own || !!env.SUPABASE_URL;
+export { own };
 export const local = env.ACADEMY_LOCAL === "1" && !env.VERCEL;
 export const preview = !hosted && local;
 const privateKey = () => {
@@ -226,7 +229,9 @@ export async function identify(state: State, renew = true) {
   const u = state.users.find(
     (x) => x.id === t.id && x.enabled && x.epoch === t.epoch,
   );
-  if (!u || !hosted) return u;
+  // With its own database the signed cookie is the session: the account, its
+  // epoch (raised by a new password) and the end date were checked above.
+  if (!u || !hosted || own) return u;
   // Sessions from before renewal existed carry no expiry: the token's own.
   const expires = t.expires || t.until;
   if (expires > now + 30000)
@@ -270,6 +275,16 @@ export async function limit(key: string, count: number, windowMs = 60000) {
   const ok = await gateway("rate", { key: hashed, cap: count, window: windowMs }).catch(() => true);
   check(ok !== false, "Too many requests, try later", 429);
 }
+// A new database has no accounts. The administrator named in the server's
+// settings is made at their first sign-in, and never once any account exists.
+export async function firstAdmin(snapshot: Snapshot, p: any) {
+  const { ACADEMY_FIRST_ADMIN: email, ACADEMY_FIRST_PASSWORD: password } = env;
+  if (!own || snapshot.state.users.length || !email || !password) return;
+  if (typeof p.email !== "string" || typeof p.password !== "string") return;
+  if (p.email.trim().toLowerCase() !== email.trim().toLowerCase() || !same(p.password, password)) return;
+  await createUser(snapshot.state, { role: "admin", name: "Administrator", email, password });
+  await save(snapshot);
+}
 export async function login(s: State, p: any) {
   const email = mail(p.email),
     pass = str(p.password, 128, true);
@@ -279,7 +294,10 @@ export async function login(s: State, p: any) {
     refresh = "",
     expires = 0;
   const until = Date.now() + sessionDays * 24 * 3600000;
-  if (hosted) {
+  if (own) {
+    const valid = await gateway("verify", { id: u?.id, password: pass });
+    check(u && valid === true, "Invalid credentials or inactive account", 401);
+  } else if (hosted) {
     const { data, error } = await createClient(
       env.SUPABASE_URL!,
       env.SUPABASE_PUBLISHABLE_KEY!,
@@ -400,7 +418,8 @@ export async function createUser(s: State, p: any, made = new Map<string, string
   s.users.push({ id, name, email, role, enabled: true, hash, epoch: 1 });
 }
 export async function storeFile(id: string, bytes: Buffer, mime: string) {
-  if (hosted) {
+  if (own) await putFile(id, bytes);
+  else if (hosted) {
     await gateway("upload", { id, file: bytes.toString("base64"), mime });
   } else if (local) await writeFile(".test-state-" + id, bytes);
   else throw new Failure("Storage unavailable", 503);
@@ -409,15 +428,16 @@ export async function storeFile(id: string, bytes: Buffer, mime: string) {
 // upload link, and a short-lived download link. Locally (tests) the file
 // route itself takes the upload.
 export async function signedUpload(id: string): Promise<string> {
-  if (hosted) return (await gateway("uploadUrl", { id })).url;
-  if (local) return "/api/files/" + id;
+  if (hosted && !own) return (await gateway("uploadUrl", { id })).url;
+  if (own || local) return "/api/files/" + id;
   throw new Failure("Storage unavailable", 503);
 }
 export async function signedDownload(id: string, name?: string) {
-  if (hosted) return (await gateway("downloadUrl", { id, name })).url as string;
+  if (hosted && !own) return (await gateway("downloadUrl", { id, name })).url as string;
   return null;
 }
 export async function fetchFile(id: string) {
+  if (own) return getFile(id);
   if (hosted) {
     return await gateway("download", { id });
   }
@@ -483,7 +503,7 @@ function oauthClient(store: Map<string, string>) {
   });
 }
 export async function googleStart(origin: string, next: string) {
-  check(hosted && env.SUPABASE_PUBLISHABLE_KEY, "Google sign-in is not available here", 503);
+  check(hosted && !own && env.SUPABASE_PUBLISHABLE_KEY, "Google sign-in is not available here", 503);
   const store = new Map<string, string>();
   const { data, error } = await oauthClient(store).auth.signInWithOAuth({
     provider: "google",

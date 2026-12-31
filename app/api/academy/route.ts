@@ -10,6 +10,8 @@ import {
   personal,
   history,
   storeFile,
+  firstAdmin,
+  own,
   signedUpload,
   limit,
   errorResponse,
@@ -151,7 +153,10 @@ export async function POST(req: NextRequest) {
     ).replace(/\/$/, "");
     let snapshot = await load(),
       s = snapshot.state;
-    if (p.action === "login") return Response.json({ role: await login(s, p) });
+    if (p.action === "login") {
+      await firstAdmin(snapshot, p);
+      return Response.json({ role: await login(s, p) });
+    }
     if (p.action === "signup") {
       // Learners and parents make their own account from the website, and a
       // learner can join a free course in the same step.
@@ -417,7 +422,7 @@ export async function POST(req: NextRequest) {
       check(bytes.length <= 50000000, "Files must be under 50 MB", 400);
       const id = crypto.randomUUID();
       const name = decodeURIComponent(new URL(lesson!.url!).pathname.split("/").pop() || "lesson.pdf");
-      if (bytes.length < 4000000) await storeFile(id, bytes, "application/pdf");
+      if (own || bytes.length < 4000000) await storeFile(id, bytes, "application/pdf");
       else {
         const put = await fetch(await signedUpload(id), {
           method: "PUT",

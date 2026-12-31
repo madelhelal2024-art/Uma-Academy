@@ -35,7 +35,7 @@ export default {
   poweredByHeader: false,
   devIndicators: false,
   experimental: { cpus: 2 },
-  serverExternalPackages: ["@supabase/supabase-js"],
+  serverExternalPackages: ["@supabase/supabase-js", "pg"],
   // Only production may be indexed. Preview and local builds stay hidden.
   async headers() {
     return live
