@@ -55,10 +55,7 @@ export function knowledge(s: State) {
       .join("\n");
     if (text)
       out.push(
-        `## Page /${slug === "home" ? "" : slug} (${p.title})\n${text}` +
-          (slug === "pricing"
-            ? `\nHourly plan rates (USD): ${p.rates.join(", ")}`
-            : ""),
+        `## Page /${slug === "home" ? "" : slug} (${p.title})\n${text}`,
       );
   }
   const courses = s.rows.filter(
@@ -150,12 +147,10 @@ export function turns(v: unknown): Turn[] {
 
 export async function assist(s: State, conversation: Turn[], lang: Locale) {
   // First the academy's own stored answers; the AI only for anything else.
-  const rates = published(s, "pricing")?.rates || [12, 11, 10];
   const stored = storedAnswer(
     s,
     conversation[conversation.length - 1].text,
     lang,
-    rates,
   );
   if (stored)
     return { answer: stored, offerWhatsapp: false, ready: true, stored: true };

@@ -40,3 +40,11 @@ test("Every Learn more link says what it is about", () => {
     for (const m of t.html.matchAll(/class="um-more"[^>]*>__T(\d+)__(.*?)<\/a>/gs))
       if (t.texts[m[1]] === "Learn more") assert.match(m[2], /class="um-about">: __T\d+__/, k);
 });
+test("Privacy and policies are real pages, with no preview wording or prices from elsewhere", () => {
+  const { pages, templates } = JSON.parse(read("lib/v18.json"));
+  const words = (p) => pages[p].layers.flatMap((k) => [...templates[k].texts, ...(templates[k].ar || [])]).join(" ");
+  assert.match(words("privacy"), /Children.*سياسة الخصوصية|سياسة الخصوصية.*Children/s);
+  assert.match(words("policies"), /retake it once/);
+  for (const p of Object.keys(pages).filter((p) => p !== "layout"))
+    assert.doesNotMatch(words(p), /placeholder|fictional|in preview|Hours\/month/i, p);
+});

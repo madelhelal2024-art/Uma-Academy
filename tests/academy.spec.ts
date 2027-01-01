@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 const base = "http://127.0.0.1:" + (process.env.E2E_PORT || 3215);
 const act = async (page: Page, p: any, expected = 200) => {
   const send = () =>
@@ -66,11 +67,12 @@ test("Public V18 pages, plans, 6 placement fields, Arabic and mobile menu", asyn
   await page.goto("/");
   await expect(page.locator("#logo")).toBeVisible();
   await expect(page.locator("#home h1")).toContainText("Learn together.");
-  await expect(page.locator("#home .um-c4 > .um-card")).toHaveCount(4);
+  await expect(page.locator("#home .um-c4 > .um-card:has(img)")).toHaveCount(4);
   await page.screenshot({ path: "test-results/website.png" });
+  // No price is shown: admissions gives the current fees.
   await page.goto("/pricing");
-  await page.locator("[data-plans] select").first().selectOption("7");
-  await expect(page.locator(".price span").first()).toHaveText("$84.00");
+  await expect(page.locator("h1")).toHaveText("Fees");
+  await expect(page.locator("main")).not.toContainText("$");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -3538,7 +3540,7 @@ test("Website help button: WhatsApp or the assistant", async ({ page }) => {
   await panel.getByLabel("اكتب سؤالك…").fill("كم سعر الحصة؟");
   await panel.getByRole("button", { name: "إرسال" }).click();
   await expect(panel.locator(".help-msg.assistant").last()).toContainText(
-    "دولار للساعة",
+    "قسم القبول",
   );
   await expect(
     panel
@@ -3579,9 +3581,20 @@ test("Live-class plan: subscribe, pay at checkout, subscription opens", async ({
   browser,
 }) => {
   await sign(page, "admin");
+  // The academy's own page has no price list; one built in the studio still sells plans.
+  const plansSection = JSON.parse(readFileSync("lib/v18.json", "utf8")).templates["pricing-3"].texts;
+  await act(page, {
+    action: "publication", base: "",
+    page: {
+      slug: "monthly-plans", post: false, title: "Monthly plans", arTitle: "الخطط الشهرية", description: "", arDescription: "", canonical: "", share: "",
+      noindex: false, nofollow: false, sitemap: true, menu: [{ en: "Home", ar: "الرئيسية", href: "/" }], rates: [12, 11, 10],
+      blocks: [{ key: "plans", type: "pricing-3", en: plansSection, ar: plansSection, style: {}, images: [], links: [], alts: [] }],
+    },
+  });
   const learner = await browser.newPage();
   await sign(learner, "student");
-  await learner.goto("/pricing");
+  await learner.goto("/monthly-plans");
+  await expect(learner.locator("[data-plans] .price span").first()).toHaveText("$60.00");
   const plan = learner.locator("[data-plans] .plan").nth(1);
   await plan.locator("select").selectOption("10");
   await plan.locator("[data-plan]").click();
@@ -3917,7 +3930,7 @@ test("Search titles: built-in pages have keyword titles; renamed pages and cours
   const titleOf = async (path: string) =>
     /<title>([^<]*)<\/title>/.exec(await (await request.get(path)).text())![1].replace(/&amp;/g, "&");
   expect(await titleOf("/")).toBe("Arabic, Quran & Islamic Classes | UMA Academy");
-  expect(await titleOf("/ar/quran")).toBe("تعلّم قراءة القرآن حضوريًا للأطفال والكبار | أكاديمية أمة");
+  expect(await titleOf("/ar/quran")).toBe("تعلّم قراءة القرآن في الرحاب | أكاديمية أمة");
   expect(await titleOf("/library/courses")).toBe("Recorded Arabic & Quran Courses | UMA Academy");
   for (const p of ["/", "/about", "/quran", "/pricing", "/placement", "/book-class", "/contact"])
     expect((await titleOf(p)).length).toBeLessThanOrEqual(60);
@@ -4509,15 +4522,15 @@ test("Lesson board: the printed Madani mushaf, two facing pages with tappable wo
 });
 
 test("The approved design: every page in both languages, its programs, admissions and questions", async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   await page.goto("/ar/programs");
-  await expect(page.locator("#programs .um-card h3")).toHaveText(["اللغة العربية", "القرآن والتجويد", "الدراسات الإسلامية", "اللغة الإنجليزية"]);
+  await expect(page.locator("#programs .um-card:has(img) h3")).toHaveText(["اللغة العربية", "القرآن والتجويد", "الدراسات الإسلامية", "اللغة الإنجليزية"]);
   expect(await page.locator("#programs .um-card a").evaluateAll((a) => a.map((x) => new URL((x as HTMLAnchorElement).href).pathname))).toEqual([
     "/ar/arabic", "/ar/quran-tajweed", "/ar/islamic", "/ar/english",
   ]);
   // One heading, every picture there and described, nothing wider than a phone.
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const slug of ["", "about", "programs", "children", "women", "arabic", "quran-tajweed", "islamic", "english", "academy-life", "admissions", "curriculum", "contact", "faq"])
+  for (const slug of ["", "about", "programs", "children", "women", "arabic", "quran-tajweed", "islamic", "english", "academy-life", "admissions", "curriculum", "contact", "faq", "quran", "tajweed", "quranic-arabic", "attakallum-kids", "arabic-teens", "arabic-adults", "methodology", "pricing", "placement", "policies", "privacy"])
     for (const lang of ["", "/ar"]) {
       const path = lang + "/" + slug;
       expect((await page.goto(path))!.status(), path).toBe(200);

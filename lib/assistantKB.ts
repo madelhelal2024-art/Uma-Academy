@@ -37,13 +37,7 @@ const words = (t: string) =>
     .map((w) => w.replace(/^(وال|بال|كال|فال|لل|ال)(?=\p{L}{2,})/u, ""))
     .filter((w) => w.length > 1);
 
-const plans = [
-  ["Starter", "البداية", 5, 8],
-  ["Standard", "الأساسية", 9, 13],
-  ["Premium", "المكثّفة", 14, 40],
-] as const;
-
-function entries(s: State, rates: number[]): Entry[] {
+function entries(s: State): Entry[] {
   const list: Entry[] = [
     {
       keys: [
@@ -74,24 +68,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "much",
         "subscription",
       ],
-      ar:
-        "خطط الدراسة الشهرية بالساعة:\n" +
-        plans
-          .map(
-            ([, n, a, b], i) =>
-              `- ${n}: من ${a} إلى ${b} ساعة شهريًا، ${rates[i]} دولار للساعة`,
-          )
-          .join("\n") +
-        `\nمثال: ${plans[0][2]} ساعات في خطة البداية = ${plans[0][2] * rates[0]} دولار شهريًا. التفاصيل والمقارنة في صفحة /pricing.`,
-      en:
-        "Monthly plans, priced by the hour:\n" +
-        plans
-          .map(
-            ([n, , a, b], i) =>
-              `- ${n}: ${a} to ${b} hours a month, $${rates[i]} per hour`,
-          )
-          .join("\n") +
-        `\nFor example, ${plans[0][2]} hours on the Starter plan = $${plans[0][2] * rates[0]} a month. Details and a comparison are on /pricing.`,
+      ar: "تختلف الرسوم حسب البرنامج والمستوى والجدول، ويرسل لك قسم القبول المبلغ الحالي من /contact. تحديد المستوى مجاني. لا تُسترد رسوم المستوى إلا إذا ألغت الأكاديمية الحصص أو غيّرت مواعيدها. التفاصيل في /pricing.",
+      en: "Fees depend on the program, the level and the timetable; admissions will send you the current amount from /contact. The placement test is free. Fees for a level are not refunded, unless the academy cancels the classes or changes their schedule. Details are on /pricing.",
     },
     {
       keys: [
@@ -109,8 +87,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "teach",
         "subjects",
       ],
-      ar: "نقدم أربعة برامج: اللغة العربية لغير الناطقين بها، والدراسات الإسلامية (العقيدة والسيرة والعبادات والقيم)، وعربية القرآن (فهم لغة القرآن بالمفردات والقواعد)، والقرآن والتجويد (التلاوة والحفظ وأحكام التجويد). التفاصيل في /programs.",
-      en: "We offer four programmes: Arabic for non-native speakers, Islamic Studies (faith, Seerah, worship and values), Qur'anic Arabic (understanding the language of the Qur'an through vocabulary and grammar), and Qur'an & Tajweed (recitation, memorisation and Tajweed rules). Details are on /programs.",
+      ar: "نقدم أربعة برامج حضورية للأطفال والسيدات: اللغة العربية، والقرآن والتجويد (ومعه عربية القرآن)، والدراسات الإسلامية، واللغة الإنجليزية. التفاصيل في /programs.",
+      en: "We offer four in-person programmes for children and women: Arabic, Quran & Tajweed (with Quranic Arabic), Islamic Studies and English. Details are on /programs.",
     },
     {
       keys: [
@@ -154,8 +132,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "age",
         "ages",
       ],
-      ar: "برامجنا لكل الأعمار والمستويات: الأطفال والمراهقون والكبار، بمعلمين ومعلمات مؤهلين ومنهج متدرج خطوة بخطوة.",
-      en: "Our programmes are for all ages and levels: children, teens and adults, with qualified male and female teachers and a structured step-by-step curriculum.",
+      ar: "مسارات العربية والقرآن للأطفال من 5 إلى 15 سنة: «أبطال القرآن» من 5 إلى 9 سنوات، و«جيل التميز» من 10 إلى 15 سنة. وللسيدات حصص خاصة بهن. المزيد في /children و/women.",
+      en: "Our Arabic and Quran tracks for children are for ages 5 to 15: Quran Heroes (5 to 9) and Youth Excellence (10 to 15). Women have classes of their own. More on /children and /women.",
     },
     {
       keys: [
@@ -182,8 +160,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "classes",
         "class",
       ],
-      ar: "الحصص حضورية وتفاعلية، فردية أو في مجموعات صغيرة، مع معلمين ومعلمات. الفردي يعطيك خطة مخصصة واهتمامًا كاملًا، والمجموعات الصغيرة تضيف أنشطة جماعية وتدريبًا مع الزملاء. المقارنة في /pricing.",
-      en: "Classes are in person and interactive, one-to-one or in small groups, with male and female teachers. One-to-one gives you a personal plan and the teacher's full attention; small groups add group activities and practice with classmates. See the comparison on /pricing.",
+      ar: "كل الحصص حضورية في جيت واي مول بالرحاب، في مجموعات حسب العمر والمستوى. لأي ترتيب آخر اسأل قسم القبول من /contact.",
+      en: "All classes are in person at Gateway Mall, El Rehab, in groups by age and level. For any other arrangement, ask admissions from /contact.",
     },
     {
       keys: [
@@ -375,12 +353,11 @@ export function storedAnswer(
   s: State,
   question: string,
   lang: Lang,
-  rates: number[],
 ) {
   const asked = new Set(words(question));
   if (!asked.size) return null;
   let best: { entry: Entry; score: number } | null = null;
-  for (const entry of entries(s, rates)) {
+  for (const entry of entries(s)) {
     const keys = new Set(entry.keys.map((k) => words(k)[0] || normalize(k)));
     let score = 0;
     for (const w of asked)

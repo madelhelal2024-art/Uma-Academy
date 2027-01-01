@@ -6,8 +6,10 @@
         "uma-0",
         "uma-1",
         "uma-2",
+        "uma-home-why",
         "uma-3",
         "uma-4",
+        "uma-home-faq",
         "uma-5"
       ]
     },
@@ -15,8 +17,10 @@
       "cls": "page uma",
       "layers": [
         "uma-8",
+        "uma-about-story",
         "uma-9",
         "uma-10",
+        "uma-about-how",
         "uma-11",
         "uma-7"
       ]
@@ -27,7 +31,9 @@
         "uma-12",
         "uma-13",
         "uma-14",
+        "uma-programs-start",
         "uma-15",
+        "uma-programs-faq",
         "uma-7"
       ]
     },
@@ -35,9 +41,12 @@
       "cls": "page uma",
       "layers": [
         "uma-23",
+        "uma-arabic-intro",
         "uma-24",
         "uma-25",
         "uma-26",
+        "uma-arabic-ages",
+        "uma-arabic-faq",
         "uma-7"
       ]
     },
@@ -67,33 +76,33 @@
       ]
     },
     "attakallum-kids": {
-      "cls": "page courses-page q9-page kids11-page",
+      "cls": "page uma",
       "layers": [
-        "attakallum-kids-0",
-        "attakallum-kids-1",
-        "attakallum-kids-2",
-        "attakallum-kids-3",
-        "attakallum-kids-4"
+        "uma-kids-hero",
+        "uma-kids-week",
+        "uma-kids-goals",
+        "uma-kids-faq",
+        "uma-arabic-place"
       ]
     },
     "arabic-teens": {
-      "cls": "page courses-page q9-page kids11-page teens12-page",
+      "cls": "page uma",
       "layers": [
-        "arabic-teens-0",
-        "arabic-teens-1",
-        "arabic-teens-2",
-        "arabic-teens-3",
-        "arabic-teens-4"
+        "uma-teens-hero",
+        "uma-teens-intro",
+        "uma-teens-skills",
+        "uma-teens-faq",
+        "uma-arabic-place"
       ]
     },
     "arabic-adults": {
-      "cls": "page courses-page q9-page kids11-page teens12-page adults13-page",
+      "cls": "page uma",
       "layers": [
-        "arabic-adults-0",
-        "arabic-adults-1",
-        "arabic-adults-2",
-        "arabic-adults-3",
-        "arabic-adults-4"
+        "uma-adults-hero",
+        "uma-adults-life",
+        "uma-adults-levels",
+        "uma-adults-faq",
+        "uma-arabic-place"
       ]
     },
     "islamic": {
@@ -101,7 +110,9 @@
       "layers": [
         "uma-29",
         "uma-30",
+        "uma-islamic-ages",
         "uma-31",
+        "uma-islamic-faq",
         "uma-7"
       ]
     },
@@ -110,18 +121,19 @@
       "layers": [
         "uma-27",
         "uma-28",
+        "uma-qt-choose",
+        "uma-qt-faq",
         "uma-7"
       ]
     },
     "pricing": {
-      "cls": "page v7-page v7-pricing",
+      "cls": "page uma",
       "layers": [
-        "pricing-0",
-        "pricing-1",
-        "pricing-2",
-        "pricing-3",
-        "pricing-4",
-        "pricing-5"
+        "uma-fees-hero",
+        "uma-fees-what",
+        "uma-fees-steps",
+        "uma-fees-faq",
+        "uma-7"
       ]
     },
     "faq": {
@@ -129,6 +141,7 @@
       "layers": [
         "uma-49",
         "uma-50",
+        "uma-faq-more",
         "uma-6"
       ]
     },
@@ -142,12 +155,13 @@
       ]
     },
     "methodology": {
-      "cls": "page",
+      "cls": "page uma",
       "layers": [
-        "methodology-0",
-        "methodology-1",
-        "methodology-2",
-        "methodology-3"
+        "uma-method-hero",
+        "uma-method-lesson",
+        "uma-method-believe",
+        "uma-method-home",
+        "uma-6"
       ]
     },
     "blog": {
@@ -159,17 +173,20 @@
       ]
     },
     "policies": {
-      "cls": "page",
+      "cls": "page uma",
       "layers": [
-        "policies-0",
-        "policies-1"
+        "uma-policies-title",
+        "uma-policies-text",
+        "uma-7"
       ]
     },
     "placement": {
       "cls": "page",
       "layers": [
         "placement-0",
-        "placement-1"
+        "placement-1",
+        "uma-place-steps",
+        "uma-place-faq"
       ]
     },
     "book-class": {
@@ -188,11 +205,13 @@
       ]
     },
     "quranic-arabic": {
-      "cls": "page",
+      "cls": "page uma",
       "layers": [
-        "quranic-arabic-0",
-        "quranic-arabic-1",
-        "quranic-arabic-2"
+        "uma-qa-hero",
+        "uma-qa-intro",
+        "uma-qa-books",
+        "uma-qa-faq",
+        "uma-qa-place"
       ]
     },
     "layout": {
@@ -221,7 +240,10 @@
       "layers": [
         "uma-16",
         "uma-17",
+        "uma-children-tracks",
+        "uma-children-day",
         "uma-18",
+        "uma-children-faq",
         "uma-6"
       ]
     },
@@ -230,8 +252,10 @@
       "layers": [
         "uma-19",
         "uma-20",
+        "uma-women-who",
         "uma-21",
         "uma-22",
+        "uma-women-faq",
         "uma-6"
       ]
     },
@@ -241,6 +265,7 @@
         "uma-32",
         "uma-33",
         "uma-34",
+        "uma-english-faq",
         "uma-35"
       ]
     },
@@ -249,6 +274,7 @@
       "layers": [
         "uma-36",
         "uma-37",
+        "uma-life-habits",
         "uma-38"
       ]
     },
@@ -257,7 +283,9 @@
       "layers": [
         "uma-39",
         "uma-40",
+        "uma-admissions-ready",
         "uma-41",
+        "uma-admissions-faq",
         "uma-6"
       ]
     },
@@ -267,8 +295,17 @@
         "uma-42",
         "uma-43",
         "uma-44",
+        "uma-curriculum-move",
         "uma-45",
         "uma-6"
+      ]
+    },
+    "privacy": {
+      "cls": "page uma",
+      "layers": [
+        "uma-privacy-title",
+        "uma-privacy-text",
+        "uma-7"
       ]
     }
   },
@@ -987,10 +1024,10 @@
       "texts": [
         "Home",
         "Programs",
-        "Program two",
-        "Learn to Read",
-        "the Qur’an",
-        "In-person classes for children and adults who are non-native speakers of Arabic. Start with the letters and short vowels, then move on to reading words, verses and surahs, with specialist teachers and direct correction in class.",
+        "Quran Reading",
+        "Open the Mushaf",
+        "and read",
+        "In-person classes in El Rehab that take children and women from the first Arabic letter to reading the Quran on their own, one steady step at a time.",
         "Request a Free Placement Test",
         "Placement Test"
       ],
@@ -1010,10 +1047,10 @@
       "ar": [
         "الرئيسية",
         "البرامج",
-        "البرنامج الثاني",
-        "تعلّم قراءة",
-        "القرآن الكريم",
-        "حصص حضورية للأطفال والكبار من الناطقين بغير العربية، تبدأ بتعلّم الحروف والحركات، ثم تتدرج إلى قراءة الكلمات والآيات والسور، مع معلمين متخصصين وتصحيح مباشر أثناء الحصة.",
+        "قراءة القرآن",
+        "افتح المصحف",
+        "واقرأ",
+        "حصص حضورية في الرحاب تأخذ الأطفال والسيدات من أول حرف عربي إلى قراءة القرآن باستقلالية، خطوة ثابتة بعد خطوة.",
         "اطلب تحديد المستوى مجانًا",
         "تحديد المستوى"
       ]
@@ -1021,165 +1058,165 @@
     "quran-1": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols4\"><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article><article class=\"ala-card\"><div class=\"ala-card-body\"><h3>__T13__</h3><p>__T14__</p></div></article></div></div>",
       "texts": [
-        "What will the student learn?",
-        "The letters and their sounds",
-        "Recognise the shapes of the Arabic letters and pronounce them correctly in their different positions.",
-        "Short vowels",
-        "Read letters and words with fathah, dammah and kasrah.",
-        "Long vowels",
-        "Tell short vowels from long vowels and apply them while reading.",
-        "Sukun, shaddah and tanween",
-        "Practise the basic features a student needs to read Qur’anic words.",
-        "Building syllables and words",
-        "Move from reading single letters to syllables, then words and sentences.",
-        "Reading verses and surahs",
-        "Apply the skills learned to reading the Qur’an, with correction of mistakes.",
-        "Fluency and confidence",
-        "Pause and hesitate less, and read more continuously step by step."
+        "What you will be able to do",
+        "Name and say every letter",
+        "In all its shapes: alone, at the start, in the middle and at the end.",
+        "Read the vowel marks",
+        "Fathah, kasrah and dammah, without guessing.",
+        "Hold a long sound",
+        "Know when a sound is long and when it is short.",
+        "Read the other signs",
+        "Sukun, shaddah and tanween as they appear in the Mushaf.",
+        "Build a word",
+        "Join sounds into syllables, and syllables into words.",
+        "Read a whole verse",
+        "In one flow, with the teacher listening.",
+        "Read with confidence",
+        "Open a new page and try, without fear of a mistake."
       ],
       "links": [],
       "images": [],
       "alts": [],
       "label": "What will the student learn?",
       "ar": [
-        "ماذا سيتعلّم الطالب؟",
-        "الحروف وأصواتها",
-        "التعرّف على أشكال الحروف العربية ونطقها بصورة صحيحة في مواضعها المختلفة.",
-        "الحركات القصيرة",
-        "قراءة الحروف والكلمات بالفتحة والضمة والكسرة.",
-        "المدود",
-        "التمييز بين الحركات القصيرة والمدود وتطبيقها أثناء القراءة.",
-        "السكون والشدة والتنوين",
-        "التدرّب على الظواهر الأساسية التي يحتاج إليها الطالب لقراءة الكلمات القرآنية.",
-        "تركيب المقاطع والكلمات",
-        "الانتقال من قراءة الحروف المنفردة إلى المقاطع، ثم الكلمات والجمل.",
-        "قراءة الآيات والسور",
-        "تطبيق المهارات المكتسبة في قراءة القرآن الكريم مع تصحيح الأخطاء.",
-        "الطلاقة والثقة",
-        "تقليل التوقف والتردد، وتحسين استمرارية القراءة بصورة تدريجية."
+        "ماذا ستستطيع أن تفعل؟",
+        "تعرف كل حرف وتنطقه",
+        "بأشكاله كلها: منفردًا وفي أول الكلمة ووسطها وآخرها.",
+        "تقرأ الحركات",
+        "الفتحة والكسرة والضمة دون تخمين.",
+        "تمدّ الصوت في موضعه",
+        "تعرف متى يكون الصوت طويلًا ومتى يكون قصيرًا.",
+        "تقرأ بقية العلامات",
+        "السكون والشدة والتنوين كما تظهر في المصحف.",
+        "تركّب الكلمة",
+        "تجمع الأصوات في مقاطع، والمقاطع في كلمات.",
+        "تقرأ آية كاملة",
+        "بقراءة متصلة والمعلمة تستمع إليك.",
+        "تقرأ بثقة",
+        "تفتح صفحة جديدة وتحاول دون خوف من الخطأ."
       ]
     },
     "quran-2": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-stack\"><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><span> __T2__</span><h3>__T3__</h3></div><div><h4>__T4__</h4><ul class=\"ala-check\"><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li><li>__T9__</li></ul></div><div class=\"ala-outcome\"><strong>__T10__</strong><p>__T11__</p><a class=\"btn\" href=\"__L0__\">__T12__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><span> __T13__</span><h3>__T14__</h3></div><div><h4>__T15__</h4><ul class=\"ala-check\"><li>__T16__</li><li>__T17__</li><li>__T18__</li><li>__T19__</li><li>__T20__</li><li>__T21__</li></ul></div><div class=\"ala-outcome\"><strong>__T22__</strong><p>__T23__</p><a class=\"btn\" href=\"__L1__\">__T24__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><span> __T25__</span><h3>__T26__</h3></div><div><h4>__T27__</h4><ul class=\"ala-check\"><li>__T28__</li><li>__T29__</li><li>__T30__</li><li>__T31__</li><li>__T32__</li></ul></div><div class=\"ala-outcome\"><strong>__T33__</strong><p>__T34__</p><a class=\"btn\" href=\"__L2__\">__T35__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><span> __T36__</span><h3>__T37__</h3></div><div><h4>__T38__</h4><ul class=\"ala-check\"><li>__T39__</li><li>__T40__</li><li>__T41__</li><li>__T42__</li><li>__T43__</li></ul></div><div class=\"ala-outcome\"><strong>__T44__</strong><p>__T45__</p><a class=\"btn\" href=\"__L3__\">__T46__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><span> __T47__</span><h3>__T48__</h3></div><div><h4>__T49__</h4><ul class=\"ala-check\"><li>__T50__</li><li>__T51__</li><li>__T52__</li><li>__T53__</li><li>__T54__</li></ul></div><div class=\"ala-outcome\"><strong>__T55__</strong><p>__T56__</p><a class=\"btn\" href=\"__L4__\">__T57__</a></div></article></div></div>",
       "texts": [
-        "Stages of the Qur’an Reading Program",
-        "A graded path from the foundations to independent reading",
-        "Stage one",
-        "Letter foundations",
+        "Five steps to the Mushaf",
+        "Start at the step that matches your level.",
+        "Step one",
+        "The letters",
         "The student learns:",
-        "The shapes of the Arabic letters.",
-        "The sounds of the letters.",
-        "Letters at the start, middle and end of a word.",
-        "Telling similar letters apart.",
-        "Short vowels.",
-        "Expected outcome",
-        "Recognising the letters and reading simple syllables.",
-        "Start now →",
-        "Stage two",
-        "Building words",
+        "Letter shapes and names.",
+        "The sound of each letter.",
+        "How a letter changes when joined.",
+        "Letters that look or sound alike.",
+        "The three short vowels.",
+        "By the end",
+        "Reads any letter with its vowel.",
+        "Check your level",
+        "Step two",
+        "From sounds to words",
         "The student learns:",
         "Long vowels.",
-        "Sukun.",
-        "Shaddah.",
+        "The sukun.",
+        "The shaddah.",
         "Tanween.",
-        "The sun and moon letters.",
-        "Building syllables and words.",
-        "Expected outcome",
-        "Reading words and short sentences more clearly.",
-        "Start now →",
-        "Stage three",
-        "First Qur’an reading",
+        "The definite article with sun and moon letters.",
+        "Spelling out a word, then saying it whole.",
+        "By the end",
+        "Reads new words without help.",
+        "Check your level",
+        "Step three",
+        "The first surahs",
         "The student practises:",
-        "Reading Qur’anic words.",
-        "Linking the words within a verse.",
-        "Recognising the basic signs of the mushaf.",
-        "Reading short verses.",
-        "Pausing less between words.",
-        "Expected outcome",
-        "Reading short verses and surahs with the teacher’s help.",
-        "Start now →",
-        "Stage four",
-        "Improving fluency",
-        "The student focuses on:",
-        "Continuous reading.",
-        "A suitable reading speed.",
-        "Correcting letters and vowels.",
-        "Hesitating and repeating less.",
-        "Practising longer surahs and passages.",
-        "Expected outcome",
-        "Smoother, more confident reading with fewer mistakes.",
-        "Start now →",
-        "Stage five",
-        "Independent reading",
+        "Common words of the Quran.",
+        "Joining one word to the next.",
+        "The main signs of the Mushaf.",
+        "Al-Fatihah and short surahs.",
+        "Reading a verse in one breath where possible.",
+        "By the end",
+        "Reads short surahs from the Mushaf with support.",
+        "Check your level",
+        "Step four",
+        "Reading that flows",
         "The student practises:",
-        "Reading pages of the mushaf.",
-        "Keeping letters and vowels correct.",
-        "Noticing the right places to stop.",
-        "Correcting mistakes themselves with the teacher’s help.",
-        "Reading regularly.",
-        "Expected outcome",
-        "Reading the Qur’an more independently and with clearer confidence.",
-        "Start now →"
+        "Reading without long pauses.",
+        "A calm, even speed.",
+        "Hearing and fixing their own mistakes.",
+        "Reading unseen verses.",
+        "Longer passages.",
+        "By the end",
+        "Reads a passage smoothly to the teacher.",
+        "Check your level",
+        "Step five",
+        "On your own",
+        "The student practises:",
+        "Reading a page of the Mushaf.",
+        "Keeping every vowel right.",
+        "Choosing a good place to stop.",
+        "A daily reading habit.",
+        "Getting ready for Tajweed.",
+        "By the end",
+        "Opens the Mushaf at any page and reads.",
+        "Check your level"
       ],
       "ar": [
-        "مراحل برنامج قراءة القرآن الكريم",
-        "مسار متدرج من التأسيس إلى القراءة المستقلة",
-        "المرحلة الأولى",
-        "تأسيس الحروف",
-        "يتعلّم الطالب:",
-        "أشكال الحروف العربية.",
-        "أصوات الحروف.",
-        "الحروف في أول الكلمة ووسطها وآخرها.",
-        "التمييز بين الحروف المتشابهة.",
-        "الحركات القصيرة.",
-        "النتيجة المتوقعة",
-        "التعرّف على الحروف وقراءة مقاطع بسيطة.",
-        "ابدأ الآن ←",
-        "المرحلة الثانية",
-        "بناء الكلمات",
-        "يتعلّم الطالب:",
-        "المدود.",
+        "خمس خطوات إلى المصحف",
+        "ابدأ من الخطوة التي تناسب مستواك.",
+        "الخطوة الأولى",
+        "الحروف",
+        "يتعلم الطالب:",
+        "أشكال الحروف وأسماؤها.",
+        "صوت كل حرف.",
+        "كيف يتغير الحرف عند وصله.",
+        "الحروف المتشابهة شكلًا أو صوتًا.",
+        "الحركات الثلاث.",
+        "في النهاية",
+        "يقرأ أي حرف مع حركته.",
+        "حدّد مستواك",
+        "الخطوة الثانية",
+        "من الأصوات إلى الكلمات",
+        "يتعلم الطالب:",
+        "حروف المد.",
         "السكون.",
         "الشدة.",
         "التنوين.",
-        "اللام الشمسية والقمرية.",
-        "تركيب المقاطع والكلمات.",
-        "النتيجة المتوقعة",
-        "قراءة كلمات وجمل قصيرة بصورة أوضح.",
-        "ابدأ الآن ←",
-        "المرحلة الثالثة",
-        "القراءة القرآنية الأولية",
+        "لام التعريف مع الحروف الشمسية والقمرية.",
+        "تهجئة الكلمة ثم نطقها كاملة.",
+        "في النهاية",
+        "يقرأ كلمات جديدة دون مساعدة.",
+        "حدّد مستواك",
+        "الخطوة الثالثة",
+        "أولى السور",
         "يتدرّب الطالب على:",
-        "قراءة الكلمات القرآنية.",
-        "ربط الكلمات داخل الآية.",
-        "التعرف على علامات المصحف الأساسية.",
-        "قراءة الآيات القصيرة.",
-        "تقليل التوقف بين الكلمات.",
-        "النتيجة المتوقعة",
-        "قراءة آيات وسور قصيرة مع مساعدة المعلم.",
-        "ابدأ الآن ←",
-        "المرحلة الرابعة",
-        "تحسين الطلاقة",
-        "يركّز الطالب على:",
-        "القراءة المتصلة.",
-        "تحسين السرعة المناسبة.",
-        "تصحيح الحروف والحركات.",
-        "تقليل التردد والتكرار.",
-        "التدريب على سور ونصوص أطول.",
-        "النتيجة المتوقعة",
-        "قراءة أكثر سلاسة وثقة مع أخطاء أقل.",
-        "ابدأ الآن ←",
-        "المرحلة الخامسة",
+        "الكلمات المتكررة في القرآن.",
+        "وصل الكلمة بما بعدها.",
+        "أهم علامات المصحف.",
+        "الفاتحة وقصار السور.",
+        "قراءة الآية بنفَس واحد ما أمكن.",
+        "في النهاية",
+        "يقرأ قصار السور من المصحف مع المساعدة.",
+        "حدّد مستواك",
+        "الخطوة الرابعة",
+        "قراءة متصلة",
+        "يتدرّب الطالب على:",
+        "القراءة دون توقف طويل.",
+        "سرعة هادئة منتظمة.",
+        "ملاحظة أخطائه وتصحيحها.",
+        "قراءة آيات لم يتدرب عليها.",
+        "مقاطع أطول.",
+        "في النهاية",
+        "يقرأ مقطعًا كاملًا بسلاسة أمام المعلمة.",
+        "حدّد مستواك",
+        "الخطوة الخامسة",
         "القراءة المستقلة",
         "يتدرّب الطالب على:",
-        "قراءة صفحات من المصحف.",
-        "المحافظة على صحة الحروف والحركات.",
-        "ملاحظة مواضع الوقف المناسبة.",
-        "تصحيح الخطأ ذاتيًا بمساعدة المعلم.",
-        "الاستمرار في القراءة بصورة منتظمة.",
-        "النتيجة المتوقعة",
-        "القدرة على قراءة القرآن باستقلال أكبر وثقة أوضح.",
-        "ابدأ الآن ←"
+        "قراءة صفحة من المصحف.",
+        "ضبط كل حركة.",
+        "اختيار موضع مناسب للوقف.",
+        "عادة القراءة اليومية.",
+        "الاستعداد لدراسة التجويد.",
+        "في النهاية",
+        "يفتح المصحف على أي صفحة ويقرأ.",
+        "حدّد مستواك"
       ],
       "links": [
         "/placement?program=quran",
@@ -1207,8 +1244,8 @@
     "quran-3": {
       "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
       "texts": [
-        "Begin Your Qur’an Journey",
-        "Get guidance from a teacher.",
+        "Come and read with us",
+        "Tell us who is learning, and we will arrange a short reading check.",
         "Request a Free Placement Test"
       ],
       "links": [
@@ -1216,17 +1253,22 @@
       ],
       "images": [],
       "alts": [],
-      "label": "Begin Your Qur’an Journey"
+      "label": "Begin Your Qur’an Journey",
+      "ar": [
+        "تعال واقرأ معنا",
+        "أخبرنا من سيتعلم، وسنرتب اختبار قراءة قصيرًا.",
+        "اطلب تحديد المستوى مجانًا"
+      ]
     },
     "tajweed-0": {
       "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a></div><span class=\"eyebrow\">__T2__</span><h1>__T3__ <span class=\"accent\">__T4__</span></h1><p class=\"lead\">__T5__</p><div class=\"actions\"><a class=\"btn\" href=\"__L2__\">__T6__</a><a class=\"btn secondary\" href=\"__L3__\">__T7__</a></div></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
       "texts": [
         "Home",
         "Programs",
-        "Program three",
-        "Learn to Recite the Qur’an",
-        "with Tajweed",
-        "An in-person program for students who can read the Qur'an and want more accurate recitation: study the rules of Tajweed step by step and practise articulation points, letter characteristics, elongation and stopping and starting, with practical application and direct correction from the teacher.",
+        "Tajweed",
+        "Recite the Quran",
+        "as it was taught",
+        "For students who already read the Mushaf. You recite, your teacher listens, and together you refine each sound, elongation and stop, in person in El Rehab.",
         "Request a Free Placement Test",
         "Placement Test"
       ],
@@ -1246,10 +1288,10 @@
       "ar": [
         "الرئيسية",
         "البرامج",
-        "البرنامج الثالث",
-        "تعلّم تلاوة القرآن",
-        "بالتجويد",
-        "برنامج حضوري للطلاب الذين يستطيعون قراءة القرآن ويرغبون في تحسين دقة التلاوة؛ من خلال دراسة أحكام التجويد تدريجيًا، والتدرّب على المخارج والصفات والمدود والوقف والابتداء، مع تطبيق عملي وتصحيح مباشر من المعلم.",
+        "التجويد",
+        "اتلُ القرآن",
+        "كما نُقل إلينا",
+        "لمن يقرأ من المصحف. تتلو وتستمع إليك المعلمة، وتحسّنان معًا كل صوت ومدّ ووقف، حضوريًا في الرحاب.",
         "اطلب تحديد المستوى مجانًا",
         "تحديد المستوى"
       ]
@@ -1257,68 +1299,68 @@
     "tajweed-1": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"ala-stack\"><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><span> __T2__</span><h3>__T3__</h3></div><div><h4>__T4__</h4><p>__T5__</p></div><div class=\"ala-outcome\"><strong>__T6__</strong><p>__T7__</p><a class=\"btn\" href=\"__L0__\">__T8__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><span> __T9__</span><h3>__T10__</h3></div><div><h4>__T11__</h4><p>__T12__</p></div><div class=\"ala-outcome\"><strong>__T13__</strong><p>__T14__</p><a class=\"btn\" href=\"__L1__\">__T15__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><span> __T16__</span><h3>__T17__</h3></div><div><h4>__T18__</h4><p>__T19__</p></div><div class=\"ala-outcome\"><strong>__T20__</strong><p>__T21__</p><a class=\"btn\" href=\"__L2__\">__T22__</a></div></article><article class=\"ala-stage\"><div class=\"ala-stage-label\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><span> __T23__</span><h3>__T24__</h3></div><div><h4>__T25__</h4><p>__T26__</p></div><div class=\"ala-outcome\"><strong>__T27__</strong><p>__T28__</p><a class=\"btn\" href=\"__L3__\">__T29__</a></div></article></div></div>",
       "texts": [
-        "Levels of the Tajweed Program",
-        "A complete path in four levels",
-        "Level one · 20 hours",
-        "Tajweed basics",
-        "What the student studies",
-        "The student learns the rules of nun sakinah and tanween, mim sakinah and lam sakinah, with practice and an oral test.",
-        "Expected outcome",
-        "Applying the basic rules more clearly while reciting.",
-        "Start now →",
-        "Level two · 20 hours",
-        "Long vowels and articulation points",
-        "What the student studies",
-        "The student studies the kinds of long vowels and their lengths, then the articulation points of the letters and correct pronunciation.",
-        "Expected outcome",
-        "Controlling the long vowels and pronouncing the letters from their correct points.",
-        "Start now →",
-        "Level three · 20 hours",
-        "Letter qualities and precise pronunciation",
-        "What the student studies",
-        "The student studies the qualities of the letters, qalqalah, heavy and light letters, and some points of phonetics and the Uthmani script.",
-        "Expected outcome",
-        "Greater precision in pronouncing the letters and telling them apart.",
-        "Start now →",
-        "Level four · 20 hours",
-        "Stopping, starting and advanced topics",
-        "What the student studies",
-        "The student studies the stopping signs, the kinds of stopping and starting, saktah, ishmam, rawm and some advanced topics.",
-        "Expected outcome",
-        "Choosing where to stop and start, and applying the advanced rules with confidence.",
-        "Start now →"
+        "Four levels, one goal",
+        "Each level adds to the recitation you built before it.",
+        "Level one",
+        "Rules you meet in every line",
+        "What we work on",
+        "Noon and Meem Sakinah, Tanween, Laam and Ghunnah, practised on short surahs.",
+        "By the end",
+        "You notice these rules as you recite.",
+        "Check your level",
+        "Level two",
+        "Elongation and articulation",
+        "What we work on",
+        "Kinds of Madd and their lengths, and the place in the mouth or throat where each letter begins.",
+        "By the end",
+        "Your elongations are even and your letters are clear.",
+        "Check your level",
+        "Level three",
+        "Letter characteristics and precise pronunciation",
+        "What we work on",
+        "Strength, softness and echo, and the difference between letters listeners often confuse.",
+        "By the end",
+        "Close letters no longer sound the same.",
+        "Check your level",
+        "Level four",
+        "Where to stop, and how to go on",
+        "What we work on",
+        "Complete and incomplete meaning, the stopping signs, and special places in the narration of Hafs.",
+        "By the end",
+        "Your stops keep the meaning of the verse.",
+        "Check your level"
       ],
       "ar": [
-        "مستويات برنامج التجويد",
-        "مسار متكامل في أربعة مستويات",
-        "المستوى الأول · 20 ساعة",
-        "أساسيات التجويد",
-        "ماذا يدرس الطالب؟",
-        "يتعلّم الطالب أحكام النون الساكنة والتنوين، والميم الساكنة، واللام الساكنة، مع تطبيقات واختبار شفهي.",
-        "النتيجة المتوقعة",
-        "تطبيق الأحكام الأساسية بصورة أوضح أثناء التلاوة.",
-        "ابدأ الآن ←",
-        "المستوى الثاني · 20 ساعة",
+        "أربعة مستويات وهدف واحد",
+        "كل مستوى يضيف إلى التلاوة التي بنيتها قبله.",
+        "المستوى الأول",
+        "أحكام تقابلها في كل سطر",
+        "ما نعمل عليه",
+        "النون والميم الساكنتان والتنوين واللام والغنّة، بتطبيق على قصار السور.",
+        "في النهاية",
+        "تنتبه إلى هذه الأحكام وأنت تتلو.",
+        "حدّد مستواك",
+        "المستوى الثاني",
         "المدود ومخارج الحروف",
-        "ماذا يدرس الطالب؟",
-        "يدرس الطالب أنواع المدود ومقاديرها، ثم مخارج الحروف والتدريب على النطق الصحيح.",
-        "النتيجة المتوقعة",
-        "ضبط المدود وتحسين نطق الحروف من مخارجها الصحيحة.",
-        "ابدأ الآن ←",
-        "المستوى الثالث · 20 ساعة",
+        "ما نعمل عليه",
+        "أنواع المد ومقاديرها، وموضع خروج كل حرف من الفم أو الحلق.",
+        "في النهاية",
+        "مدودك متساوية وحروفك واضحة.",
+        "حدّد مستواك",
+        "المستوى الثالث",
         "صفات الحروف ودقة النطق",
-        "ماذا يدرس الطالب؟",
-        "يدرس الطالب صفات الحروف، والقلقلة، والتفخيم والترقيق، وبعض المسائل الصوتية والرسم العثماني.",
-        "النتيجة المتوقعة",
-        "تحقيق دقة أكبر في نطق الحروف والتمييز بينها.",
-        "ابدأ الآن ←",
-        "المستوى الرابع · 20 ساعة",
-        "الوقف والابتداء والمسائل المتقدمة",
-        "ماذا يدرس الطالب؟",
-        "يدرس الطالب علامات الوقف، وأنواع الوقف والابتداء، والسكت، والإشمام، والروم، وبعض المسائل المتقدمة.",
-        "النتيجة المتوقعة",
-        "اختيار مواضع الوقف والابتداء وتطبيق الأحكام المتقدمة بثقة.",
-        "ابدأ الآن ←"
+        "ما نعمل عليه",
+        "الشدة والرخاوة والقلقلة، والفرق بين الحروف التي يكثر الخلط بينها.",
+        "في النهاية",
+        "لم تعد الحروف المتقاربة تُسمع حرفًا واحدًا.",
+        "حدّد مستواك",
+        "المستوى الرابع",
+        "أين تقف وكيف تكمل",
+        "ما نعمل عليه",
+        "تمام المعنى ونقصه، وعلامات الوقف، والمواضع الخاصة في رواية حفص.",
+        "في النهاية",
+        "وقفك يحافظ على معنى الآية.",
+        "حدّد مستواك"
       ],
       "links": [
         "/placement?program=tajweed",
@@ -1343,8 +1385,8 @@
     "tajweed-2": {
       "html": "<div class=\"wrap ala-section\"><div class=\"ala-cta\"><div><h2>__T0__</h2><p>__T1__</p></div><a class=\"btn\" href=\"__L0__\">__T2__</a></div></div>",
       "texts": [
-        "Start learning Tajweed",
-        "Choose a level with your teacher.",
+        "Let us hear your recitation",
+        "A few verses are enough to know where to begin.",
         "Request a Free Placement Test"
       ],
       "links": [
@@ -1352,7 +1394,12 @@
       ],
       "images": [],
       "alts": [],
-      "label": "Start learning Tajweed"
+      "label": "Start learning Tajweed",
+      "ar": [
+        "دعنا نسمع تلاوتك",
+        "تكفي آيات قليلة لمعرفة نقطة البداية.",
+        "اطلب تحديد المستوى مجانًا"
+      ]
     },
     "attakallum-kids-0": {
       "html": "<div class=\"course-hero\"><div class=\"course-hero-inner\"><div class=\"course-hero-copy\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › <a href=\"__L1__\">__T1__</a> __T2__</div><h1>__T3__ <span class=\"accent\">__T4__</span></h1><span class=\"kids11-age\">__T5__</span><p>__T6__</p></div><div class=\"course-hero-art\"><img alt=\"__A0__\" decoding=\"async\" src=\"__I0__\"/></div></div></div>",
@@ -2455,10 +2502,10 @@
     "placement-0": {
       "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
       "texts": [
-        "FREE PLACEMENT ASSESSMENT",
+        "FREE PLACEMENT TEST",
         "Find Your",
-        "Learning Path",
-        "Tell us your learning preferences. Our team will contact you to arrange a placement assessment and recommend the right level."
+        "Starting Point",
+        "Tell us who is learning and what for. We will invite you to a short, friendly meeting at the academy and suggest the right group."
       ],
       "links": [],
       "images": [
@@ -2467,18 +2514,28 @@
       "alts": [
         "Two women talk about the right level"
       ],
-      "label": "FREE PLACEMENT ASSESSMENT"
+      "label": "FREE PLACEMENT ASSESSMENT",
+      "ar": [
+        "تحديد المستوى مجانًا",
+        "اعرف",
+        "نقطة بدايتك",
+        "أخبرنا من سيتعلم ولأي هدف. سندعوك إلى لقاء قصير وودّي في الأكاديمية ونقترح المجموعة المناسبة."
+      ]
     },
     "placement-1": {
       "html": "<div class=\"wrap ala-placement-wrap\"><div class=\"card\"><h2>__T0__</h2><p>__T1__</p><form class=\"ala-form-grid\" id=\"placement-form\"></form></div></div>",
       "texts": [
-        "Request a placement assessment",
-        "Choose your preferred schedule in your local time."
+        "Request a placement test",
+        "Choose the part of the day that suits you."
       ],
       "links": [],
       "images": [],
       "alts": [],
-      "label": "Request a placement assessment"
+      "label": "Request a placement assessment",
+      "ar": [
+        "اطلب تحديد المستوى",
+        "اختر الوقت الذي يناسبك من اليوم."
+      ]
     },
     "book-class-0": {
       "html": "<div class=\"ala-hero\"><div class=\"wrap ala-hero-grid\"><div><span class=\"eyebrow\">__T0__</span><h1>__T1__ <span class=\"accent\">__T2__</span></h1><p class=\"lead\">__T3__</p></div><div class=\"ala-hero-art\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div></div></div>",
@@ -2521,22 +2578,22 @@
     "book-class-2": {
       "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T1__</h3><p>__T2__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T3__</h3><p>__T4__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
       "texts": [
-        "What happens next?",
-        "Send your request",
-        "Tell us who is learning and when.",
-        "We confirm the time",
-        "Our team contacts you to agree on the class.",
-        "Join your teacher",
-        "Your class is in person at the academy."
+        "After you send it",
+        "We read your request",
+        "We check the program, the age and the time you chose.",
+        "We contact you",
+        "You hear from us to confirm the time, or to agree another one.",
+        "You visit us",
+        "Come to Gateway Mall, El Rehab, a few minutes early."
       ],
       "ar": [
-        "ماذا بعد الحجز؟",
-        "أرسل طلبك",
-        "أخبرنا من سيتعلّم ومتى.",
-        "نؤكد الموعد",
-        "يتواصل معك فريقنا للاتفاق على الحصة.",
-        "التقِ معلّمك",
-        "حصتك حضورية في مقر الأكاديمية."
+        "بعد إرسال الطلب",
+        "نقرأ طلبك",
+        "نراجع البرنامج والعمر والوقت الذي اخترته.",
+        "نتواصل معك",
+        "نؤكد معك الموعد أو نتفق على موعد آخر.",
+        "تزورنا",
+        "احضر إلى جيت واي مول بالرحاب قبل الموعد بدقائق."
       ],
       "links": [],
       "images": [],
@@ -2632,7 +2689,7 @@
       "label": "Header"
     },
     "footer": {
-      "html": "<footer class=\"um-footer\"><div class=\"wrap\"><div class=\"footer-grid\"><div><a class=\"brand footer-brand\" href=\"__L0__\"><img alt=\"\" loading=\"lazy\" src=\"__I0__\"/><span class=\"brand-name\">__T0__</span></a></div><div class=\"um-place\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><span>__T1__</span></div><div class=\"um-quick\"><h2>__T2__</h2><a href=\"__L1__\">__T3__</a><a href=\"__L2__\">__T4__</a><a href=\"__L3__\">__T5__</a></div></div><div class=\"um-foot-more\"><a href=\"__L4__\">__T6__</a><a href=\"__L5__\">__T7__</a><a href=\"__L6__\">__T8__</a><a href=\"__L7__\">__T9__</a><a href=\"__L8__\">__T10__</a></div><div class=\"copyright\">__T11__</div></div></footer>",
+      "html": "<footer class=\"um-footer\"><div class=\"wrap\"><div class=\"footer-grid\"><div><a class=\"brand footer-brand\" href=\"__L0__\"><img alt=\"\" loading=\"lazy\" src=\"__I0__\"/><span class=\"brand-name\">__T0__</span></a></div><div class=\"um-place\"><svg aria-hidden=\"true\" class=\"um-i\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 22s7.5-7.2 7.5-12.6A7.5 7.5 0 0 0 4.5 9.4C4.5 14.8 12 22 12 22Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"9.3\" r=\"2.7\" fill=\"#fff\" stroke=\"none\"/></svg><span>__T1__</span></div><div class=\"um-quick\"><h2>__T2__</h2><a href=\"__L1__\">__T3__</a><a href=\"__L2__\">__T4__</a><a href=\"__L3__\">__T5__</a></div></div><div class=\"um-foot-more\"><a href=\"__L4__\">__T6__</a><a href=\"__L5__\">__T7__</a><a href=\"__L6__\">__T8__</a><a href=\"__L7__\">__T9__</a><a href=\"__L8__\">__T10__</a><a href=\"__L9__\">__T12__</a></div><div class=\"copyright\">__T11__</div></div></footer>",
       "texts": [
         "UMA Academy",
         "Gateway Mall, El Rehab, New Cairo",
@@ -2645,7 +2702,8 @@
         "Placement test",
         "Book a Class",
         "Policies",
-        "© 2026 UMA Academy"
+        "© 2027 UMA Academy",
+        "Privacy"
       ],
       "ar": [
         "أكاديمية أمة",
@@ -2659,7 +2717,8 @@
         "تحديد المستوى",
         "احجز حصة",
         "السياسات",
-        "© ٢٠٢٦ أكاديمية أمة"
+        "© ٢٠٢٧ أكاديمية أمة",
+        "الخصوصية"
       ],
       "links": [
         "/",
@@ -2670,7 +2729,8 @@
         "/blog",
         "/placement",
         "/book-class",
-        "/policies"
+        "/policies",
+        "/privacy"
       ],
       "images": [
         "/brand/mark-arch.webp"
@@ -2981,10 +3041,10 @@
     "quran-intro": {
       "html": "<div class=\"ala-section wrap\"><div class=\"ala-intro\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-intro-text\"><h2>__T0__</h2><p>__T1__</p><p>__T2__</p><p>__T3__</p></div></div></div>",
       "texts": [
-        "Learn to read from the beginning, clearly and step by step",
-        "The Qur'an Reading Program helps the student move from recognising the Arabic letters and their sounds to reading the Holy Qur'an more clearly and independently.",
-        "The program moves gradually through short vowels, long vowels, sukoon, shaddah and tanween, and building syllables and words, then applies these skills to reading verses and surahs.",
-        "In class the student gets direct practice, organised repetition and continuous correction that helps fix pronunciation and reading mistakes."
+        "Reading comes from the ear first",
+        "Before a student reads a letter alone, they hear it from the teacher, repeat it and see how the mouth forms it. This is why we teach reading face to face.",
+        "Vowels, long sounds and doubled letters follow, each with words from the Quran, so practice never feels far from the goal.",
+        "Mistakes are corrected as soon as they happen, before they become habits."
       ],
       "links": [],
       "images": [
@@ -2993,24 +3053,30 @@
       "alts": [
         "The Qur'an on a stand"
       ],
-      "label": "About the program"
+      "label": "About the program",
+      "ar": [
+        "القراءة تبدأ من الأذن",
+        "قبل أن يقرأ الطالب الحرف وحده، يسمعه من المعلمة ويكرره ويرى كيف ينطقه الفم. لذلك نعلّم القراءة وجهًا لوجه.",
+        "ثم تأتي الحركات والمدود والشدة، وكلها بكلمات من القرآن، فيبقى التدريب قريبًا من الهدف.",
+        "ويُصحَّح الخطأ في لحظته قبل أن يصبح عادة."
+      ]
     },
     "quran-who": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols3 ala-audience\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><img alt=\"__A5__\" loading=\"lazy\" src=\"__I5__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article></div></div>",
       "texts": [
-        "Who is the program for?",
-        "Children",
-        "Simple, interactive lessons that help children learn the letters, read words and move on to reading short verses.",
-        "Adults",
-        "An organised path for anyone who wants to start reading the Qur'an or improve their basic reading.",
-        "Complete beginners",
-        "For those who do not know the Arabic letters or cannot yet read words correctly.",
-        "Those who read with difficulty",
-        "Helps students who often stop, or mix up letters and vowels while reading.",
+        "Who joins these classes?",
+        "Children from age 5",
+        "Letters through pictures, songs and tracing, then their first short surah.",
+        "Women starting late",
+        "A calm group where no question is too simple.",
+        "Absolute beginners",
+        "No Arabic needed. The first lesson is the first letter.",
+        "Readers of transliteration",
+        "You know surahs by heart from Latin letters and now want to read the real script.",
         "New Muslims",
-        "A clear start that helps new Muslims learn the letters and read surahs and basic phrases.",
-        "Those who want to read better",
-        "For those who can read but need more fluency, accuracy and confidence."
+        "Begin with Al-Fatihah and the short surahs you need for prayer.",
+        "Hesitant readers",
+        "You can read, but slowly. We work on joining words and reading without stopping."
       ],
       "links": [],
       "images": [
@@ -3029,77 +3095,127 @@
         "New Muslims",
         "Those who want to read better"
       ],
-      "label": "Who is it for?"
+      "label": "Who is it for?",
+      "ar": [
+        "من ينضم إلى هذه الحصص؟",
+        "الأطفال من 5 سنوات",
+        "الحروف بالصور والأناشيد والتتبع، ثم أول سورة قصيرة.",
+        "سيدات يبدأن الآن",
+        "مجموعة هادئة لا يوجد فيها سؤال بسيط أكثر من اللازم.",
+        "من يبدأ من الصفر",
+        "لا حاجة إلى معرفة العربية، فأول درس هو أول حرف.",
+        "من يقرأ بالحروف اللاتينية",
+        "تحفظ سورًا من كتابة لاتينية، وتريد الآن قراءة الرسم العربي.",
+        "حديثو العهد بالإسلام",
+        "ابدأ بالفاتحة وقصار السور التي تحتاج إليها في الصلاة.",
+        "من يتردد في القراءة",
+        "تقرأ لكن ببطء، فنعمل على وصل الكلمات والقراءة دون توقف."
+      ]
     },
     "quran-faq": {
       "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details><details><summary>__T17__</summary><p>__T18__</p></details><details><summary>__T19__</summary><p>__T20__</p></details></div></div>",
       "texts": [
-        "Frequently asked questions",
-        "Is the program suitable for someone who does not know the Arabic letters?",
-        "Yes. The first stage starts with the letters, their sounds and the basic vowels.",
-        "Is the program suitable for children and adults?",
-        "Yes. Teaching style and activity length are adapted to each student's age and level.",
-        "Does the student study Tajweed in this program?",
-        "The student learns what is needed to read correctly; the detailed rules of Tajweed are taught in the Tajweed Program.",
-        "Must the student start at the first stage?",
-        "No. The placement test sets the right stage for each student.",
-        "Are classes one-to-one or in groups?",
-        "That depends on the plans available; the academy team explains the options when you register.",
-        "Are the classes in person?",
-        "Yes. Classes are in person, with interaction and instant correction.",
-        "Does the student get homework?",
-        "The student may get a short amount of reading or review between classes.",
-        "How is progress followed?",
-        "The teacher follows the letters, words and skills the student has mastered and the mistakes that still need practice.",
-        "When can the student read from the Mushaf?",
-        "It depends on the starting level, the number of classes, practice and commitment. The student moves to the Mushaf once they master the basic skills needed.",
-        "Can I choose a male or female teacher?",
-        "We do our best to meet the preference of the student or parent, depending on the teachers and times available."
+        "Questions about reading classes",
+        "I cannot read any Arabic. Is that all right?",
+        "Yes, step one is made for you.",
+        "Are children taught with adults?",
+        "No. Children and women have separate classes and different activities.",
+        "Is this the same as Tajweed?",
+        "Not yet. Here you learn to read correctly; the rules in detail come in the Tajweed program.",
+        "Do I have to begin from step one?",
+        "Only if you need it. The placement test shows the right step.",
+        "How many students are in a group?",
+        "It differs by level. Ask admissions about the group that fits you.",
+        "Where do classes take place?",
+        "In our classrooms at Gateway Mall, El Rehab.",
+        "What do we do at home?",
+        "Read aloud every day. For younger children, 15 to 20 minutes with a parent is enough.",
+        "How do you follow progress?",
+        "The teacher notes what each student has mastered and what needs another try.",
+        "When will my child read from the Mushaf?",
+        "Usually from step three. Regular attendance and daily review make the biggest difference.",
+        "Can we ask for a certain teacher?",
+        "Tell admissions what you prefer. We try to help when the timetable allows."
       ],
       "links": [],
       "images": [],
       "alts": [],
-      "label": "Frequently asked questions"
+      "label": "Frequently asked questions",
+      "ar": [
+        "أسئلة عن حصص القراءة",
+        "لا أقرأ العربية إطلاقًا، هل هذا مناسب؟",
+        "نعم، الخطوة الأولى وُضعت لك.",
+        "هل يدرس الأطفال مع الكبار؟",
+        "لا، للأطفال والسيدات حصص منفصلة وأنشطة مختلفة.",
+        "هل هذا هو التجويد؟",
+        "ليس بعد. هنا تتعلم القراءة الصحيحة، أما الأحكام بالتفصيل ففي برنامج التجويد.",
+        "هل يجب أن أبدأ من الخطوة الأولى؟",
+        "فقط إن كنت تحتاج إليها، وتحديد المستوى يبيّن الخطوة المناسبة.",
+        "كم طالبًا في المجموعة؟",
+        "يختلف حسب المستوى. اسأل قسم القبول عن المجموعة المناسبة.",
+        "أين تُقام الحصص؟",
+        "في فصولنا في جيت واي مول بالرحاب.",
+        "ماذا نفعل في البيت؟",
+        "القراءة بصوت مسموع كل يوم، وتكفي الصغار 15 إلى 20 دقيقة مع ولي الأمر.",
+        "كيف تتابعون التقدم؟",
+        "تسجل المعلمة ما أتقنه كل طالب وما يحتاج إلى محاولة أخرى.",
+        "متى يقرأ طفلي من المصحف؟",
+        "غالبًا من الخطوة الثالثة، والانتظام والمراجعة اليومية هما أكثر ما يصنع الفرق.",
+        "هل يمكن طلب معلمة معينة؟",
+        "أخبر قسم القبول بما تفضله، ونحاول تلبيته إذا سمح الجدول."
+      ]
     },
     "tajweed-intro": {
       "html": "<div class=\"ala-section wrap\"><div class=\"ala-intro\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-intro-text\"><h2>__T0__</h2><p>__T1__</p><p>__T2__</p><ul class=\"ala-list\"><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li></ul><p>__T9__</p></div></div></div>",
       "texts": [
-        "Learn the rule and apply it as you recite",
-        "The Tajweed Program is for students who can read the Holy Qur'an and want to improve their pronunciation, apply the rules accurately and reduce common recitation mistakes.",
-        "The program does not rely on memorising definitions alone; it combines:",
-        "A clear explanation of each rule.",
-        "Listening to the correct model.",
-        "Practice on selected words and examples.",
-        "Direct application from the Mushaf.",
-        "Individual correction while reading.",
-        "Reviews and practical tests.",
-        "Students move from the basics of Tajweed to elongation and articulation points, then letter characteristics and precise pronunciation, ending with stopping and starting and advanced topics."
+        "Tajweed is a skill, not a list",
+        "Knowing the name of a rule is easy. Hearing it in your own recitation is the real work, and it needs a teacher beside you.",
+        "A typical class includes:",
+        "Review of the last lesson.",
+        "One new rule, explained simply.",
+        "The teacher's recitation as a model.",
+        "Finding the rule in the Mushaf.",
+        "Each student's turn to recite.",
+        "Notes to practise at home.",
+        "By the next class, the rule should be in your recitation and not only in your notebook."
       ],
       "links": [],
       "images": [
-        "/v18/26.webp"
+        "/uma/contact-class.webp"
       ],
       "alts": [
-        "A Qur'anic verse with Tajweed"
+        "A teacher helps two children read"
       ],
-      "label": "About the program"
+      "label": "About the program",
+      "ar": [
+        "التجويد مهارة لا قائمة أحكام",
+        "معرفة اسم الحكم سهلة، أما ملاحظته في تلاوتك فهو العمل الحقيقي، ويحتاج إلى معلمة بجانبك.",
+        "في الحصة المعتادة:",
+        "مراجعة الدرس السابق.",
+        "حكم جديد بشرح بسيط.",
+        "تلاوة المعلمة نموذجًا.",
+        "استخراج الحكم من المصحف.",
+        "تلاوة كل طالب في دوره.",
+        "ملاحظات للتدريب في البيت.",
+        "وفي الحصة التالية يكون الحكم في تلاوتك لا في دفترك فقط."
+      ]
     },
     "tajweed-who": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><div class=\"ala-grid cols3 ala-audience\"><article class=\"ala-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"ala-card-body\"><h3>__T1__</h3><p>__T2__</p></div></article><article class=\"ala-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"ala-card-body\"><h3>__T3__</h3><p>__T4__</p></div></article><article class=\"ala-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"ala-card-body\"><h3>__T5__</h3><p>__T6__</p></div></article><article class=\"ala-card\"><img alt=\"__A3__\" loading=\"lazy\" src=\"__I3__\"/><div class=\"ala-card-body\"><h3>__T7__</h3><p>__T8__</p></div></article><article class=\"ala-card\"><img alt=\"__A4__\" loading=\"lazy\" src=\"__I4__\"/><div class=\"ala-card-body\"><h3>__T9__</h3><p>__T10__</p></div></article><article class=\"ala-card\"><img alt=\"__A5__\" loading=\"lazy\" src=\"__I5__\"/><div class=\"ala-card-body\"><h3>__T11__</h3><p>__T12__</p></div></article></div></div>",
       "texts": [
-        "Who is the program for?",
-        "Beginners in Tajweed",
-        "For students who can read the Qur'an but have not studied the rules in an organised way.",
-        "Those who want to correct their recitation",
-        "For those who read the Qur'an and need to fix mistakes in pronunciation, elongation, ghunnah and heavy and light letters.",
-        "Children ready for Tajweed",
-        "Graded content with simple explanations and practice suited to age and reading level.",
-        "Adults",
-        "An organised path that helps learners understand the rules and apply them correctly.",
-        "Those who memorise the Qur'an",
-        "Improves recitation to the teacher, corrects articulation and fixes the rules during memorisation and review.",
-        "Advanced students",
-        "For those who want to study stopping and starting, the Uthmani script, sakt, ishmam and rawm, and special cases in the narration of Hafs."
+        "Is Tajweed your next step?",
+        "You read but never studied the rules",
+        "You will finally know why a sound is stretched or hidden.",
+        "You repeat the same mistakes",
+        "The teacher finds the cause and gives you one thing to fix at a time.",
+        "Your child reads fluently",
+        "Rules are taught by listening and copying, with few terms.",
+        "You want a women's class",
+        "Recite and be corrected among women.",
+        "You are memorising",
+        "Correct the verses before they settle in your memory.",
+        "You already know the basics",
+        "Go deeper into letter characteristics, stopping and starting."
       ],
       "links": [],
       "images": [
@@ -3118,88 +3234,161 @@
         "Those who memorise the Qur'an",
         "Advanced students"
       ],
-      "label": "Who is it for?"
+      "label": "Who is it for?",
+      "ar": [
+        "هل التجويد خطوتك التالية؟",
+        "تقرأ ولم تدرس الأحكام",
+        "ستعرف أخيرًا لماذا يُمدّ الصوت أو يُخفى.",
+        "تتكرر عندك الأخطاء نفسها",
+        "تكتشف المعلمة السبب وتعطيك نقطة واحدة تصححها في كل مرة.",
+        "طفلك يقرأ بطلاقة",
+        "تُعلَّم الأحكام بالاستماع والمحاكاة وبأقل عدد من المصطلحات.",
+        "تريدين حصة للسيدات",
+        "تتلين وتُصحَّح تلاوتك وسط السيدات.",
+        "تحفظ القرآن",
+        "صحّح الآيات قبل أن تثبت في ذاكرتك.",
+        "تعرف الأساسيات",
+        "تعمّق في صفات الحروف والوقف والابتداء."
+      ]
     },
     "tajweed-learn": {
       "html": "<div class=\"ala-section wrap\"><div class=\"heading\"><h2>__T0__</h2></div><ul class=\"ala-topics\"><li>__T1__</li><li>__T2__</li><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li><li>__T9__</li><li>__T10__</li><li>__T11__</li><li>__T12__</li><li>__T13__</li><li>__T14__</li><li>__T15__</li><li>__T16__</li><li>__T17__</li><li>__T18__</li><li>__T19__</li></ul></div>",
       "texts": [
-        "What will the student learn?",
-        "The meaning of Tajweed and why it matters.",
-        "Types of recitation mistakes.",
-        "Isti'adhah and Basmalah.",
-        "The rules of Noon Sakinah and Tanween.",
-        "The rules of Meem Sakinah.",
-        "The rules of Laam Sakinah.",
-        "Types of Madd and their lengths.",
-        "Articulation points of the letters (Makharij).",
-        "Characteristics of the letters (Sifat).",
+        "Topics you will meet",
+        "What Tajweed is, and clear and hidden mistakes.",
+        "How to begin: Isti'adhah and Basmalah.",
+        "Ghunnah and how long to hold it.",
+        "Noon Sakinah and Tanween.",
+        "Meem Sakinah.",
+        "Laam Sakinah.",
+        "Natural and other elongations.",
+        "Where each letter comes from.",
+        "What gives each letter its quality.",
         "Qalqalah.",
-        "Heavy and light letters (Tafkheem and Tarqeeq).",
-        "The rules of Raa'.",
-        "Identical, close and similar letters (Mutamathilain, Mutaqaribain, Mutajanisain).",
-        "Hamzat al-Wasl and the meeting of two sakin letters.",
-        "Selected rules of the Uthmani script.",
-        "Stopping and starting, and the stopping signs.",
-        "Sakt, Ishmam and Rawm.",
-        "Some advanced phonetic topics.",
-        "Applying the rules during recitation."
+        "Heavy and light letters.",
+        "The letter Raa'.",
+        "When two close letters meet.",
+        "Hamzat al-Wasl.",
+        "Spelling special to the Mushaf.",
+        "Stopping and starting.",
+        "Stopping signs in the Mushaf.",
+        "Special cases in the narration of Hafs.",
+        "A recitation that keeps all of this together."
       ],
       "links": [],
       "images": [],
       "alts": [],
-      "label": "What will the student learn?"
+      "label": "What will the student learn?",
+      "ar": [
+        "موضوعات ستدرسها",
+        "معنى التجويد واللحن الجلي والخفي.",
+        "كيف نبدأ: الاستعاذة والبسملة.",
+        "الغنّة ومقدارها.",
+        "النون الساكنة والتنوين.",
+        "الميم الساكنة.",
+        "اللام الساكنة.",
+        "المد الطبيعي والمدود الفرعية.",
+        "مخارج الحروف.",
+        "صفات الحروف.",
+        "القلقلة.",
+        "التفخيم والترقيق.",
+        "أحكام الراء.",
+        "التقاء الحرفين المتقاربين.",
+        "همزة الوصل.",
+        "من خصائص رسم المصحف.",
+        "الوقف والابتداء.",
+        "علامات الوقف في المصحف.",
+        "مواضع خاصة في رواية حفص.",
+        "تلاوة تجمع ذلك كله."
+      ]
     },
     "tajweed-steps": {
       "html": "<div class=\"ref-section ala-steps\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"grid three\"><article class=\"card\"><span class=\"step\">01</span><h3>__T2__</h3><p>__T3__</p></article><article class=\"card\"><span class=\"step\">02</span><h3>__T4__</h3><p>__T5__</p></article><article class=\"card\"><span class=\"step\">03</span><h3>__T6__</h3><p>__T7__</p></article></div><p class=\"ala-steps-cta\"><a class=\"btn\" href=\"__L0__\">__T8__</a></p></div></div>",
       "texts": [
-        "How do you start?",
-        "Start in three steps",
-        "Book a placement test",
-        "Send the student's details and choose a suitable time.",
-        "Read to the teacher",
-        "The teacher listens to the recitation and assesses the reading, articulation and the rules the student already knows.",
-        "Start at the right level",
-        "The first, second, third or fourth level is recommended according to the assessment.",
-        "Book a free placement test →"
+        "Your first visit",
+        "Three short steps",
+        "Send a request",
+        "Tell us who is reciting and when you can come.",
+        "Recite a page",
+        "The teacher listens without interrupting and takes notes.",
+        "Hear our advice",
+        "We tell you your level, and what to work on first.",
+        "Request a Free Placement Test"
       ],
       "links": [
         "/placement?program=tajweed"
       ],
       "images": [],
       "alts": [],
-      "label": "How to start"
+      "label": "How to start",
+      "ar": [
+        "زيارتك الأولى",
+        "ثلاث خطوات قصيرة",
+        "أرسل طلبًا",
+        "أخبرنا من سيتلو ومتى يمكنك الحضور.",
+        "اتلُ صفحة",
+        "تستمع المعلمة دون مقاطعة وتدوّن ملاحظاتها.",
+        "استمع إلى رأينا",
+        "نخبرك بمستواك وبأول ما تعمل عليه.",
+        "اطلب تحديد المستوى مجانًا"
+      ]
     },
     "tajweed-faq": {
       "html": "<div class=\"section\"><div class=\"wrap faq ala-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details><details><summary>__T17__</summary><p>__T18__</p></details><details><summary>__T19__</summary><p>__T20__</p></details><details><summary>__T21__</summary><p>__T22__</p></details></div></div>",
       "texts": [
-        "Frequently asked questions",
-        "Is the program suitable for someone who cannot read the Qur'an?",
-        "The Tajweed Program is mainly for those who can read words and verses. A beginner in reading starts with the Qur'an Reading Program.",
-        "How many levels does the program have?",
-        "Four graded levels.",
-        "How many hours are in each level?",
-        "Each level has 20 teaching hours.",
-        "How long is the whole program?",
-        "The four levels total 80 teaching hours.",
-        "Must I start at the first level?",
-        "No. The placement test sets the right starting point.",
-        "Is the program theoretical or practical?",
-        "It combines explaining the rules with direct application and correction during recitation.",
-        "Are the articulation points taught?",
-        "Yes. Level 2 covers the articulation points with practical application.",
-        "Does the program include stopping and starting?",
-        "Yes. It is studied in depth in Level 4.",
-        "Is the program suitable for children?",
-        "Yes, as long as the child can read the Qur'an well enough to benefit from the explanation of the rules.",
-        "Are there tests?",
-        "Yes. The levels include reviews and oral and practical tests.",
-        "Can I choose a male or female teacher?",
-        "We do our best to meet the preference, depending on the times and teachers available."
+        "Questions about Tajweed classes",
+        "My reading is still slow. Can I join?",
+        "If you stop at most words, begin with Quran Reading. You will gain more from Tajweed later.",
+        "How many levels are there?",
+        "Four.",
+        "How long does a level take?",
+        "It depends on the group's timetable. Admissions will give you the dates.",
+        "Which narration do you teach?",
+        "Hafs from Asim, the narration of the Mushaf most used in Egypt.",
+        "Can I skip a level?",
+        "Yes, if your recitation in the placement test shows that you have mastered it.",
+        "Is it mostly theory?",
+        "No. Most of the class is recitation.",
+        "Must I memorise the definitions?",
+        "You learn the terms you need, but we look for them in your recitation.",
+        "When do we study stopping and starting?",
+        "Simple stops come from the start; the details are in level four.",
+        "Can children learn Tajweed?",
+        "Yes, once they read comfortably.",
+        "Is there an exam?",
+        "Yes, at the end of the level, with one retake if needed.",
+        "Do women recite to a woman teacher?",
+        "Tell admissions if this matters to you, and we will tell you which groups suit you."
       ],
       "links": [],
       "images": [],
       "alts": [],
-      "label": "Frequently asked questions"
+      "label": "Frequently asked questions",
+      "ar": [
+        "أسئلة عن حصص التجويد",
+        "قراءتي ما زالت بطيئة، هل أنضم؟",
+        "إن كنت تتوقف عند أغلب الكلمات فابدأ بقراءة القرآن، وستستفيد من التجويد أكثر بعدها.",
+        "كم عدد المستويات؟",
+        "أربعة.",
+        "كم يستغرق المستوى؟",
+        "يعتمد على جدول المجموعة، ويخبرك قسم القبول بالمواعيد.",
+        "أي رواية تدرّسون؟",
+        "رواية حفص عن عاصم، وهي رواية المصحف الأكثر انتشارًا في مصر.",
+        "هل يمكن تجاوز مستوى؟",
+        "نعم، إذا أظهرت تلاوتك في تحديد المستوى أنك أتقنته.",
+        "هل أغلبه نظري؟",
+        "لا، أغلب الحصة تلاوة.",
+        "هل يجب حفظ التعريفات؟",
+        "تتعلم المصطلحات التي تحتاج إليها، لكن المهم أن تظهر في تلاوتك.",
+        "متى ندرس الوقف والابتداء؟",
+        "الوقف البسيط من البداية، والتفصيل في المستوى الرابع.",
+        "هل يتعلم الأطفال التجويد؟",
+        "نعم، متى قرؤوا بارتياح.",
+        "هل يوجد امتحان؟",
+        "نعم في نهاية المستوى، مع إعادة واحدة عند الحاجة.",
+        "هل تتلو السيدات على معلمة؟",
+        "أخبري قسم القبول إن كان ذلك يهمك، وسنخبرك بالمجموعات المناسبة."
+      ]
     },
     "programs-intro": {
       "html": "<div class=\"ala-section wrap\"><div class=\"ala-lead-panel\"><p>__T0__</p><p>__T1__</p></div></div>",
@@ -4679,6 +4868,1536 @@
         "العربية والقرآن والتجويد والدراسات الإسلامية والإنجليزية.",
         "كم الرسوم؟",
         "تواصل مع القبول لمعرفة الرسوم الحالية."
+      ]
+    },
+    "uma-home-why": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article><article class=\"um-card um-plain\"><h3>__T8__</h3><p>__T9__</p></article></div></div></div>",
+      "texts": [
+        "Why families choose UMA",
+        "One place in El Rehab where your family can learn Arabic, the Quran, Islam and English, face to face.",
+        "A teacher in the room",
+        "Your child is heard, corrected and encouraged on the spot, not through a screen.",
+        "Groups by age and level",
+        "We check the level first, so no one is lost and no one is bored.",
+        "Friends from many countries",
+        "Classmates share the experience of living in Egypt and learning its language.",
+        "Parents in the picture",
+        "You know what was taught, what to review at home and how your child is doing."
+      ],
+      "ar": [
+        "لماذا تختارنا العائلات؟",
+        "مكان واحد في الرحاب تتعلم فيه أسرتك العربية والقرآن والدين والإنجليزية، وجهًا لوجه.",
+        "معلمة أمام طفلك",
+        "تسمع المعلمة طفلك وتصحح له وتشجعه في لحظتها، لا من خلف شاشة.",
+        "مجموعات حسب العمر والمستوى",
+        "نحدد المستوى أولًا، فلا يضيع أحد ولا يملّ أحد.",
+        "أصدقاء من بلاد كثيرة",
+        "زملاء يعيشون التجربة نفسها: الحياة في مصر وتعلّم لغتها.",
+        "ولي الأمر معنا دائمًا",
+        "تعرف ما درسه طفلك، وما يراجعه في البيت، وكيف يتقدم."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Why families choose UMA"
+    },
+    "uma-home-faq": {
+      "html": "<div class=\"um-section\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "We have just moved to Egypt and speak no Arabic. Can we start?",
+        "Yes. Many learners begin with the alphabet. The placement check shows where to start.",
+        "Which ages do you teach?",
+        "The children's Arabic and Quran tracks are for ages 5 to 15. Women have classes of their own.",
+        "Can one child take more than one program?",
+        "Yes. Arabic and Quran are often studied together, and our team helps you balance the week.",
+        "Where are the classes?",
+        "At Gateway Mall, El Rehab, New Cairo. All classes are in person."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "وصلنا إلى مصر حديثًا ولا نتكلم العربية، هل يمكننا البدء؟",
+        "نعم. كثير من الطلاب يبدؤون من الحروف، وتحديد المستوى يوضح نقطة البداية.",
+        "ما الأعمار التي تدرّسونها؟",
+        "مسارات العربية والقرآن للأطفال من 5 إلى 15 سنة، وللسيدات حصص خاصة بهن.",
+        "هل يدرس الطفل أكثر من برنامج؟",
+        "نعم. كثيرًا ما تُدرس العربية مع القرآن، ويساعدك فريقنا على توزيع الأسبوع.",
+        "أين تُقام الحصص؟",
+        "في جيت واي مول بالرحاب، القاهرة الجديدة. كل الحصص حضورية."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Home: questions"
+    },
+    "uma-about-story": {
+      "html": "<div class=\"um-section\"><div class=\"wrap um-split\"><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p class=\"lead\">__T2__</p></div><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Why UMA exists",
+        "Families from many countries make their home in Egypt. Their children need Arabic to make friends, the Quran to stay close to their faith, and a place where being from somewhere else is normal.",
+        "UMA Academy brings these together in El Rehab: Arabic, Quran and Tajweed, Islamic Studies and English, taught in person to children and to women."
+      ],
+      "ar": [
+        "لماذا أنشأنا أمة؟",
+        "تعيش في مصر عائلات من بلاد كثيرة. يحتاج أطفالها إلى العربية ليكوّنوا صداقات، وإلى القرآن ليبقوا قريبين من دينهم، وإلى مكان يكون فيه الاختلاف أمرًا طبيعيًا.",
+        "تجمع أكاديمية أمة ذلك كله في الرحاب: العربية والقرآن والتجويد والدراسات الإسلامية والإنجليزية، حضوريًا للأطفال وللسيدات."
+      ],
+      "links": [],
+      "images": [
+        "/uma/home-community.webp"
+      ],
+      "alts": [
+        "Women talk with their teacher in class"
+      ],
+      "label": "Who we are"
+    },
+    "uma-about-how": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "How we work",
+        "We listen before we place",
+        "A short meeting shows what a learner already knows. Age alone never decides the group.",
+        "We teach for use",
+        "A new word is said, read, written and used in the same lesson.",
+        "We keep clear rules",
+        "Respect for teachers, the Mushaf and classmates is part of every day, and families know the rules from the start."
+      ],
+      "ar": [
+        "كيف نعمل؟",
+        "نستمع قبل أن نحدد المجموعة",
+        "لقاء قصير يوضح ما يعرفه الطالب، فالعمر وحده لا يحدد المجموعة.",
+        "نعلّم للاستخدام",
+        "الكلمة الجديدة تُنطق وتُقرأ وتُكتب وتُستخدم في الحصة نفسها.",
+        "قواعدنا واضحة",
+        "احترام المعلمات والمصحف والزملاء جزء من كل يوم، وتعرف الأسرة القواعد من البداية."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "How we work"
+    },
+    "uma-programs-start": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article><article class=\"um-card um-plain\"><h3>__T8__</h3><p>__T9__</p></article></div></div></div>",
+      "texts": [
+        "Not sure where to begin?",
+        "Find the sentence that sounds like you or your child.",
+        "“I cannot read Arabic letters yet.”",
+        "Start with Arabic Language or Quran Reading. Both begin from the first letter.",
+        "“I read the Quran, but with mistakes.”",
+        "Join Tajweed. The teacher hears your recitation and works on the points you need.",
+        "“I recite well, but I do not understand the words.”",
+        "Quranic Arabic explains the vocabulary and grammar of the verses you already recite.",
+        "“My child asks questions about Islam.”",
+        "Islamic Studies answers them at the child's level, with stories and good manners."
+      ],
+      "ar": [
+        "لا تعرف من أين تبدأ؟",
+        "ابحث عن الجملة التي تشبهك أو تشبه طفلك.",
+        "«لا أقرأ الحروف العربية بعد.»",
+        "ابدأ باللغة العربية أو قراءة القرآن، فكلاهما يبدأ من أول حرف.",
+        "«أقرأ القرآن، لكن بأخطاء.»",
+        "انضم إلى التجويد، فالمعلمة تسمع تلاوتك وتعمل معك على ما تحتاج إليه.",
+        "«أتلو جيدًا، لكني لا أفهم الكلمات.»",
+        "عربية القرآن تشرح مفردات الآيات التي تتلوها وقواعدها.",
+        "«طفلي يسأل عن الدين.»",
+        "الدراسات الإسلامية تجيب بما يناسب عمر الطفل، بالقصص والآداب."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Where to begin"
+    },
+    "uma-programs-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "What is the difference between Arabic Language and Quran Reading?",
+        "Arabic Language is for speaking and understanding people. Quran Reading is for reading the Mushaf correctly.",
+        "Can we combine programs?",
+        "Yes, when the timetable allows. Ask admissions about days that work together.",
+        "Do women and children study together?",
+        "No. Each has its own classes.",
+        "Can my child change group later?",
+        "Yes. If the teacher sees that another level fits better, we talk with you and arrange the move."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "ما الفرق بين اللغة العربية وقراءة القرآن؟",
+        "اللغة العربية للتحدث مع الناس وفهمهم، وقراءة القرآن لقراءة المصحف قراءة صحيحة.",
+        "هل يمكن الجمع بين البرامج؟",
+        "نعم، إذا سمح الجدول. اسأل قسم القبول عن الأيام المتوافقة.",
+        "هل يدرس الأطفال والسيدات معًا؟",
+        "لا، لكلٍّ منهم حصصه الخاصة.",
+        "هل يمكن أن ينتقل طفلي إلى مجموعة أخرى؟",
+        "نعم. إذا رأت المعلمة أن مستوى آخر أنسب، نتحدث معك ونرتب الانتقال."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Programs: questions"
+    },
+    "uma-children-tracks": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c2\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article></div></div></div>",
+      "texts": [
+        "Two tracks, by age",
+        "Arabic and Quran for ages 5 to 15.",
+        "Quran Heroes · ages 5–9",
+        "Short activities, repetition and lots of encouragement. A supervisor walks the children to and from their break, and 15 to 20 minutes of daily review with a parent keeps the lesson fresh.",
+        "Youth Excellence · ages 10–15",
+        "Older students take on more: homework and memorisation on their own, clear discipline and respect for their teachers."
+      ],
+      "ar": [
+        "مساران حسب العمر",
+        "العربية والقرآن من 5 إلى 15 سنة.",
+        "أبطال القرآن · 5–9 سنوات",
+        "أنشطة قصيرة وتكرار وتشجيع كثير. يرافق المشرف الأطفال في الاستراحة، وتكفي مراجعة يومية من 15 إلى 20 دقيقة مع ولي الأمر لتثبيت الدرس.",
+        "جيل التميز · 10–15 سنة",
+        "يتحمل الطلاب الأكبر مسؤولية أكبر: الواجب والحفظ باستقلالية، مع الانضباط واحترام المعلمات."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Two tracks by age"
+    },
+    "uma-children-day": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "What your child needs each day",
+        "In the bag",
+        "Notebooks, pens and their own Mushaf.",
+        "For the break",
+        "A snack for break time only. Water is fine in class.",
+        "Left at the door",
+        "Phones are handed in or switched off before class."
+      ],
+      "ar": [
+        "ما يحتاج إليه طفلك كل يوم",
+        "في الحقيبة",
+        "الدفاتر والأقلام ومصحفه الخاص.",
+        "للاستراحة",
+        "وجبة خفيفة للاستراحة فقط، والماء مسموح في الفصل.",
+        "قبل دخول الفصل",
+        "يُسلَّم الهاتف أو يُغلق تمامًا قبل الحصة."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "What a child needs each day"
+    },
+    "uma-children-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "My child is shy. Will that be a problem?",
+        "No. Teachers begin with listening and group answers, then invite each child to speak when ready.",
+        "How will I know how my child is doing?",
+        "Teachers record attendance, homework and progress, and speak with you when something needs attention.",
+        "What if my child will be absent?",
+        "Please tell us 24 hours before.",
+        "Do I need to know Arabic to help at home?",
+        "No. Listening to your child read and keeping a daily time for review already helps."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "طفلي خجول، هل يؤثر ذلك؟",
+        "لا. تبدأ المعلمة بالاستماع والإجابة الجماعية، ثم تدعو كل طفل إلى الكلام حين يكون مستعدًا.",
+        "كيف أعرف مستوى طفلي؟",
+        "تسجل المعلمة الحضور والواجب والتقدم، وتتحدث معك عند الحاجة.",
+        "ماذا لو غاب طفلي؟",
+        "نرجو إبلاغنا قبل الغياب بـ24 ساعة.",
+        "هل أحتاج إلى معرفة العربية لأساعده في البيت؟",
+        "لا. يكفي أن تستمع إلى قراءته وتحافظ على وقت يومي للمراجعة."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Children: questions"
+    },
+    "uma-women-who": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "You will feel at home here if…",
+        "You are new to Egypt",
+        "You want enough Arabic for the shops, the school and the neighbours.",
+        "You want to read the Quran well",
+        "You are starting from the letters, or correcting a recitation you learned years ago.",
+        "You are a mother who wants to help",
+        "You want to follow what your children study and review it with them."
+      ],
+      "ar": [
+        "ستجدين مكانك هنا إذا كنتِ…",
+        "جديدة في مصر",
+        "تريدين عربية تكفيك في السوق والمدرسة ومع الجيران.",
+        "تريدين إتقان قراءة القرآن",
+        "تبدئين من الحروف، أو تصححين تلاوة تعلمتِها منذ سنوات.",
+        "أمًّا تريد أن تساعد أبناءها",
+        "تريدين متابعة ما يدرسه أبناؤك ومراجعته معهم."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Who joins"
+    },
+    "uma-women-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Is the class for women only?",
+        "Yes. The women's groups are separate from the children's classes.",
+        "I studied Arabic a long time ago. Where do I start?",
+        "We check your reading, listening and speaking first, then suggest the closest group.",
+        "Can I come at the same time as my child's class?",
+        "It depends on the timetable. Tell admissions your child's days and we will look for a match."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل الحصص للسيدات فقط؟",
+        "نعم، مجموعات السيدات منفصلة عن فصول الأطفال.",
+        "درست العربية منذ زمن، من أين أبدأ؟",
+        "نراجع القراءة والاستماع والتحدث أولًا، ثم نقترح أقرب مجموعة لمستواك.",
+        "هل يمكنني الحضور في وقت حصة طفلي؟",
+        "يعتمد ذلك على الجدول. أخبري قسم القبول بأيام طفلك وسنبحث عن وقت مناسب."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Women: questions"
+    },
+    "uma-arabic-intro": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p class=\"lead\">__T2__</p></div><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Arabic you can use on the way home",
+        "In Egypt, Arabic is all around you: on signs, in shops and among neighbours. Our classes use that. A word learned in the morning can be heard and spoken the same day.",
+        "Each lesson moves from hearing to speaking, then to reading and writing, with the teacher correcting as you go."
+      ],
+      "ar": [
+        "عربية تستخدمها في طريق العودة",
+        "في مصر تحيط بك العربية: على اللافتات وفي المحلات وبين الجيران. وهذا ما تستفيد منه حصصنا، فالكلمة التي تتعلمها صباحًا تسمعها وتقولها في اليوم نفسه.",
+        "تنتقل كل حصة من السماع إلى الكلام، ثم إلى القراءة والكتابة، والمعلمة تصحح خطوة بخطوة."
+      ],
+      "links": [],
+      "images": [
+        "/uma/women-speaking.webp"
+      ],
+      "alts": [
+        "Two women speak together in class"
+      ],
+      "label": "Arabic: how a class works"
+    },
+    "uma-arabic-ages": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article></div></div></div>",
+      "texts": [
+        "Arabic for every age",
+        "The same language, taught in different ways.",
+        "Children",
+        "Songs, pictures, games and handwriting, with At-Takallum and Al-Alami for Children.",
+        "Older students",
+        "Longer texts, simple grammar and conversation about school, family and daily life.",
+        "Women",
+        "Practical conversation, reading and writing with Al-Alami for Adults."
+      ],
+      "ar": [
+        "العربية لكل عمر",
+        "اللغة واحدة، وطريقة التعليم تختلف.",
+        "الأطفال",
+        "أناشيد وصور وألعاب وكتابة، مع سلسلتي التكلم والعالمي للأطفال.",
+        "الطلاب الأكبر",
+        "نصوص أطول وقواعد مبسطة وحوارات عن المدرسة والأسرة والحياة اليومية.",
+        "السيدات",
+        "محادثة عملية وقراءة وكتابة مع سلسلة العالمي للكبار."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic by age"
+    },
+    "uma-arabic-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Do you teach Egyptian dialect or standard Arabic?",
+        "Our books teach standard Arabic, the language of reading, writing and the Quran.",
+        "Is grammar taught?",
+        "Yes, in small steps and always inside a sentence you can use.",
+        "What happens at the end of a level?",
+        "There is an exam. A student who does not pass may retake it once.",
+        "Is there homework?",
+        "Yes. Short daily review matters more than one long session a week."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل تدرّسون العامية المصرية أم الفصحى؟",
+        "كتبنا تعلّم الفصحى، لغة القراءة والكتابة والقرآن.",
+        "هل تدرّسون القواعد؟",
+        "نعم، بخطوات صغيرة وداخل جمل تستخدمها.",
+        "ماذا يحدث في نهاية المستوى؟",
+        "يوجد امتحان، ومن لم ينجح يحق له إعادته مرة واحدة.",
+        "هل يوجد واجب؟",
+        "نعم. المراجعة اليومية القصيرة أنفع من جلسة طويلة كل أسبوع."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic: questions"
+    },
+    "uma-qt-choose": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><ol class=\"um-grid um-c3 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T2__</h3><p>__T3__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T4__</h3><p>__T5__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">3</b><h3>__T6__</h3><p>__T7__</p></li></ol></div></div>",
+      "texts": [
+        "Which path is yours?",
+        "The teacher listens to you read for a few minutes, and the answer becomes clear.",
+        "You do not read yet",
+        "Quran Reading starts with letters and vowels, then joins them into words and verses.",
+        "You read and want to correct",
+        "Tajweed trains the articulation points, the elongations and where to stop.",
+        "You recite and want to understand",
+        "Quranic Arabic opens the meaning of the words and how each sentence is built."
+      ],
+      "ar": [
+        "ما المسار المناسب لك؟",
+        "تستمع المعلمة إلى قراءتك بضع دقائق، فيتضح المسار.",
+        "لا تقرأ بعد",
+        "قراءة القرآن تبدأ بالحروف والحركات، ثم تجمعها في كلمات وآيات.",
+        "تقرأ وتريد التصحيح",
+        "التجويد يدرّبك على المخارج والمدود ومواضع الوقف.",
+        "تتلو وتريد الفهم",
+        "عربية القرآن تفتح لك معاني الكلمات وبناء الجملة."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Quran: which path"
+    },
+    "uma-qt-faq": {
+      "html": "<div class=\"um-section\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Does each student recite in every class?",
+        "Recitation to the teacher is the heart of these classes, and correction happens while you read.",
+        "Do students memorise as well?",
+        "Yes. Review comes before new verses, so what was memorised stays.",
+        "Which Mushaf should we bring?",
+        "Each student brings their own Mushaf every day. Ask the teacher before buying a new one.",
+        "At what age can a child begin?",
+        "Our children's track starts at 5."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل يقرأ كل طالب في الحصة؟",
+        "القراءة على المعلمة هي أساس هذه الحصص، والتصحيح يكون أثناء القراءة.",
+        "هل يوجد حفظ أيضًا؟",
+        "نعم. والمراجعة تسبق الآيات الجديدة حتى يثبت المحفوظ.",
+        "أي مصحف نحضره؟",
+        "يحضر كل طالب مصحفه يوميًا. اسأل المعلمة قبل شراء مصحف جديد.",
+        "من أي عمر يبدأ الطفل؟",
+        "يبدأ مسار الأطفال من 5 سنوات."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Quran and Tajweed: questions"
+    },
+    "uma-islamic-ages": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article></div></div></div>",
+      "texts": [
+        "The same topic, three conversations",
+        "Take prayer as an example.",
+        "Younger children",
+        "Learn the movements and short supplications by doing them with the teacher.",
+        "Older students",
+        "Learn the conditions of prayer, what breaks it, and why we pray.",
+        "Women",
+        "Study the rulings in more detail and bring questions from daily life."
+      ],
+      "ar": [
+        "الموضوع واحد، والحديث يختلف",
+        "لنأخذ الصلاة مثالًا.",
+        "الصغار",
+        "يتعلمون الحركات والأذكار القصيرة بتطبيقها مع المعلمة.",
+        "الأكبر سنًا",
+        "يتعلمون شروط الصلاة ومبطلاتها ولماذا نصلي.",
+        "السيدات",
+        "يدرسن الأحكام بتفصيل أكبر، ويطرحن أسئلة من الحياة اليومية."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Islamic Studies by age"
+    },
+    "uma-islamic-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "In which language is it taught?",
+        "Islamic terms are taught in Arabic and explained simply for learners who are new to the language. Ask admissions about the language of each group.",
+        "I am a new Muslim. Is this for me?",
+        "Yes. You begin with the basics of faith, purification and prayer, at your own pace.",
+        "Do children only listen?",
+        "No. They act out situations, retell the Seerah and practise good manners with classmates."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "بأي لغة تُدرَّس المادة؟",
+        "تُدرَّس المصطلحات بالعربية مع شرح مبسط لغير المتقنين للغة. اسأل قسم القبول عن لغة كل مجموعة.",
+        "أنا حديثة العهد بالإسلام، هل يناسبني البرنامج؟",
+        "نعم. تبدئين بأساسيات الإيمان والطهارة والصلاة بالسرعة التي تناسبك.",
+        "هل يكتفي الأطفال بالاستماع؟",
+        "لا. يمثلون مواقف، ويحكون السيرة بأسلوبهم، ويطبقون الآداب مع زملائهم."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Islamic Studies: questions"
+    },
+    "uma-english-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Who are the English classes for?",
+        "Children and women who need English for school, work or talking with people from other countries.",
+        "Can English be taken with Arabic?",
+        "Yes, if the class times fit together.",
+        "How is the level decided?",
+        "Through a short conversation with a reading and writing task suited to age."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "لمن حصص الإنجليزية؟",
+        "للأطفال والسيدات ممن يحتاجون إلى الإنجليزية للدراسة أو العمل أو التواصل مع الناس من بلاد أخرى.",
+        "هل يمكن دراسة الإنجليزية مع العربية؟",
+        "نعم، إذا توافقت مواعيد الحصص.",
+        "كيف يُحدَّد المستوى؟",
+        "بمحادثة قصيرة ومهمة قراءة وكتابة تناسب العمر."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "English: questions"
+    },
+    "uma-curriculum-move": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><ol class=\"um-grid um-c4 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T1__</h3><p>__T2__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T3__</h3><p>__T4__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">3</b><h3>__T5__</h3><p>__T6__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">4</b><h3>__T7__</h3><p>__T8__</p></li></ol></div></div>",
+      "texts": [
+        "How a student moves up",
+        "Learn and review",
+        "Daily lessons, homework and review of what came before.",
+        "Sit the exam",
+        "Each level ends with an exam.",
+        "One retake if needed",
+        "A student who does not pass may take the exam one more time.",
+        "Next level, or once more",
+        "Success opens the next level. A second fail means repeating the level, so the foundation is strong."
+      ],
+      "ar": [
+        "كيف ينتقل الطالب إلى المستوى التالي؟",
+        "التعلّم والمراجعة",
+        "دروس يومية وواجبات ومراجعة لما سبق.",
+        "أداء الامتحان",
+        "ينتهي كل مستوى بامتحان.",
+        "إعادة واحدة عند الحاجة",
+        "من لم ينجح يحق له إعادة الامتحان مرة واحدة.",
+        "المستوى التالي أو الإعادة",
+        "النجاح يفتح المستوى التالي، والرسوب مرة ثانية يعني إعادة المستوى حتى يقوى الأساس."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Moving up a level"
+    },
+    "uma-admissions-ready": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article></div></div></div>",
+      "texts": [
+        "Before you visit",
+        "Having these ready makes the first meeting quick.",
+        "About the learner",
+        "Age, languages spoken at home and any earlier Arabic or Quran study.",
+        "Your goal",
+        "Everyday Arabic, reading the Quran, support for school, or all of them.",
+        "Your week",
+        "The days and times your family can come to El Rehab."
+      ],
+      "ar": [
+        "قبل زيارتك",
+        "تجهيز هذه المعلومات يجعل اللقاء الأول سريعًا.",
+        "عن الطالب",
+        "العمر ولغات البيت وأي دراسة سابقة للعربية أو القرآن.",
+        "هدفك",
+        "عربية يومية أو قراءة القرآن أو دعم للدراسة أو كل ذلك.",
+        "أسبوعك",
+        "الأيام والأوقات التي تستطيع فيها أسرتك الحضور إلى الرحاب."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Before you visit"
+    },
+    "uma-admissions-faq": {
+      "html": "<div class=\"um-section\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Can we join in the middle of a term?",
+        "Ask us. It depends on your level and the places left in the group.",
+        "What do we sign?",
+        "The parent and student agreement, which sets out the academy's rules. You can read them on our Policies page.",
+        "Can fees be refunded?",
+        "Fees for a level are not refunded, unless the academy cancels the classes or changes their schedule."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل يمكن الانضمام بعد بدء الدراسة؟",
+        "تواصل معنا، فالأمر يعتمد على المستوى والأماكن المتاحة في المجموعة.",
+        "على ماذا نوقّع؟",
+        "اتفاقية ولي الأمر والطالب، وفيها قواعد الأكاديمية. ويمكنك قراءتها في صفحة السياسات.",
+        "هل تُسترد الرسوم؟",
+        "لا تُسترد رسوم المستوى إلا إذا ألغت الأكاديمية الحصص أو غيّرت مواعيدها."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Admissions: questions"
+    },
+    "uma-life-habits": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article><article class=\"um-card um-plain\"><h3>__T8__</h3><p>__T9__</p></article></div></div></div>",
+      "texts": [
+        "Small habits, a calm classroom",
+        "Everyone knows what to expect, so there is more time to learn.",
+        "We ask before we speak or leave",
+        "Each student gets a turn, and each voice is heard.",
+        "We care for the Mushaf",
+        "It is carried, opened and put away with respect.",
+        "We rest at break time",
+        "Girls and boys have separate breaks, with supervisors.",
+        "We try in Arabic first",
+        "Mistakes are welcome. Trying is how the language grows."
+      ],
+      "ar": [
+        "عادات صغيرة وفصل هادئ",
+        "يعرف الجميع ما المتوقع منهم، فيبقى وقت أكبر للتعلّم.",
+        "نستأذن قبل الكلام أو الخروج",
+        "لكل طالب دوره، ولكل صوت من يسمعه.",
+        "نحترم المصحف",
+        "نحمله ونفتحه ونعيده إلى مكانه باحترام.",
+        "نستريح في وقت الاستراحة",
+        "للبنات والأولاد استراحتان منفصلتان بإشراف.",
+        "نحاول بالعربية أولًا",
+        "الخطأ مقبول، وبالمحاولة تنمو اللغة."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Everyday habits"
+    },
+    "uma-faq-more": {
+      "html": "<div class=\"um-section\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details><details><summary>__T7__</summary><p>__T8__</p></details><details><summary>__T9__</summary><p>__T10__</p></details><details><summary>__T11__</summary><p>__T12__</p></details><details><summary>__T13__</summary><p>__T14__</p></details><details><summary>__T15__</summary><p>__T16__</p></details></div></div>",
+      "texts": [
+        "More answers",
+        "Do you have classes for men?",
+        "Our programs are for children and women. Contact us if you have another need and we will tell you what is available.",
+        "What are the class times?",
+        "They depend on the program and group. Admissions will send you the current timetable.",
+        "Is the placement test free?",
+        "Yes. Send a request on the Placement Test page and we will agree a time with you.",
+        "Are phones allowed?",
+        "Not in class. A phone used during a lesson is kept by the teacher and returned to the parent.",
+        "What should students wear?",
+        "Clean, modest clothes suited to a place where the Quran is read.",
+        "Can my child eat during class?",
+        "Snacks are for break time. Water is allowed.",
+        "Do students receive a certificate?",
+        "The academy issues certificates with students' results. Ask your teacher about your group.",
+        "How do we follow lessons and results?",
+        "Through your account on our website, where you see classes, homework and results."
+      ],
+      "ar": [
+        "إجابات أخرى",
+        "هل توجد حصص للرجال؟",
+        "برامجنا للأطفال والسيدات. وإن كان لديك احتياج آخر فتواصل معنا لنخبرك بالمتاح.",
+        "ما مواعيد الحصص؟",
+        "تختلف حسب البرنامج والمجموعة، ويرسل لك قسم القبول الجدول الحالي.",
+        "هل تحديد المستوى مجاني؟",
+        "نعم. أرسل طلبًا من صفحة تحديد المستوى وسنتفق معك على موعد.",
+        "هل يُسمح بالهواتف؟",
+        "لا يُسمح بها في الفصل. والهاتف المستخدم أثناء الحصة تحتفظ به المعلمة وتسلّمه لولي الأمر.",
+        "ما الملابس المناسبة؟",
+        "ملابس نظيفة ومحتشمة تليق بمكان يُقرأ فيه القرآن.",
+        "هل يأكل الطفل أثناء الحصة؟",
+        "الطعام في وقت الاستراحة فقط، والماء مسموح.",
+        "هل يحصل الطالب على شهادة؟",
+        "تصدر الأكاديمية شهادات مع نتائج الطلاب. اسأل المعلمة عن مجموعتك.",
+        "كيف نتابع الدروس والنتائج؟",
+        "من خلال حسابك على موقعنا، وفيه الحصص والواجبات والنتائج."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "More questions"
+    },
+    "uma-qa-hero": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Programs",
+        "Quranic Arabic",
+        "Quranic Arabic",
+        "Understand the verses you recite, word by word and sentence by sentence.",
+        "In-person only"
+      ],
+      "ar": [
+        "البرامج",
+        "عربية القرآن",
+        "عربية القرآن",
+        "افهم الآيات التي تتلوها، كلمة بعد كلمة وجملة بعد جملة.",
+        "حضوريًا فقط"
+      ],
+      "links": [
+        "/programs"
+      ],
+      "images": [
+        "/uma/islamic-hero.webp"
+      ],
+      "alts": [
+        "A teacher reads a picture book to children in class"
+      ],
+      "label": "Quranic Arabic: photo"
+    },
+    "uma-qa-intro": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p class=\"lead\">__T2__</p></div><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "You already know more than you think",
+        "If you pray, you say words such as Rabb, Rahmah and Sirat every day. We begin from those words and show how the same roots return across the Quran.",
+        "Grammar comes only when a verse needs it, so every rule has a reason."
+      ],
+      "ar": [
+        "تعرف أكثر مما تظن",
+        "إن كنت تصلي فأنت تقول كل يوم كلمات مثل «رب» و«رحمة» و«صراط». نبدأ من هذه الكلمات ونبيّن كيف تتكرر جذورها في القرآن.",
+        "ولا تأتي القاعدة إلا حين تحتاج إليها الآية، فيكون لكل قاعدة سبب."
+      ],
+      "links": [],
+      "images": [
+        "/uma/women-reading.webp"
+      ],
+      "alts": [
+        "A teacher guides two women through a text"
+      ],
+      "label": "Quranic Arabic: idea"
+    },
+    "uma-qa-books": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article><article class=\"um-card um-plain\"><h3>__T7__</h3><p>__T8__</p></article></div></div></div>",
+      "texts": [
+        "Four books, one surah at a time",
+        "Student Book",
+        "Meanings of the words, met inside their verses.",
+        "Workbook",
+        "Questions to check and fix what you learned.",
+        "Grammar Book",
+        "The rules that help you follow the verse.",
+        "I'rab Book",
+        "The role of each word in its sentence."
+      ],
+      "ar": [
+        "أربعة كتب، وسورة في كل مرة",
+        "كتاب الطالب",
+        "معاني الكلمات داخل آياتها.",
+        "كتاب التدريبات",
+        "أسئلة لمراجعة ما تعلمته وتثبيته.",
+        "كتاب القواعد",
+        "القواعد التي تعينك على فهم الآية.",
+        "كتاب الإعراب",
+        "وظيفة كل كلمة في جملتها."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Quranic Arabic: four books"
+    },
+    "uma-qa-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Do I need to speak Arabic first?",
+        "No, but you should be able to read the script.",
+        "Is this a Tafsir class?",
+        "No. We study the language of the verses. For the meaning in depth, scholars' books of Tafsir remain the reference.",
+        "Which surahs come first?",
+        "The short surahs of Juz' Amma, because most learners already recite them."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل يجب أن أتحدث العربية أولًا؟",
+        "لا، لكن ينبغي أن تستطيع القراءة بالحروف العربية.",
+        "هل هذه حصة تفسير؟",
+        "لا. ندرس لغة الآيات، أما التوسع في المعنى فمرجعه كتب التفسير لأهل العلم.",
+        "بأي السور نبدأ؟",
+        "بقصار سور جزء عمّ، لأن أغلب الدارسين يحفظونها."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Quranic Arabic: questions"
+    },
+    "uma-kids-hero": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Arabic Language",
+        "At-Takallum for Kids",
+        "At-Takallum for Kids",
+        "First Arabic words, spoken aloud, for children aged 5 to 7.",
+        "In-person only"
+      ],
+      "ar": [
+        "اللغة العربية",
+        "التكلم للأطفال",
+        "التكلم للأطفال",
+        "أولى الكلمات العربية بصوت مسموع، للأطفال من 5 إلى 7 سنوات.",
+        "حضوريًا فقط"
+      ],
+      "links": [
+        "/arabic"
+      ],
+      "images": [
+        "/uma/children-arabic.webp"
+      ],
+      "alts": [
+        "A girl practises writing Arabic letters"
+      ],
+      "label": "At-Takallum: photo"
+    },
+    "uma-kids-week": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article><article class=\"um-card um-plain\"><h3>__T8__</h3><p>__T9__</p></article></div></div></div>",
+      "texts": [
+        "What happens in class",
+        "Young children learn by doing, so the lesson changes activity often.",
+        "Say it",
+        "Greetings, colours, family and food in short sentences.",
+        "Sing it",
+        "Songs that make new sounds easy to remember.",
+        "Play it",
+        "Games with cards, pictures and classmates.",
+        "Draw and write it",
+        "Colouring, tracing and the first letters."
+      ],
+      "ar": [
+        "ماذا يحدث في الحصة؟",
+        "يتعلم الصغار بالحركة والتجربة، لذلك تتنوع أنشطة الحصة.",
+        "نقولها",
+        "التحية والألوان والأسرة والطعام في جمل قصيرة.",
+        "ننشدها",
+        "أناشيد تجعل الأصوات الجديدة سهلة التذكر.",
+        "نلعب بها",
+        "ألعاب بالبطاقات والصور مع الزملاء.",
+        "نرسمها ونكتبها",
+        "تلوين وتتبع وكتابة الحروف الأولى."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "At-Takallum: a week in class"
+    },
+    "uma-kids-goals": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "After this program, your child can",
+        "Introduce themselves",
+        "Name, age, country and family.",
+        "Follow the class in Arabic",
+        "Sit, open, listen, repeat and answer.",
+        "Read simple words",
+        "Letters and sounds, then words with pictures."
+      ],
+      "ar": [
+        "بعد هذا البرنامج يستطيع طفلك أن",
+        "يعرّف بنفسه",
+        "اسمه وعمره وبلده وأسرته.",
+        "يتابع الحصة بالعربية",
+        "اجلس، افتح، استمع، كرّر، أجب.",
+        "يقرأ كلمات بسيطة",
+        "الحروف وأصواتها، ثم كلمات مع صور."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "At-Takallum: goals"
+    },
+    "uma-kids-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Does my child need any Arabic?",
+        "No.",
+        "Which books are used?",
+        "The At-Takallum series, with a student book and an exercise book for each level.",
+        "What comes next?",
+        "The teacher recommends the next Arabic level when your child is ready."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل يحتاج طفلي إلى معرفة سابقة بالعربية؟",
+        "لا.",
+        "ما الكتب المستخدمة؟",
+        "سلسلة التكلم، بكتاب للطالب وكتاب للتدريبات في كل مستوى.",
+        "ماذا بعد هذا البرنامج؟",
+        "ترشّح المعلمة المستوى التالي في العربية حين يكون طفلك مستعدًا."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "At-Takallum: questions"
+    },
+    "uma-teens-hero": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Arabic Language",
+        "Arabic for Older Students",
+        "Arabic for Older Students",
+        "For ages 10 to 15: Arabic for school, friends and life in Egypt.",
+        "In-person only"
+      ],
+      "ar": [
+        "اللغة العربية",
+        "العربية للطلاب الأكبر",
+        "العربية للطلاب الأكبر",
+        "من 10 إلى 15 سنة: عربية للدراسة والأصدقاء والحياة في مصر.",
+        "حضوريًا فقط"
+      ],
+      "links": [
+        "/arabic"
+      ],
+      "images": [
+        "/uma/contact-friends.webp"
+      ],
+      "alts": [
+        "Three girls talk and learn together"
+      ],
+      "label": "Arabic for older students: photo"
+    },
+    "uma-teens-intro": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p class=\"lead\">__T2__</p></div><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Old enough to say what they think",
+        "Older students do not want baby words. They talk about school, sport, travel and the news of the day, and find the Arabic they need as they go.",
+        "In return we ask for commitment: homework done alone, respect for the teacher and no phones in class."
+      ],
+      "ar": [
+        "كبار بما يكفي ليعبّروا عن رأيهم",
+        "لا يريد الطلاب الأكبر كلمات الصغار. يتحدثون عن المدرسة والرياضة والسفر وأخبار اليوم، ويجدون العربية التي يحتاجون إليها أثناء الحديث.",
+        "وفي المقابل نطلب الالتزام: واجب ينجزه الطالب بنفسه، واحترام المعلمة، ولا هواتف في الفصل."
+      ],
+      "links": [],
+      "images": [
+        "/uma/life-teamwork.webp"
+      ],
+      "alts": [
+        "Children build a tower together"
+      ],
+      "label": "Arabic for older students: idea"
+    },
+    "uma-teens-skills": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article><article class=\"um-card um-plain\"><h3>__T7__</h3><p>__T8__</p></article></div></div></div>",
+      "texts": [
+        "What they practise",
+        "Discussion",
+        "Agree, disagree and explain why, politely.",
+        "Reading for meaning",
+        "Stories and short articles, then questions about them.",
+        "Paragraph writing",
+        "From three sentences to a page.",
+        "Grammar with a purpose",
+        "Each rule improves something they wrote."
+      ],
+      "ar": [
+        "ما يتدربون عليه",
+        "الحوار",
+        "الموافقة والاعتراض وذكر السبب بأدب.",
+        "القراءة للفهم",
+        "قصص ومقالات قصيرة ثم أسئلة عنها.",
+        "كتابة الفقرة",
+        "من ثلاث جمل إلى صفحة كاملة.",
+        "قواعد لها هدف",
+        "كل قاعدة تحسّن شيئًا كتبوه."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic for older students: skills"
+    },
+    "uma-teens-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "My son understands Arabic but answers in English.",
+        "This is common. Speaking tasks with classmates help him find the words he already knows.",
+        "Can this help with Arabic at school?",
+        "Yes, it strengthens reading, writing and grammar. It does not follow one school's textbook.",
+        "What about students over 15?",
+        "Contact admissions and we will tell you what is available."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "ابني يفهم العربية لكنه يجيب بالإنجليزية.",
+        "هذا شائع. وتساعده مهام التحدث مع الزملاء على استخدام الكلمات التي يعرفها.",
+        "هل يفيد ذلك في مادة العربية بالمدرسة؟",
+        "نعم، فهو يقوّي القراءة والكتابة والقواعد، لكنه لا يتبع كتاب مدرسة بعينها.",
+        "ماذا عن من تجاوز 15 سنة؟",
+        "تواصل مع قسم القبول لنخبرك بالمتاح."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic for older students: questions"
+    },
+    "uma-adults-hero": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Arabic Language",
+        "Arabic for Adults",
+        "Arabic for Adults",
+        "Practical Arabic for women living in Egypt, from the first greeting to a full conversation.",
+        "In-person only"
+      ],
+      "ar": [
+        "اللغة العربية",
+        "العربية للكبار",
+        "العربية للكبار",
+        "عربية عملية للسيدات المقيمات في مصر، من أول تحية إلى حوار كامل.",
+        "حضوريًا فقط"
+      ],
+      "links": [
+        "/arabic"
+      ],
+      "images": [
+        "/uma/women-arabic.webp"
+      ],
+      "alts": [
+        "A woman writes in an Arabic class"
+      ],
+      "label": "Arabic for adults: photo"
+    },
+    "uma-adults-life": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article></div></div></div>",
+      "texts": [
+        "Arabic for real moments",
+        "Each unit prepares you for something you may need this week.",
+        "At the doctor",
+        "Say what hurts, and understand the instructions.",
+        "At your child's school",
+        "Read a note, ask about a date, thank a teacher.",
+        "At home",
+        "Speak with a neighbour, a driver or a delivery."
+      ],
+      "ar": [
+        "عربية لمواقف حقيقية",
+        "كل وحدة تجهزك لموقف قد تحتاجين إليه هذا الأسبوع.",
+        "عند الطبيب",
+        "تصفين الألم وتفهمين التعليمات.",
+        "في مدرسة طفلك",
+        "تقرئين رسالة وتسألين عن موعد وتشكرين المعلمة.",
+        "في البيت",
+        "تتحدثين مع جارة أو سائق أو عامل توصيل."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic for adults: situations"
+    },
+    "uma-adults-levels": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "Where you may be now",
+        "Starting",
+        "Letters, numbers and polite phrases.",
+        "Managing",
+        "Short conversations, with some help.",
+        "Taking part",
+        "Telling a story, reading a text and giving an opinion."
+      ],
+      "ar": [
+        "أين أنتِ الآن؟",
+        "البداية",
+        "الحروف والأرقام وعبارات المجاملة.",
+        "التدبير",
+        "حوارات قصيرة مع بعض المساعدة.",
+        "المشاركة",
+        "تحكين قصة وتقرئين نصًا وتبدين رأيًا."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic for adults: levels"
+    },
+    "uma-adults-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Which book is used?",
+        "Al-Alami for Adults, with activities prepared by the teacher.",
+        "I am busy at home. How much should I study?",
+        "A few minutes every day is better than a long evening once a week.",
+        "Can I study Quran as well?",
+        "Yes. The two support each other. Ask about matching class times."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "ما الكتاب المستخدم؟",
+        "سلسلة العالمي للكبار، مع أنشطة تعدّها المعلمة.",
+        "أنا مشغولة في البيت، كم أدرس؟",
+        "دقائق كل يوم أفضل من مساء طويل مرة في الأسبوع.",
+        "هل يمكنني دراسة القرآن أيضًا؟",
+        "نعم، فكل منهما يدعم الآخر. اسألي عن المواعيد المتوافقة."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Arabic for adults: questions"
+    },
+    "uma-method-hero": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Home",
+        "How We Teach",
+        "How We Teach",
+        "What you would see if you sat at the back of one of our classes.",
+        "In-person only"
+      ],
+      "ar": [
+        "الرئيسية",
+        "كيف نعلّم",
+        "كيف نعلّم",
+        "ما ستراه لو جلست في آخر أحد فصولنا.",
+        "حضوريًا فقط"
+      ],
+      "links": [
+        "/"
+      ],
+      "images": [
+        "/uma/curriculum-skills.webp"
+      ],
+      "alts": [
+        "A girl reads an Arabic book"
+      ],
+      "label": "How we teach: photo"
+    },
+    "uma-method-lesson": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><ol class=\"um-grid um-c4 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T1__</h3><p>__T2__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T3__</h3><p>__T4__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">3</b><h3>__T5__</h3><p>__T6__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">4</b><h3>__T7__</h3><p>__T8__</p></li></ol></div></div>",
+      "texts": [
+        "One lesson, from start to finish",
+        "Remember",
+        "A quick question about yesterday's lesson.",
+        "Meet",
+        "Something new, heard before it is read.",
+        "Try",
+        "In pairs or small teams, while the teacher moves around.",
+        "Show",
+        "A sentence, a verse or a drawing shared with the class."
+      ],
+      "ar": [
+        "حصة واحدة من البداية إلى النهاية",
+        "نتذكر",
+        "سؤال سريع عن درس الأمس.",
+        "نتعرف",
+        "شيء جديد نسمعه قبل أن نقرأه.",
+        "نجرّب",
+        "في ثنائيات أو فرق صغيرة والمعلمة تتنقل بيننا.",
+        "نُظهر",
+        "جملة أو آية أو رسمة نشاركها مع الفصل."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "How we teach: one lesson"
+    },
+    "uma-method-believe": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article></div></div></div>",
+      "texts": [
+        "What guides us",
+        "Correct gently, and at once",
+        "A child who is not afraid of mistakes learns faster.",
+        "Little and often",
+        "Daily review at home keeps the class moving forward.",
+        "Arabic and faith together",
+        "Words learned in Arabic class return in Quran and Islamic Studies."
+      ],
+      "ar": [
+        "ما يوجّهنا",
+        "نصحح بلطف وفي الحال",
+        "الطفل الذي لا يخاف الخطأ يتعلم أسرع.",
+        "القليل الدائم",
+        "المراجعة اليومية في البيت تجعل الحصة تتقدم.",
+        "العربية والإيمان معًا",
+        "الكلمات التي نتعلمها في العربية تعود إلينا في القرآن والدراسات الإسلامية."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "How we teach: principles"
+    },
+    "uma-method-home": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p class=\"lead\">__T2__</p></div><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div></div></div>",
+      "texts": [
+        "Your part at home",
+        "Set a fixed time each day and let your child read to you. For ages 5 to 9, 15 to 20 minutes is enough; older students review on their own.",
+        "If something is hard, write it down and send it to the teacher. We will begin with it."
+      ],
+      "ar": [
+        "دورك في البيت",
+        "حدّد وقتًا ثابتًا كل يوم ودع طفلك يقرأ لك. تكفي من 5 إلى 9 سنوات 15 إلى 20 دقيقة، ويراجع الأكبر سنًا بأنفسهم.",
+        "وإذا صعب شيء فاكتبه وأرسله إلى المعلمة، وسنبدأ به."
+      ],
+      "links": [],
+      "images": [
+        "/uma/about-family.webp"
+      ],
+      "alts": [
+        "A mother talks with a teacher"
+      ],
+      "label": "How we teach: at home"
+    },
+    "uma-fees-hero": {
+      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
+      "texts": [
+        "Home",
+        "Fees",
+        "Fees",
+        "Clear answers before you pay anything.",
+        "In-person only"
+      ],
+      "ar": [
+        "الرئيسية",
+        "الرسوم",
+        "الرسوم",
+        "إجابات واضحة قبل أن تدفع أي مبلغ.",
+        "حضوريًا فقط"
+      ],
+      "links": [
+        "/"
+      ],
+      "images": [
+        "/uma/admissions-tuition.webp"
+      ],
+      "alts": [
+        "A boy writes while his classmates study"
+      ],
+      "label": "Fees: photo"
+    },
+    "uma-fees-what": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article></div></div></div>",
+      "texts": [
+        "What your fees depend on",
+        "Admissions will give you the current amount for your choice.",
+        "The program",
+        "Arabic, Quran, Islamic Studies, English, or more than one.",
+        "The level",
+        "Fees are paid for a level, after placement.",
+        "The group and timetable",
+        "The number of days and hours in the week."
+      ],
+      "ar": [
+        "على ماذا تعتمد الرسوم؟",
+        "يخبرك قسم القبول بالمبلغ الحالي حسب اختيارك.",
+        "البرنامج",
+        "العربية أو القرآن أو الدراسات الإسلامية أو الإنجليزية أو أكثر من برنامج.",
+        "المستوى",
+        "تُدفع الرسوم عن المستوى بعد تحديده.",
+        "المجموعة والجدول",
+        "عدد الأيام والساعات في الأسبوع."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Fees: what they depend on"
+    },
+    "uma-fees-steps": {
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><ol class=\"um-grid um-c3 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T1__</h3><p>__T2__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T3__</h3><p>__T4__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">3</b><h3>__T5__</h3><p>__T6__</p></li></ol></div></div>",
+      "texts": [
+        "From question to first class",
+        "Ask",
+        "Send us the learner's age and the program.",
+        "Check the level",
+        "The placement test is free.",
+        "Agree and start",
+        "You receive the amount, dates and rules in writing before you pay."
+      ],
+      "ar": [
+        "من السؤال إلى أول حصة",
+        "اسأل",
+        "أرسل لنا عمر الطالب والبرنامج.",
+        "حدّد المستوى",
+        "تحديد المستوى مجاني.",
+        "اتفق وابدأ",
+        "تصلك الرسوم والمواعيد والقواعد مكتوبة قبل الدفع."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Fees: how to join"
+    },
+    "uma-fees-faq": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions about fees",
+        "Why are the amounts not listed here?",
+        "They differ by program, level and timetable, so we send you the one that applies to you.",
+        "Is there a refund?",
+        "Fees for a level are not refunded, unless the academy cancels the classes or changes their schedule.",
+        "Is there an offer for brothers and sisters?",
+        "Ask admissions about the offers available now."
+      ],
+      "ar": [
+        "أسئلة عن الرسوم",
+        "لماذا لا تُذكر المبالغ هنا؟",
+        "لأنها تختلف حسب البرنامج والمستوى والجدول، فنرسل لك ما ينطبق عليك.",
+        "هل تُسترد الرسوم؟",
+        "لا تُسترد رسوم المستوى إلا إذا ألغت الأكاديمية الحصص أو غيّرت مواعيدها.",
+        "هل يوجد عرض للإخوة؟",
+        "اسأل قسم القبول عن العروض المتاحة حاليًا."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Fees: questions"
+    },
+    "uma-place-steps": {
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><ol class=\"um-grid um-c3 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T1__</h3><p>__T2__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T3__</h3><p>__T4__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">3</b><h3>__T5__</h3><p>__T6__</p></li></ol></div></div>",
+      "texts": [
+        "What the meeting is like",
+        "We talk",
+        "About the learner, the languages at home and earlier study.",
+        "We listen",
+        "A few questions, some reading, or verses the learner knows.",
+        "We advise",
+        "You leave knowing the program and level we suggest."
+      ],
+      "ar": [
+        "كيف يكون اللقاء؟",
+        "نتحدث",
+        "عن الطالب ولغات البيت والدراسة السابقة.",
+        "نستمع",
+        "أسئلة قليلة أو قراءة أو آيات يحفظها الطالب.",
+        "ننصح",
+        "تعود وأنت تعرف البرنامج والمستوى المقترحين."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Placement: what to expect"
+    },
+    "uma-place-faq": {
+      "html": "<div class=\"um-section\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
+      "texts": [
+        "Questions families ask",
+        "Should my child prepare?",
+        "No. We want to see what is natural for them.",
+        "Do I have to register afterwards?",
+        "No. Take the advice home and decide with your family.",
+        "Can two children come together?",
+        "Yes. Send a request for each child so we can prepare for both."
+      ],
+      "ar": [
+        "أسئلة تتكرر من العائلات",
+        "هل يستعد طفلي قبل اللقاء؟",
+        "لا، نريد أن نرى مستواه الطبيعي.",
+        "هل أنا ملزم بالتسجيل بعده؟",
+        "لا. خذ النصيحة وقرر مع أسرتك.",
+        "هل يأتي طفلان معًا؟",
+        "نعم. أرسل طلبًا لكل طفل حتى نستعد للاثنين."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Placement: questions"
+    },
+    "uma-policies-title": {
+      "html": "<div class=\"um-section um-mint um-title\"><div class=\"wrap\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T1__</h1><p class=\"lead\">__T2__</p></div></div>",
+      "texts": [
+        "Home",
+        "Policies and Terms",
+        "A summary of UMA Academy's policy, code of conduct and parent agreement for the Arabic and Quran program, ages 5 to 15."
+      ],
+      "ar": [
+        "الرئيسية",
+        "السياسات والشروط",
+        "ملخص لائحة أكاديمية أمة وقواعد السلوك واتفاقية ولي الأمر لبرنامج العربية والقرآن، من 5 إلى 15 سنة."
+      ],
+      "links": [
+        "/"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Policies: title"
+    },
+    "uma-policies-text": {
+      "html": "<div class=\"um-section\"><div class=\"wrap um-doc\"><section><h2>__T0__</h2><ul><li>__T1__</li><li>__T2__</li><li>__T3__</li><li>__T4__</li></ul></section><section><h2>__T5__</h2><p>__T6__</p></section><section><h2>__T7__</h2><p>__T8__</p></section><section><h2>__T9__</h2><p>__T10__</p></section><section><h2>__T11__</h2><p>__T12__</p><ul><li>__T13__</li><li>__T14__</li><li>__T15__</li><li>__T16__</li></ul><p>__T17__</p></section><section><h2>__T18__</h2><p>__T19__</p></section><section><h2>__T20__</h2><ul><li>__T21__</li><li>__T22__</li><li>__T23__</li></ul></section><section><h2>__T24__</h2><p>__T25__</p></section></div></div>",
+      "texts": [
+        "Respect and conduct",
+        "Students respect the academy, follow their teachers' instructions and listen attentively.",
+        "Students ask permission before speaking or leaving the classroom.",
+        "Students dress modestly and neatly, respect the Mushaf and speak Arabic as much as they can.",
+        "Each student brings supplies, pens and a Mushaf every day.",
+        "Mobile phones",
+        "Phones are not used in class. Students hand them in before class or keep them switched off. A phone opened during a lesson is kept by the teacher and returned only to the parent.",
+        "Breaks, food and restroom",
+        "Girls and boys have separate, supervised breaks. Food is for break time only; water is allowed in class. The restroom is used during breaks. Please tell us if your child has a medical need.",
+        "Exams",
+        "A student who does not pass an exam may retake it once. A student who does not pass the second time repeats the level.",
+        "When rules are broken",
+        "The academy acts step by step:",
+        "a direct warning;",
+        "a written record;",
+        "a meeting with the parent;",
+        "a two-day suspension.",
+        "After the suspension, a student who continues to break the rules or to disrespect teachers is dismissed permanently.",
+        "Fees and refunds",
+        "Tuition fees for a level are not refunded, except when the academy cancels the classes or changes their schedule.",
+        "What we ask of parents",
+        "Set aside daily time to review Quran and Arabic.",
+        "Pack a snack for break time only.",
+        "Tell the academy about an absence 24 hours before.",
+        "The signed agreement",
+        "Parents and students sign the full agreement when they register. If this summary differs from it, the signed agreement applies. For how we handle personal information, see our Privacy Policy page."
+      ],
+      "ar": [
+        "الاحترام والسلوك",
+        "يحترم الطالب الأكاديمية ويلتزم بتعليمات المعلمات ويستمع إليهن بانتباه.",
+        "يستأذن الطالب قبل الكلام أو الخروج من الفصل.",
+        "يحضر الطالب بمظهر نظيف ومحتشم، ويوقّر المصحف، ويتحدث بالعربية قدر الإمكان.",
+        "يحضر كل طالب أدواته وأقلامه ومصحفه يوميًا.",
+        "الهواتف المحمولة",
+        "لا تُستخدم الهواتف في الفصل. يسلّم الطالب هاتفه قبل الحصة أو يغلقه تمامًا، والهاتف الذي يُفتح أثناء الحصة تحتفظ به المعلمة ولا يُسلَّم إلا لولي الأمر.",
+        "الاستراحة والطعام والحمام",
+        "للبنات والأولاد استراحتان منفصلتان بإشراف. الطعام في وقت الاستراحة فقط، والماء مسموح في الفصل، ويكون دخول الحمام في الاستراحة. نرجو إبلاغنا إن كان لطفلك احتياج صحي.",
+        "الامتحانات",
+        "يحق للطالب الذي لم ينجح إعادة الامتحان مرة واحدة، فإن لم ينجح ثانيةً أعاد المستوى كاملًا.",
+        "عند مخالفة القواعد",
+        "تتدرج الأكاديمية في الإجراءات:",
+        "تنبيه مباشر للطالب.",
+        "تسجيل المخالفة كتابةً.",
+        "استدعاء ولي الأمر.",
+        "إيقاف مؤقت لمدة يومين.",
+        "وبعد الإيقاف المؤقت، يُستبعد نهائيًا من يستمر في مخالفة القواعد أو عدم احترام المعلمات.",
+        "الرسوم والاسترداد",
+        "لا تُسترد رسوم المستوى إلا إذا ألغت الأكاديمية الحصص أو غيّرت مواعيدها.",
+        "ما نطلبه من ولي الأمر",
+        "تخصيص وقت يومي لمراجعة القرآن والعربية.",
+        "تجهيز وجبة خفيفة لوقت الاستراحة فقط.",
+        "إبلاغ الأكاديمية بالغياب قبله بـ24 ساعة.",
+        "الاتفاقية الموقعة",
+        "يوقّع ولي الأمر والطالب الاتفاقية الكاملة عند التسجيل، وإذا اختلف هذا الملخص عنها فالمعتمد هو الاتفاقية الموقعة. ولمعرفة كيف نتعامل مع البيانات الشخصية راجع صفحة سياسة الخصوصية."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Policies: text"
+    },
+    "uma-privacy-title": {
+      "html": "<div class=\"um-section um-mint um-title\"><div class=\"wrap\"><div class=\"crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T1__</h1><p class=\"lead\">__T2__</p></div></div>",
+      "texts": [
+        "Home",
+        "Privacy Policy",
+        "What we ask for, why we need it and what you can ask us to do. Last updated: 1 January 2027."
+      ],
+      "ar": [
+        "الرئيسية",
+        "سياسة الخصوصية",
+        "ما نطلبه من بيانات، ولماذا نحتاج إليه، وما يحق لك طلبه. آخر تحديث: 1 يناير 2027."
+      ],
+      "links": [
+        "/"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Privacy: title"
+    },
+    "uma-privacy-text": {
+      "html": "<div class=\"um-section\"><div class=\"wrap um-doc\"><section><h2>__T0__</h2><p>__T1__</p></section><section><h2>__T2__</h2><ul><li>__T3__</li><li>__T4__</li><li>__T5__</li><li>__T6__</li><li>__T7__</li><li>__T8__</li></ul></section><section><h2>__T9__</h2><p>__T10__</p></section><section><h2>__T11__</h2><p>__T12__</p></section><section><h2>__T13__</h2><ul><li>__T14__</li><li>__T15__</li><li>__T16__</li><li>__T17__</li><li>__T18__</li></ul><p>__T19__</p></section><section><h2>__T20__</h2><p>__T21__</p></section><section><h2>__T22__</h2><p>__T23__</p></section><section><h2>__T24__</h2><p>__T25__</p></section></div></div>",
+      "texts": [
+        "Who this covers",
+        "This policy is for visitors to UMA Academy's website and for the families, students and teachers who use its learning platform. The academy is at Gateway Mall, El Rehab, New Cairo.",
+        "What we collect",
+        "When you write to us or book: name, email, program, preferred time, and a phone number or notes if you add them. For a placement test, your country too.",
+        "When you have an account: your sign-in email, role and password. The password is stored in a form we cannot read.",
+        "While you study: classes, attendance, homework, exam results, teachers' reports and certificates.",
+        "What you send: messages, posts and files.",
+        "Payments: what was paid, when and how. We never receive or keep your card number.",
+        "For safety: your network address, and error reports that do not name you.",
+        "Why we use it",
+        "To answer you, place students in the right group, run classes and exams, keep parents informed, record fees and protect the platform. We do not sell personal information.",
+        "Children",
+        "A parent or guardian should send the request and agree to the account of a student under 18. We ask only for what teaching needs, and we do not use children's information for advertising. If you believe a child sent us information without a guardian's agreement, tell us and we will delete it.",
+        "Who can see it",
+        "The student's teachers, the academy's staff who need it, and the parent linked to the student.",
+        "Companies that provide our hosting, database and email.",
+        "A payment company, if you pay through the website.",
+        "An artificial intelligence service, when the website assistant needs it to answer you. Please do not write private details there.",
+        "Authorities, when the law requires it.",
+        "Some of these companies keep data on servers outside Egypt, including in Europe.",
+        "Cookies",
+        "We use what is needed to keep you signed in and to remember choices such as dark mode. If we turn on visit statistics or advertising services, those companies may set cookies of their own.",
+        "How long we keep it",
+        "While the student is with us, and afterwards for as long as we need it for certificates, accounts and legal duties. Then we delete it.",
+        "Your choices",
+        "You may ask to see, correct or delete your information or your child's, or withdraw your agreement. Write to us from the Contact page or on WhatsApp. We may ask you to confirm who you are first."
+      ],
+      "ar": [
+        "من تشمله هذه السياسة",
+        "تخص هذه السياسة زوار موقع أكاديمية أمة، والعائلات والطلاب والمعلمين المستخدمين لمنصتها التعليمية. ومقر الأكاديمية جيت واي مول بالرحاب، القاهرة الجديدة.",
+        "البيانات التي نجمعها",
+        "عند مراسلتنا أو الحجز: الاسم والبريد الإلكتروني والبرنامج والوقت المفضل، ورقم الهاتف أو الملاحظات إن أضفتها، وبلدك عند طلب تحديد المستوى.",
+        "عند إنشاء حساب: بريد الدخول ونوع الحساب وكلمة السر، وتُحفظ كلمة السر بصورة لا يمكننا قراءتها.",
+        "أثناء الدراسة: الحصص والحضور والواجبات ونتائج الامتحانات وتقارير المعلمات والشهادات.",
+        "ما ترسله أنت: الرسائل والمشاركات والملفات.",
+        "المدفوعات: ما دُفع ومتى وكيف. ولا يصلنا رقم بطاقتك ولا نحتفظ به.",
+        "لأغراض الحماية: عنوان الشبكة وتقارير أعطال لا تذكر اسمك.",
+        "لماذا نستخدمها",
+        "للرد عليك، ووضع الطالب في المجموعة المناسبة، وإدارة الحصص والامتحانات، وإطلاع ولي الأمر، وتسجيل الرسوم، وحماية المنصة. ولا نبيع البيانات الشخصية.",
+        "الأطفال",
+        "ينبغي أن يرسل ولي الأمر الطلب وأن يوافق على حساب الطالب دون 18 سنة. ولا نطلب إلا ما يحتاج إليه التعليم، ولا نستخدم بيانات الأطفال في الإعلانات. وإن رأيت أن طفلًا أرسل إلينا بيانات دون موافقة ولي أمره فأخبرنا لنحذفها.",
+        "من يطّلع عليها",
+        "معلمات الطالب، ومن يحتاج إليها من فريق الأكاديمية، وولي الأمر المرتبط بحسابه.",
+        "الشركات التي توفر لنا الاستضافة وقاعدة البيانات والبريد.",
+        "شركة الدفع إن دفعت من خلال الموقع.",
+        "خدمة ذكاء اصطناعي حين يحتاج إليها مساعد الموقع للرد عليك، لذا نرجو عدم كتابة تفاصيل خاصة فيه.",
+        "الجهات الرسمية إذا ألزمنا القانون.",
+        "وتحفظ بعض هذه الشركات البيانات على خوادم خارج مصر، ومنها أوروبا.",
+        "ملفات تعريف الارتباط",
+        "نستخدم ما يلزم لإبقائك مسجّل الدخول وتذكّر اختياراتك مثل الوضع الداكن. وإذا فعّلنا خدمات إحصاءات الزيارات أو الإعلانات فقد تضع شركاتها ملفات خاصة بها.",
+        "مدة الاحتفاظ بها",
+        "طوال دراسة الطالب معنا، وبعدها ما دمنا نحتاج إليها للشهادات والحسابات والالتزامات القانونية، ثم نحذفها.",
+        "حقوقك",
+        "يمكنك طلب الاطلاع على بياناتك أو بيانات طفلك أو تصحيحها أو حذفها، أو سحب موافقتك. راسلنا من صفحة التواصل أو عبر واتساب، وقد نطلب منك تأكيد هويتك أولًا."
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Privacy: text"
+    },
+    "uma-qa-place": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Find your starting level",
+        "Request a placement test"
+      ],
+      "links": [
+        "/placement?program=quranic-arabic"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: starting level",
+      "ar": [
+        "اعرف مستواك وابدأ منه",
+        "اطلب تحديد المستوى"
+      ]
+    },
+    "uma-arabic-place": {
+      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
+      "texts": [
+        "Find your starting level",
+        "Request a placement test"
+      ],
+      "links": [
+        "/placement?program=arabic"
+      ],
+      "images": [],
+      "alts": [],
+      "label": "Banner: starting level",
+      "ar": [
+        "اعرف مستواك وابدأ منه",
+        "اطلب تحديد المستوى"
       ]
     }
   }

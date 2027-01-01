@@ -738,13 +738,14 @@ test("Website assistant: stored answers come first and match the question", asyn
       { kind: "faq", status: "Published", title: "Do you give certificates?", body: "Yes, at the end of each level." },
     ],
   };
-  const ask = (q, l = "ar") => storedAnswer(s, q, l, [12, 11, 10]) || "";
+  const ask = (q, l = "ar") => storedAnswer(s, q, l) || "";
   assert.equal(normalize("الأَسْعَار"), "الاسعار");
-  assert.match(ask("كم سعر الحصة؟"), /12 دولار للساعة/);
+  assert.match(ask("كم سعر الحصة؟"), /قسم القبول/);
+  assert.doesNotMatch(ask("كم سعر الحصة؟") + ask("How much does it cost?", "en"), /دولار|\$/);
   assert.match(ask("ما هي الأسعار"), /\/pricing/);
-  assert.match(ask("How much does it cost?", "en"), /\$12 per hour/);
+  assert.match(ask("How much does it cost?", "en"), /admissions/);
   assert.match(ask("عايز احجز اختبار تحديد المستوى"), /\/placement/);
-  assert.match(ask("هل عندكم دروس للأطفال؟"), /الأطفال/);
+  assert.match(ask("هل عندكم دروس للأطفال؟"), /للأطفال من 5 إلى 15/);
   assert.match(ask("رقم الواتساب"), /\/contact/);
   assert.match(ask("ايه البرامج اللي بتقدموها"), /أربعة برامج/);
   assert.match(ask("What courses do you have?", "en"), /Tajweed Level 1: free/);

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 const base = "http://127.0.0.1:" + (process.env.E2E_PORT || 3215);
 const act = async (page: Page, p: any, expected = 200) => {
   const post = () => page.request.post("/api/academy", { headers: { Origin: base, "X-Academy": "1" }, data: p });
@@ -125,7 +126,17 @@ test("Website's movements: an article read along, its correction, plan prices an
   await expect(page.locator("main p", { has: page.locator("ins") })).toHaveClass(/correcting/);
   await page.getByRole("button", { name: "أعد عرض التصحيح" }).click();
 
-  await page.goto("/ar/pricing");
+  // The academy's own page has no price list; one built in the studio still sells plans.
+  const plansSection = JSON.parse(readFileSync("lib/v18.json", "utf8")).templates["pricing-3"].texts;
+  await act(page, {
+    action: "publication", base: "",
+    page: {
+      slug: "monthly-plans", post: false, title: "Monthly plans", arTitle: "الخطط الشهرية", description: "", arDescription: "", canonical: "", share: "",
+      noindex: false, nofollow: false, sitemap: true, menu: [{ en: "Home", ar: "الرئيسية", href: "/" }], rates: [12, 11, 10],
+      blocks: [{ key: "plans", type: "pricing-3", en: plansSection, ar: plansSection, style: {}, images: [], links: [], alts: [] }],
+    },
+  });
+  await page.goto("/ar/monthly-plans");
   const plan = page.locator("[data-plans] .plan").nth(1);
   await plan.locator("select").selectOption("10");
   await expect(plan.locator(".rolling")).toHaveCSS("direction", "ltr");

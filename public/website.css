@@ -1158,7 +1158,7 @@ abbr[title] { text-decoration: none; border: 0; cursor: pointer; }
 
 /* Programme pages: intro with a picture, audience cards, topics, FAQ. */
 .ala-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; }
-.ala-intro > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
+.ala-intro > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
 .ala-intro-text h2 { margin: 0 0 14px; }
 .ala-intro-text p { margin: 0 0 12px; line-height: 1.8; }
 .ala-list { margin: 4px 0 14px; padding-inline-start: 22px; line-height: 1.9; }
@@ -2054,6 +2054,26 @@ a:hover > .um-arrow { translate: 4px 0; }
   .um-c4, .um-c5 { grid-template-columns: 1fr; }
   .um-row { gap: 12px; }
 }
+
+/* Text cards, numbered steps, questions and policy pages */
+.um-plain { padding: 22px 24px; }
+.um-c2 > .um-plain h3, .um-plain h3 { font-size: 1.28rem; line-height: 1.35; }
+.um-plain p { margin: 0; }
+.um-order { list-style: none; margin: 0; padding: 0; }
+.um-order .um-num { margin: 0 0 14px; }
+.um-faq h2 { margin-bottom: 18px; }
+.um-faq details { background: #fff; border: 1px solid #dfe7e1; border-radius: 14px; margin: 0 0 12px; padding: 0 20px; }
+.um-faq summary { cursor: pointer; padding: 16px 0; font-weight: 700; font-size: 1.1rem; color: #0b4a2e; }
+.um-faq details p { margin: 0; padding: 0 0 18px; max-width: 80ch; }
+.um-title h1 { margin-bottom: 10px; }
+.um-title .lead { max-width: 76ch; margin: 0; }
+.um-title .crumb a { font-weight: 700; color: #0b4a2e; }
+.um-doc { max-width: 860px; }
+.um-doc section + section { margin-top: 30px; }
+.um-doc h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.um-doc p { margin: 0 0 10px; }
+.um-doc ul { margin: 0 0 10px; padding-inline-start: 24px; }
+.um-doc li { margin-bottom: 8px; }
 
 /* Footer: one light line, then the other pages. */
 footer.um-footer { background: #fff !important; color: #17241d; padding: 24px 0 16px; border-top: 1px solid #edf1ed; }
