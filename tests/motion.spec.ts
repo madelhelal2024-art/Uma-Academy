@@ -131,12 +131,12 @@ test("Website's movements: an article read along, its correction, plan prices an
   await act(page, {
     action: "publication", base: "",
     page: {
-      slug: "monthly-plans", post: false, title: "Monthly plans", arTitle: "الخطط الشهرية", description: "", arDescription: "", canonical: "", share: "",
+      slug: "rolling-plans", post: false, title: "Monthly plans", arTitle: "الخطط الشهرية", description: "", arDescription: "", canonical: "", share: "",
       noindex: false, nofollow: false, sitemap: true, menu: [{ en: "Home", ar: "الرئيسية", href: "/" }], rates: [12, 11, 10],
       blocks: [{ key: "plans", type: "pricing-3", en: plansSection, ar: plansSection, style: {}, images: [], links: [], alts: [] }],
     },
   });
-  await page.goto("/ar/monthly-plans");
+  await page.goto("/ar/rolling-plans");
   const plan = page.locator("[data-plans] .plan").nth(1);
   await plan.locator("select").selectOption("10");
   await expect(plan.locator(".rolling")).toHaveCSS("direction", "ltr");
