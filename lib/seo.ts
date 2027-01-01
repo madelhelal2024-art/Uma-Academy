@@ -133,8 +133,8 @@ export function seoHead(p: SeoInput, html: string) {
     // Ownership checks for Google Search Console and Bing Webmaster Tools,
     // set as environment variables (the code from each tool's "HTML tag").
     ...verification(p.site),
-    '<link rel="icon" href="/favicon.ico" sizes="48x48">',
-    '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">',
+    '<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">',
+    '<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     // With credentials, so a protected preview serves it too.
     '<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">',

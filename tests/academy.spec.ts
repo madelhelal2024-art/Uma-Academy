@@ -3873,7 +3873,7 @@ test("SEO: canonical, language versions, sharing cards, structured data, robots 
   const llms = await (await request.get("/llms.txt")).text();
   expect(llms).toContain("# UMA Academy");
   expect(llms).toContain("SEO course");
-  for (const f of ["/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/og-default.png"])
+  for (const f of ["/favicon.ico", "/favicon-192.png", "/apple-touch-icon.png", "/manifest.webmanifest", "/og-default.png"])
     expect((await request.get(f)).status()).toBe(200);
 });
 

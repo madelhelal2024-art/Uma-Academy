@@ -6,7 +6,7 @@ import { cookies, headers } from "next/headers";
 export const metadata = {
   title: "UMA Academy · Learning portal",
   robots: { index: false, follow: false },
-  icons: { icon: "/v18/logo.png" },
+  icons: { icon: [{ url: "/favicon.ico?v=2", sizes: "48x48" }, { url: "/favicon-192.png", type: "image/png", sizes: "192x192" }], apple: "/apple-touch-icon.png" },
 };
 // Pages render per request, so Next.js can put this request's CSP nonce on
 // its scripts (see proxy.ts).
