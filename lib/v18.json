@@ -204,16 +204,6 @@
         "bookstore-1"
       ]
     },
-    "quranic-arabic": {
-      "cls": "page uma",
-      "layers": [
-        "uma-qa-hero",
-        "uma-qa-intro",
-        "uma-qa-books",
-        "uma-qa-faq",
-        "uma-qa-place"
-      ]
-    },
     "layout": {
       "cls": "",
       "layers": [
@@ -4201,47 +4191,38 @@
       ]
     },
     "uma-28": {
-      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p><a class=\"um-more\" href=\"__L0__\">__T4__<span class=\"um-about\">: __T2__</span><span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T5__</h3><p>__T6__</p><a class=\"um-more\" href=\"__L1__\">__T7__<span class=\"um-about\">: __T5__</span><span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A2__\" loading=\"lazy\" src=\"__I2__\"/><div class=\"um-card-body\"><h3>__T8__</h3><p>__T9__</p><a class=\"um-more\" href=\"__L2__\">__T10__<span class=\"um-about\">: __T8__</span><span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c2\"><article class=\"um-card\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/><div class=\"um-card-body\"><h3>__T2__</h3><p>__T3__</p><a class=\"um-more\" href=\"__L0__\">__T4__<span class=\"um-about\">: __T2__</span><span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article><article class=\"um-card\"><img alt=\"__A1__\" loading=\"lazy\" src=\"__I1__\"/><div class=\"um-card-body\"><h3>__T5__</h3><p>__T6__</p><a class=\"um-more\" href=\"__L1__\">__T7__<span class=\"um-about\">: __T5__</span><span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></article></div></div></div>",
       "texts": [
         "Explore the paths",
-        "Start from the letters, improve your recitation, or understand what you read.",
+        "Start from the letters, or improve your recitation.",
         "Quran Reading",
         "From letters and vowels to words, verses and surahs.",
         "Learn more",
         "Tajweed",
         "Articulation points, letter characteristics, elongation and stopping.",
-        "Learn more",
-        "Quranic Arabic",
-        "Understand the vocabulary and grammar of the verses you read.",
         "Learn more"
       ],
       "links": [
         "/quran",
-        "/tajweed",
-        "/quranic-arabic"
+        "/tajweed"
       ],
       "images": [
         "/uma/children-quran.webp",
-        "/uma/life-quran.webp",
-        "/uma/women-quran.webp"
+        "/uma/life-quran.webp"
       ],
       "alts": [
         "A boy reads from the Qur’an",
-        "Children read the Qur’an in a circle with their teacher",
-        "A woman reads from the Qur’an"
+        "Children read the Qur’an in a circle with their teacher"
       ],
       "label": "Quran learning paths",
       "ar": [
         "تعرّف على المسارات",
-        "ابدأ من الحروف، أو حسّن تلاوتك، أو افهم ما تقرأ.",
+        "ابدأ من الحروف، أو حسّن تلاوتك.",
         "قراءة القرآن",
         "من الحروف والحركات إلى الكلمات والآيات والسور.",
         "اعرف المزيد",
         "التجويد",
         "المخارج والصفات والمدود والوقف.",
-        "اعرف المزيد",
-        "عربية القرآن",
-        "افهم مفردات الآيات التي تقرؤها ونحوها.",
         "اعرف المزيد"
       ]
     },
@@ -4977,7 +4958,7 @@
       "label": "How we work"
     },
     "uma-programs-start": {
-      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article><article class=\"um-card um-plain\"><h3>__T8__</h3><p>__T9__</p></article></div></div></div>",
+      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"um-grid um-c3\"><article class=\"um-card um-plain\"><h3>__T2__</h3><p>__T3__</p></article><article class=\"um-card um-plain\"><h3>__T4__</h3><p>__T5__</p></article><article class=\"um-card um-plain\"><h3>__T6__</h3><p>__T7__</p></article></div></div></div>",
       "texts": [
         "Not sure where to begin?",
         "Find the sentence that sounds like you or your child.",
@@ -4985,8 +4966,6 @@
         "Start with Arabic Language or Quran Reading. Both begin from the first letter.",
         "“I read the Quran, but with mistakes.”",
         "Join Tajweed. The teacher hears your recitation and works on the points you need.",
-        "“I recite well, but I do not understand the words.”",
-        "Quranic Arabic explains the vocabulary and grammar of the verses you already recite.",
         "“My child asks questions about Islam.”",
         "Islamic Studies answers them at the child's level, with stories and good manners."
       ],
@@ -4997,8 +4976,6 @@
         "ابدأ باللغة العربية أو قراءة القرآن، فكلاهما يبدأ من أول حرف.",
         "«أقرأ القرآن، لكن بأخطاء.»",
         "انضم إلى التجويد، فالمعلمة تسمع تلاوتك وتعمل معك على ما تحتاج إليه.",
-        "«أتلو جيدًا، لكني لا أفهم الكلمات.»",
-        "عربية القرآن تشرح مفردات الآيات التي تتلوها وقواعدها.",
         "«طفلي يسأل عن الدين.»",
         "الدراسات الإسلامية تجيب بما يناسب عمر الطفل، بالقصص والآداب."
       ],
@@ -5241,16 +5218,14 @@
       "label": "Arabic: questions"
     },
     "uma-qt-choose": {
-      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><ol class=\"um-grid um-c3 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T2__</h3><p>__T3__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T4__</h3><p>__T5__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">3</b><h3>__T6__</h3><p>__T7__</p></li></ol></div></div>",
+      "html": "<div class=\"um-section um-mint\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2><p>__T1__</p></div><ol class=\"um-grid um-c2 um-order\"><li class=\"um-card um-plain\"><b class=\"um-num\">1</b><h3>__T2__</h3><p>__T3__</p></li><li class=\"um-card um-plain\"><b class=\"um-num\">2</b><h3>__T4__</h3><p>__T5__</p></li></ol></div></div>",
       "texts": [
         "Which path is yours?",
         "The teacher listens to you read for a few minutes, and the answer becomes clear.",
         "You do not read yet",
         "Quran Reading starts with letters and vowels, then joins them into words and verses.",
         "You read and want to correct",
-        "Tajweed trains the articulation points, the elongations and where to stop.",
-        "You recite and want to understand",
-        "Quranic Arabic opens the meaning of the words and how each sentence is built."
+        "Tajweed trains the articulation points, the elongations and where to stop."
       ],
       "ar": [
         "ما المسار المناسب لك؟",
@@ -5258,9 +5233,7 @@
         "لا تقرأ بعد",
         "قراءة القرآن تبدأ بالحروف والحركات، ثم تجمعها في كلمات وآيات.",
         "تقرأ وتريد التصحيح",
-        "التجويد يدرّبك على المخارج والمدود ومواضع الوقف.",
-        "تتلو وتريد الفهم",
-        "عربية القرآن تفتح لك معاني الكلمات وبناء الجملة."
+        "التجويد يدرّبك على المخارج والمدود ومواضع الوقف."
       ],
       "links": [],
       "images": [],
@@ -5529,108 +5502,6 @@
       "images": [],
       "alts": [],
       "label": "More questions"
-    },
-    "uma-qa-hero": {
-      "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
-      "texts": [
-        "Programs",
-        "Quranic Arabic",
-        "Quranic Arabic",
-        "Understand the verses you recite, word by word and sentence by sentence.",
-        "In-person only"
-      ],
-      "ar": [
-        "البرامج",
-        "عربية القرآن",
-        "عربية القرآن",
-        "افهم الآيات التي تتلوها، كلمة بعد كلمة وجملة بعد جملة.",
-        "حضوريًا فقط"
-      ],
-      "links": [
-        "/programs"
-      ],
-      "images": [
-        "/uma/islamic-hero.webp"
-      ],
-      "alts": [
-        "A teacher reads a picture book to children in class"
-      ],
-      "label": "Quranic Arabic: photo"
-    },
-    "uma-qa-intro": {
-      "html": "<div class=\"um-section um-mint\"><div class=\"wrap um-split\"><div><h2>__T0__</h2><p class=\"lead\">__T1__</p><p class=\"lead\">__T2__</p></div><div class=\"um-split-photo\"><img alt=\"__A0__\" loading=\"lazy\" src=\"__I0__\"/></div></div></div>",
-      "texts": [
-        "You already know more than you think",
-        "If you pray, you say words such as Rabb, Rahmah and Sirat every day. We begin from those words and show how the same roots return across the Quran.",
-        "Grammar comes only when a verse needs it, so every rule has a reason."
-      ],
-      "ar": [
-        "تعرف أكثر مما تظن",
-        "إن كنت تصلي فأنت تقول كل يوم كلمات مثل «رب» و«رحمة» و«صراط». نبدأ من هذه الكلمات ونبيّن كيف تتكرر جذورها في القرآن.",
-        "ولا تأتي القاعدة إلا حين تحتاج إليها الآية، فيكون لكل قاعدة سبب."
-      ],
-      "links": [],
-      "images": [
-        "/uma/women-reading.webp"
-      ],
-      "alts": [
-        "A teacher guides two women through a text"
-      ],
-      "label": "Quranic Arabic: idea"
-    },
-    "uma-qa-books": {
-      "html": "<div class=\"um-section\"><div class=\"wrap\"><div class=\"um-head\"><h2>__T0__</h2></div><div class=\"um-grid um-c4\"><article class=\"um-card um-plain\"><h3>__T1__</h3><p>__T2__</p></article><article class=\"um-card um-plain\"><h3>__T3__</h3><p>__T4__</p></article><article class=\"um-card um-plain\"><h3>__T5__</h3><p>__T6__</p></article><article class=\"um-card um-plain\"><h3>__T7__</h3><p>__T8__</p></article></div></div></div>",
-      "texts": [
-        "Four books, one surah at a time",
-        "Student Book",
-        "Meanings of the words, met inside their verses.",
-        "Workbook",
-        "Questions to check and fix what you learned.",
-        "Grammar Book",
-        "The rules that help you follow the verse.",
-        "I'rab Book",
-        "The role of each word in its sentence."
-      ],
-      "ar": [
-        "أربعة كتب، وسورة في كل مرة",
-        "كتاب الطالب",
-        "معاني الكلمات داخل آياتها.",
-        "كتاب التدريبات",
-        "أسئلة لمراجعة ما تعلمته وتثبيته.",
-        "كتاب القواعد",
-        "القواعد التي تعينك على فهم الآية.",
-        "كتاب الإعراب",
-        "وظيفة كل كلمة في جملتها."
-      ],
-      "links": [],
-      "images": [],
-      "alts": [],
-      "label": "Quranic Arabic: four books"
-    },
-    "uma-qa-faq": {
-      "html": "<div class=\"um-section um-mint\"><div class=\"wrap faq um-faq\"><h2>__T0__</h2><details><summary>__T1__</summary><p>__T2__</p></details><details><summary>__T3__</summary><p>__T4__</p></details><details><summary>__T5__</summary><p>__T6__</p></details></div></div>",
-      "texts": [
-        "Questions families ask",
-        "Do I need to speak Arabic first?",
-        "No, but you should be able to read the script.",
-        "Is this a Tafsir class?",
-        "No. We study the language of the verses. For the meaning in depth, scholars' books of Tafsir remain the reference.",
-        "Which surahs come first?",
-        "The short surahs of Juz' Amma, because most learners already recite them."
-      ],
-      "ar": [
-        "أسئلة تتكرر من العائلات",
-        "هل يجب أن أتحدث العربية أولًا؟",
-        "لا، لكن ينبغي أن تستطيع القراءة بالحروف العربية.",
-        "هل هذه حصة تفسير؟",
-        "لا. ندرس لغة الآيات، أما التوسع في المعنى فمرجعه كتب التفسير لأهل العلم.",
-        "بأي السور نبدأ؟",
-        "بقصار سور جزء عمّ، لأن أغلب الدارسين يحفظونها."
-      ],
-      "links": [],
-      "images": [],
-      "alts": [],
-      "label": "Quranic Arabic: questions"
     },
     "uma-kids-hero": {
       "html": "<div class=\"um-hero\"><div class=\"um-hero-photo\"><img alt=\"__A0__\" fetchpriority=\"high\" src=\"__I0__\"/></div><div class=\"wrap\"><div class=\"um-hero-copy\"><div class=\"crumb um-crumb\"><a href=\"__L0__\">__T0__</a> › __T1__</div><h1>__T2__</h1><p class=\"lead\">__T3__</p><span class=\"um-pill\">__T4__</span></div></div></div>",
@@ -6365,23 +6236,6 @@
       "images": [],
       "alts": [],
       "label": "Privacy: text"
-    },
-    "uma-qa-place": {
-      "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",
-      "texts": [
-        "Find your starting level",
-        "Request a placement test"
-      ],
-      "links": [
-        "/placement?program=quranic-arabic"
-      ],
-      "images": [],
-      "alts": [],
-      "label": "Banner: starting level",
-      "ar": [
-        "اعرف مستواك وابدأ منه",
-        "اطلب تحديد المستوى"
-      ]
     },
     "uma-arabic-place": {
       "html": "<div class=\"um-cta\"><div class=\"wrap\"><h2>__T0__</h2><a class=\"btn um-gold\" href=\"__L0__\">__T1__<span aria-hidden=\"true\" class=\"um-arrow\"></span></a></div></div>",

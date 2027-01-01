@@ -87,8 +87,8 @@ function entries(s: State): Entry[] {
         "teach",
         "subjects",
       ],
-      ar: "نقدم أربعة برامج حضورية للأطفال والسيدات: اللغة العربية، والقرآن والتجويد (ومعه عربية القرآن)، والدراسات الإسلامية، واللغة الإنجليزية. التفاصيل في /programs.",
-      en: "We offer four in-person programmes for children and women: Arabic, Quran & Tajweed (with Quranic Arabic), Islamic Studies and English. Details are on /programs.",
+      ar: "نقدم أربعة برامج حضورية للأطفال والسيدات: اللغة العربية، والقرآن والتجويد، والدراسات الإسلامية، واللغة الإنجليزية. التفاصيل في /programs.",
+      en: "We offer four in-person programmes for children and women: Arabic, Quran & Tajweed, Islamic Studies and English. Details are on /programs.",
     },
     {
       keys: [

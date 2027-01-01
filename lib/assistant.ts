@@ -18,7 +18,6 @@ const pages = [
   "arabic",
   "english",
   "islamic",
-  "quranic-arabic",
   "quran-tajweed",
   "curriculum",
   "admissions",

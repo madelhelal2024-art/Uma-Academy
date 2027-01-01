@@ -65,6 +65,8 @@ export async function GET(
   if (slug === "courses") return moved("/library/courses");
   // The old site's blog addresses: /blogs and /blog/<article>.
   if (slug === "blogs") return moved("/blog");
+  // The academy does not offer this program: its old address leads to the Quran page.
+  if (slug === "quranic-arabic") return moved("/quran-tajweed");
   if (slug.startsWith("blog/"))
     return moved(
       "/" +
@@ -143,7 +145,7 @@ export async function GET(
       [
         "# UMA Academy (أكاديمية أمة)",
         "",
-        "> In-person academy teaching Arabic, Quranic Arabic, the Qur'an with tajweed and Islamic studies to non-native speakers, children and adults, in in-person classes and recorded courses. The site is in English, with Arabic versions under /ar.",
+        "> In-person academy teaching Arabic, the Qur'an with tajweed and Islamic studies to non-native speakers, children and adults, in in-person classes and recorded courses. The site is in English, with Arabic versions under /ar.",
         "",
         "## Core pages",
         ...core,

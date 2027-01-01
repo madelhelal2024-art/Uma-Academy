@@ -80,10 +80,10 @@ test("Public V18 pages, plans, 6 placement fields, Arabic and mobile menu", asyn
   await page.locator("#menu").click();
   await expect(page.locator("#nav")).toBeVisible();
   await page.goto("/ar/quranic-arabic");
+  await expect(page).toHaveURL(/\/ar\/quran-tajweed$/);
+  await page.goto("/ar/arabic-teens");
   await page.locator("main a[href*='placement']").first().click();
-  await expect(page.locator("select[name=program]")).toHaveValue(
-    "Arabic & Qur’an",
-  );
+  await expect(page.locator("select[name=program]")).toHaveValue("Arabic Language");
   await page.goto("/placement");
   let f = page.locator("#placement-form");
   await f.locator("[name=name]").fill("Test applicant");
@@ -4530,7 +4530,7 @@ test("The approved design: every page in both languages, its programs, admission
   ]);
   // One heading, every picture there and described, nothing wider than a phone.
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const slug of ["", "about", "programs", "children", "women", "arabic", "quran-tajweed", "islamic", "english", "academy-life", "admissions", "curriculum", "contact", "faq", "quran", "tajweed", "quranic-arabic", "attakallum-kids", "arabic-teens", "arabic-adults", "methodology", "pricing", "placement", "policies", "privacy"])
+  for (const slug of ["", "about", "programs", "children", "women", "arabic", "quran-tajweed", "islamic", "english", "academy-life", "admissions", "curriculum", "contact", "faq", "quran", "tajweed", "attakallum-kids", "arabic-teens", "arabic-adults", "methodology", "pricing", "placement", "policies", "privacy"])
     for (const lang of ["", "/ar"]) {
       const path = lang + "/" + slug;
       expect((await page.goto(path))!.status(), path).toBe(200);

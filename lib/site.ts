@@ -334,7 +334,6 @@ const descriptions: Record<string, [string, string]> = {
   "arabic-adults": ["Practical Arabic for women living in Egypt: the doctor, the school, the neighbours and home. In-person classes at UMA Academy in El Rehab, New Cairo.", "عربية عملية للسيدات المقيمات في مصر: عند الطبيب وفي المدرسة ومع الجيران وفي البيت. حصص حضورية في أكاديمية أمة بالرحاب."],
   "quran-tajweed": ["Qur'an & Tajweed for all ages: learn to read the Qur'an correctly and beautifully, step by step from the basics, in in-person classes with qualified teachers.", "القرآن والتجويد لجميع الأعمار: تعلّم قراءة القرآن قراءة صحيحة وجميلة خطوة بخطوة من الأساسيات، في حصص حضورية مع معلمين مؤهّلين."],
   "methodology": ["How UMA Academy teaches: what happens in one lesson from start to finish, how teachers correct, and what families can do at home each day.", "كيف تعلّم أكاديمية أمة: ماذا يحدث في الحصة من بدايتها إلى نهايتها، وكيف تصحح المعلمة، وما دور الأسرة في البيت كل يوم."],
-  "quranic-arabic": ["Quranic Arabic at UMA Academy: understand the words and sentences of the verses you recite, surah by surah, with four books and an in-person teacher.", "عربية القرآن في أكاديمية أمة: افهم كلمات الآيات التي تتلوها وجملها، سورة بعد سورة، بأربعة كتب ومع معلمة أمامك في الفصل."],
   "pricing": ["What UMA Academy fees depend on, how to ask for the current amount, the steps from your first question to the first class, and the refund rule.", "على ماذا تعتمد رسوم أكاديمية أمة، وكيف تسأل عن المبلغ الحالي، وخطوات الالتحاق من السؤال الأول إلى أول حصة، وقاعدة استرداد الرسوم."],
   "placement": ["Request a free placement test at UMA Academy: a short, friendly meeting in El Rehab where we listen to the learner and suggest the right group.", "اطلب تحديد المستوى مجانًا في أكاديمية أمة: لقاء قصير وودّي في الرحاب نستمع فيه إلى الطالب ونقترح المجموعة المناسبة."],
   "book-class": ["Book an in-person class in Arabic, the Qur'an, Tajweed or Islamic studies: choose the program, day and time that suit you, and our team will confirm with you.", "احجز حصة حضورية في اللغة العربية أو القرآن والتجويد أو الدراسات الإسلامية: اختر البرنامج واليوم والوقت المناسب لك، وسيتواصل معك فريقنا لتأكيد الموعد."],
@@ -364,7 +363,6 @@ export const searchTitles: Record<string, [string, string]> = {
   "arabic-adults": ["Arabic for Women Living in Egypt | UMA Academy", "العربية للسيدات المقيمات في مصر | أكاديمية أمة"],
   "quran-tajweed": ["Quran & Tajweed for All Ages | UMA Academy", "القرآن والتجويد لجميع الأعمار | أكاديمية أمة"],
   "methodology": ["How We Teach Arabic and Quran | UMA Academy", "كيف نعلّم العربية والقرآن | أكاديمية أمة"],
-  "quranic-arabic": ["Quranic Arabic: Understand the Quran | UMA Academy", "عربية القرآن: افهم لغة القرآن | أكاديمية أمة"],
   "pricing": ["Fees and How to Join | UMA Academy", "الرسوم وخطوات الالتحاق | أكاديمية أمة"],
   "placement": ["Free Arabic & Quran Placement Test | UMA Academy", "اختبار تحديد المستوى مجانًا | أكاديمية أمة"],
   "book-class": ["Book an Arabic or Quran Class | UMA Academy", "احجز حصة حضورية في العربية أو القرآن | أكاديمية أمة"],
@@ -421,7 +419,6 @@ export function initialPage(slug: string, post = false): Page {
     arTitle:
       (
         {
-          "quranic-arabic": "عربية القرآن",
           islamic: "الدراسات الإسلامية",
           placement: "تحديد المستوى",
           "book-class": "احجز حصة حضورية",
