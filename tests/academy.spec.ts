@@ -4027,16 +4027,17 @@ test("Lesson board: mushaf page, word marks, drawing with undo, letter card; tea
   await page.locator("button.board-open").click();
   const tab = await opened;
   await expect(tab).toHaveURL(/\/board$/);
-  await expect(tab.locator(".bd-madani, .bd-mushaf").first()).toBeVisible({ timeout: 20000 });
+  // The whiteboard opens first; the mushaf is in its menu.
+  await expect(tab.locator("svg.wb-page")).toBeVisible({ timeout: 20000 });
   await tab.close();
   await expect(page.locator("button.theme-toggle + button.board-open")).toHaveCount(1);
   // It is also the teacher's "Lesson board" page in the menu.
   await openPage(page, "Dashboard");
   await openPage(page, "Lesson board");
-  await expect(page.locator(".bd.embedded .bd-madani, .bd.embedded .bd-mushaf").first()).toBeVisible();
-  await expect(page.locator(".bd.embedded .bd-back")).toHaveCount(0);
+  await expect(page.locator(".wb.embedded svg.wb-page")).toBeVisible();
+  await expect(page.locator('.wb.embedded a[href="/lms"]')).toHaveCount(0);
   await expect(page.locator("nav").getByText("Teaching Studio", { exact: true })).toHaveCount(0);
-  await page.goto("/board");
+  await page.goto("/board?mode=quran");
   // These checks use the running-text view; the printed one has its own test.
   await page.evaluate(() => localStorage.setItem("ala-board-layout", "flow"));
   await page.reload();
@@ -4126,7 +4127,7 @@ test("Lesson board P0: per-learner board on the server, errors, last place, reci
   const ctx = await browser.newContext({ baseURL: base });
   const t = await ctx.newPage();
   await sign(t, "teacher");
-  await t.goto("/board");
+  await t.goto("/board?mode=quran");
   await t.locator(".bd-lang").click();
   // The panel's tabs: the learner, the mushaf, the recitation.
   await t.getByRole("tab", { name: "الطالب" }).click();
@@ -4168,7 +4169,7 @@ test("Lesson board P0: per-learner board on the server, errors, last place, reci
   const ctx2 = await browser.newContext({ baseURL: base });
   const t2 = await ctx2.newPage();
   await sign(t2, "teacher");
-  await t2.goto("/board");
+  await t2.goto("/board?mode=quran");
   await t2.locator(".bd-lang").click();
   await t2.getByRole("tab", { name: "الطالب" }).click();
   await t2.getByRole("combobox", { name: "الطالب", exact: true }).selectOption(learner.id);
@@ -4204,7 +4205,7 @@ test("Lesson board P0: per-learner board on the server, errors, last place, reci
 test("Lesson board: tajweed mushaf, tafsir and translation, typed zoom, options while presenting", async ({ page }) => {
   test.setTimeout(90_000);
   await sign(page, "teacher");
-  await page.goto("/board");
+  await page.goto("/board?mode=quran");
   await page.evaluate(() => {
     localStorage.setItem("ala-board-layout", "madani");
     localStorage.removeItem("ala-board-tafsir");
@@ -4250,38 +4251,6 @@ test("Lesson board: tajweed mushaf, tafsir and translation, typed zoom, options 
   await page.getByRole("tab", { name: "المصحف" }).click();
   await expect(page.getByRole("combobox", { name: "السورة", exact: true })).toBeVisible();
   await page.evaluate(() => localStorage.setItem("ala-board-layout", "madani"));
-});
-
-test("Lesson board: a PDF becomes board pages to write on; pictures are the academy's files", async ({ page }) => {
-  test.setTimeout(90_000);
-  await sign(page, "teacher");
-  await page.goto("/board");
-  await page.locator(".bd-lang").click();
-  await page.getByRole("button", { name: "سبورة", exact: true }).click();
-  const before = await page.locator(".bd-pages button").count();
-  await page.locator(".bd-file").filter({ hasText: "PDF" }).locator("input").setInputFiles("public/samples/ala-practice.pdf");
-  await expect(page.locator(".bd-bgimg")).toBeVisible({ timeout: 30000 });
-  await expect(page.locator(".bd-bgimg")).toHaveAttribute("src", /^\/api\/files\/[A-Za-z0-9_-]+$/);
-  // One new page per PDF page, after the last one.
-  await expect(page.locator(".bd-pages button")).toHaveCount(before + 1);
-  // The picture is a real JPEG the teacher can open.
-  const src = (await page.locator(".bd-bgimg").getAttribute("src"))!;
-  const r = await page.request.get(src);
-  expect(r.status()).toBe(200);
-  expect(r.headers()["content-type"]).toContain("image/jpeg");
-  // Google image search opens in a new tab (answered here, not by Google).
-  let asked = "";
-  await page.context().route("https://www.google.com/**", (route) => {
-    asked = route.request().url();
-    return route.fulfill({ body: "ok", contentType: "text/plain" });
-  });
-  const popup = page.waitForEvent("popup");
-  await page.getByRole("textbox", { name: "بحث صور Google" }).fill("قطة");
-  await page.getByRole("button", { name: "Google" }).click();
-  await (await popup).waitForLoadState();
-  expect(asked).toContain("google.com/search?tbm=isch&q=%D9%82%D8%B7%D8%A9");
-  await page.getByRole("button", { name: "إزالة الصورة من الصفحة" }).click();
-  await expect(page.locator(".bd-bgimg")).toHaveCount(0);
 });
 
 test("A dashboard page opened in its own tab never shows the Dashboard first; Book a Class is in the site's menu", async ({ page }) => {
@@ -4401,7 +4370,7 @@ test("Lesson board: the teacher sends a page to a group, less one learner; learn
   const ctx = await browser.newContext({ baseURL: base });
   const t = await ctx.newPage();
   await sign(t, "teacher");
-  await t.goto("/board");
+  await t.goto("/board?mode=quran");
   await t.locator(".bd-lang").click();
   await expect(t.locator(".bd-mpage, .bd-mushaf").first()).toBeVisible({ timeout: 20000 });
   await t.getByRole("tab", { name: "الطالب" }).click();
@@ -4436,7 +4405,7 @@ test("Lesson board: the teacher sends a page to a group, less one learner; learn
   await act(t, { action: "boardSend", file: src.split("/").pop(), students: [admin.id], title: "x" }, 400);
 });
 
-test("Lesson board: tapping a verse plays it, tafsir beside the page with text size, board lines in the toolbar, fit, presenting in a tab", async ({ page }) => {
+test("Lesson board: tapping a verse plays it, tafsir beside the page with text size, fit, presenting in a tab", async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await sign(page, "teacher");
@@ -4446,7 +4415,7 @@ test("Lesson board: tapping a verse plays it, tafsir beside the page with text s
     asked.push(r.request().url());
     return r.fulfill({ status: 200, contentType: "audio/mpeg", body: Buffer.alloc(0) });
   });
-  await page.goto("/board");
+  await page.goto("/board?mode=quran");
   await page.evaluate(() => {
     localStorage.setItem("ala-board-layout", "flow");
     localStorage.setItem("ala-board-tafsir", "ar-tafsir-muyassar");
@@ -4477,19 +4446,15 @@ test("Lesson board: tapping a verse plays it, tafsir beside the page with text s
     .poll(async () => (await page.locator(".bd-frame").boundingBox())!.height - (await page.locator(".bd-stage").boundingBox())!.height)
     .toBeLessThanOrEqual(0);
   if (await page.evaluate(() => !!document.fullscreenElement)) await page.evaluate(() => document.exitFullscreen());
-  // On the blank board the lines are in the toolbar.
-  await page.getByRole("button", { name: "سبورة", exact: true }).click();
-  await page.locator(".bd-bgs").getByRole("radio", { name: "أسطر" }).click();
-  await expect(page.locator(".bd-sheet.bg-lines")).toBeVisible();
   // ?present=1 opens the board presenting.
-  await page.goto("/board?present=1");
+  await page.goto("/board?present=1&mode=quran");
   await expect(page.locator(".bd.presenting")).toBeVisible();
 });
 
 test("Lesson board: the printed Madani mushaf, two facing pages with tappable words", async ({ page }) => {
   test.setTimeout(90_000);
   await sign(page, "teacher");
-  await page.goto("/board");
+  await page.goto("/board?mode=quran");
   await page.evaluate(() => localStorage.setItem("ala-board-layout", "madani"));
   await page.reload();
   await page.locator(".bd-lang").click();

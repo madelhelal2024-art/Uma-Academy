@@ -9,10 +9,12 @@ import { preload } from "react-dom";
 import type { InkTool, Stroke } from "./Ink";
 import { LETTERS, forms, madd, tanween, vowels, type Cell } from "../letters";
 import "../board.css";
+import Whiteboard from "./Whiteboard";
+import { pagePicture } from "./PaperView";
+import { placed, type Ink as Line, type Item } from "./paper";
 import { api } from "../../ui/api";
 import { pdfjs } from "../../ui/PdfView";
 
-const ownFile = (u?: string) => (u && /^\/api\/files\/[A-Za-z0-9_-]{1,80}$/.test(u) ? u : "");
 // A picture as a JPEG small enough to upload (at most 2000px wide).
 async function toJpeg(source: CanvasImageSource & { width: number; height: number }, max = 2000): Promise<Blob> {
   const k = Math.min(1, max / Math.max(source.width, source.height));
@@ -42,7 +44,6 @@ const Ink = dynamic(() => import("./Ink"), { ssr: false });
 type Lang = "ar" | "en";
 type Mode = "quran" | "letters" | "blank";
 type Tool = "point" | "rule" | "highlight" | "hide" | "error" | "pen" | "marker" | "text" | "eraser";
-type Background = "plain" | "lines" | "guide" | "grid";
 // Typed text is HTML over the page (not drawn on the canvas), so Arabic
 // letters join and their vowel marks stay in place at every zoom.
 // x, y: where the text starts (its right edge for Arabic, left for English).
@@ -64,10 +65,12 @@ const placeOf = (n: Note, dir: "rtl" | "ltr"): React.CSSProperties =>
       }
     : { left: n.x, top: n.y };
 type Surface = {
-  strokes: Stroke[];
+  strokes: (Stroke | Line)[];
+  // The whiteboard's shapes, pictures, tables and notes (see paper.ts).
+  items?: Item[];
   marks: Record<string, "hl" | "hide">;
   notes?: Note[];
-  bg?: Background;
+  bg?: string;
   // A picture under the drawing (an uploaded image or a page of a PDF):
   // only the academy's own files are drawn.
   img?: string;
@@ -147,11 +150,6 @@ const words: Record<string, [string, string]> = {
   vowels: ["الحركات", "Short vowels"],
   tanween: ["التنوين", "Tanween"],
   madd: ["المدود", "Long vowels"],
-  plain: ["بيضاء", "Plain"],
-  lines: ["أسطر", "Lines"],
-  guide: ["كراسة الخط", "Handwriting"],
-  grid: ["شبكة", "Grid"],
-  addPage: ["صفحة جديدة", "New page"],
   back: ["لوحة التحكم", "Dashboard"],
   source: ["نص القرآن من مشروع تنزيل، دون تعديل", "Quran text from the Tanzil Project, unmodified"],
   printedSource: ["رسم المصحف المدني: مجمع الملك فهد، عبر", "Madani mushaf script: King Fahd Complex, via"],
@@ -210,13 +208,6 @@ const words: Record<string, [string, string]> = {
   bigger: ["تكبير الخط", "Bigger text"],
   sources: ["المصادر", "Sources"],
   zoomLabel: ["نسبة التكبير", "Zoom"],
-  media: ["صور وملفات", "Pictures and files"],
-  uploadImage: ["رفع صورة", "Upload a picture"],
-  uploadPdf: ["رفع ملف PDF للكتابة عليه", "Upload a PDF to write on"],
-  removeImage: ["إزالة الصورة من الصفحة", "Remove the picture"],
-  googleSearch: ["بحث صور Google", "Search Google Images"],
-  searchHint: ["ابحث عن صورة…", "Search for a picture…"],
-  pasteHint: ["يفتح البحث في نافذة جديدة؛ انسخ الصورة ثم الصقها هنا (Ctrl+V) أو ارفعها.", "Search opens in a new tab; copy a picture and paste it here (Ctrl+V), or upload it."],
   uploading: ["جارٍ الرفع…", "Uploading…"],
   uploadFailed: ["تعذّر الرفع. أعد المحاولة.", "The upload failed. Try again."],
   pdfFirst: ["أُضيفت أول ٤٠ صفحة من الملف.", "The file's first 40 pages were added."],
@@ -256,8 +247,17 @@ export default function Board({
     if (embedded) setLang(startLang);
   }, [embedded, startLang]);
   const t = (k: keyof typeof words) => words[k][lang === "ar" ? 0 : 1];
-  const [mode, setMode] = useState<Mode>("quran");
+  const [mode, setMode] = useState<Mode>("blank");
+  const onPaper = mode === "blank";
   const [tool, setTool] = useState<Tool>("point");
+  // /board?mode=quran (or letters, blank) opens that surface.
+  const asked = useRef("");
+  useLayoutEffect(() => {
+    const m = new URLSearchParams(location.search).get("mode") || "";
+    if (embedded || !["quran", "letters", "blank"].includes(m)) return;
+    asked.current = m;
+    setMode(m as Mode);
+  }, [embedded]);
   // The tajweed rules of the word tapped with the rules tool.
   const [ruleCard, setRuleCard] = useState<{ word: string; rules: string[] } | null>(null);
   // How much of the width the mushaf takes beside the tafsir (%), kept.
@@ -459,7 +459,8 @@ export default function Board({
       localStorage.setItem(storeKey + ":last", student);
     } catch {}
     setSurfaces(saved?.surfaces || {});
-    if (saved?.mode) setMode(saved.mode);
+    // "view", not the older "mode": the whiteboard is now what opens first.
+    if (saved?.view && !asked.current) setMode(saved.view);
     if (saved?.page) setPage(saved.page);
     if (saved?.letter) setLetter(saved.letter);
     if (saved?.blankCount) setBlankCount(saved.blankCount);
@@ -467,6 +468,9 @@ export default function Board({
     api({ action: "boardLoad", student })
       .then(({ pages }: { pages: Record<string, { data: Surface; t: number }> }) => {
         if (!live) return;
+        // Boards written on another device have their pages here too.
+        const last = Math.max(1, ...Object.keys(pages || {}).map((k) => +(/^b(\d+)$/.exec(k)?.[1] || 1)));
+        setBlankCount((n) => Math.max(n, last));
         setSurfaces((mine) => {
           const merged = { ...mine };
           for (const [k, v] of Object.entries(pages || {}))
@@ -497,7 +501,7 @@ export default function Board({
       try {
         localStorage.setItem(
           localKey(student),
-          JSON.stringify({ surfaces, mode, page, letter, blankCount }),
+          JSON.stringify({ surfaces, view: mode, page, letter, blankCount }),
         );
       } catch {}
     }, 500);
@@ -693,7 +697,7 @@ export default function Board({
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [fit]);
+  }, [fit, onPaper]);
   const closeOnNarrow = () => narrow && setSide(false);
   // The drawing layer covers the whole page, however long it is.
   useEffect(() => {
@@ -721,16 +725,17 @@ export default function Board({
   // Pictures and PDFs on the board: an image on this page, or each PDF page
   // on a new page after the last one.
   const [busy, setBusy] = useState("");
-  const [search, setSearch] = useState("");
-  const putImage = async (file: Blob, name = "board.jpg") => {
+  const addPicture = async (file: Blob, name = "board.jpg") => {
     setBusy(t("uploading"));
     setNotice("");
     try {
       const bmp = await createImageBitmap(file);
-      const url = await uploadPicture(await toJpeg(bmp), name.replace(/\.[^.]+$/, "") + ".jpg");
-      change((s) => ({ ...s, img: url }));
+      const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+      const src = await uploadPicture(await toJpeg(bmp), name.replace(/\.[^.]+$/, "") + ".jpg");
+      return { src, w: Math.round(bmp.width * k), h: Math.round(bmp.height * k) };
     } catch (e: any) {
       setNotice(e?.message || t("uploadFailed"));
+      throw e;
     } finally {
       setBusy("");
     }
@@ -752,7 +757,10 @@ export default function Board({
         c.height = Math.round(vp.height);
         await pg.render({ canvasContext: c.getContext("2d")!, viewport: vp }).promise;
         const url = await uploadPicture(await toJpeg(c), file.name.replace(/\.pdf$/i, "") + "-" + n + ".jpg");
-        changeAt("b" + (first + n - 1), (s) => ({ ...s, img: url }));
+        // The page of the file, whole, in the middle and held in place.
+        const k = Math.min(WIDTH / c.width, MIN_HEIGHT / c.height);
+        const sheetOf = { ...placed(url, c.width, c.height), w: Math.round(c.width * k), h: Math.round(c.height * k), x: Math.round((WIDTH - c.width * k) / 2), y: Math.round((MIN_HEIGHT - c.height * k) / 2), lock: true };
+        changeAt("b" + (first + n - 1), (s) => ({ ...s, bg: "plain", items: [sheetOf] }));
         setBlankCount(first + n - 1);
       }
       setMode("blank");
@@ -764,20 +772,6 @@ export default function Board({
       setBusy("");
     }
   };
-  // Paste a picture (copied from a browser or a screenshot) onto the board.
-  useEffect(() => {
-    const onPaste = (e: ClipboardEvent) => {
-      if (mode !== "blank" || (e.target as HTMLElement)?.closest?.("input, textarea, [contenteditable]")) return;
-      const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/"));
-      const f = item?.getAsFile();
-      if (!f) return;
-      e.preventDefault();
-      putImage(f, "pasted.jpg");
-    };
-    window.addEventListener("paste", onPaste);
-    return () => window.removeEventListener("paste", onPaste);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, key]);
   const step = (dir: "undo" | "redo") => {
     const h = history.current[key];
     if (!h) return;
@@ -812,7 +806,9 @@ export default function Board({
   // Download the page as a picture: the browser draws the same page that is
   // on screen (text, marks, writing and drawing), at twice its size.
   // The board as a picture (the same as the download).
+  const paperSvg = useRef<SVGSVGElement>(null);
   const capture = async (): Promise<Blob> => {
+    if (mode === "blank") return toJpeg(await createImageBitmap(await pagePicture(paperSvg.current!, current as any, 1.5)), 2400);
     const el = sheetBox.current!;
     el.classList.add("exporting");
     try {
@@ -850,9 +846,32 @@ export default function Board({
       setSendState(e?.message || t("uploadFailed"));
     }
   };
+  const save = (blob: Blob, name: string) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name + ".png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  };
   const download = async () => {
+    if (saving) return;
+    if (mode === "blank") {
+      setSaving(true);
+      setNotice("");
+      try {
+        save(await pagePicture(paperSvg.current!, current as any, 2), "board-" + blank);
+      } catch {
+        setNotice(t("downloadFailed"));
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
     const el = sheetBox.current;
-    if (!el || saving) return;
+    if (!el) return;
     setSaving(true);
     setNotice("");
     // The sources line is shown only in the picture (as the text's terms ask).
@@ -871,21 +890,12 @@ export default function Board({
       await toBlob(el, opts);
       const blob = await toBlob(el, opts);
       if (!blob) throw new Error("empty");
-      const url = URL.createObjectURL(blob);
       // Latin file names: some browsers drop names in Arabic letters.
       const name =
         mode === "quran"
           ? (shown.length > 1 ? "mushaf-pages-" : "mushaf-page-") + shown.map((n) => String(n).padStart(3, "0")).join("-")
-          : mode === "letters"
-            ? "letter-" + LETTERS[letter - 1].en.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "")
-            : "board-" + blank;
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = name + ".png";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
+          : "letter-" + LETTERS[letter - 1].en.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
+      save(blob, name);
     } catch {
       setNotice(t("downloadFailed"));
     } finally {
@@ -1186,7 +1196,6 @@ export default function Board({
     </div>
   );
   const L = LETTERS[letter - 1];
-  const bg = current.bg || "plain";
 
   const present = async () => {
     // Inside the dashboard: the board opens presenting in its own tab.
@@ -1215,6 +1224,13 @@ export default function Board({
     return () => document.removeEventListener("fullscreenchange", off);
   }, []);
 
+  const fullScreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await root.current?.requestFullscreen?.();
+    } catch {}
+    setTimeout(() => fit(true), 250);
+  };
   const toolButton = (k: Tool, icon: string, show = true) =>
     show && (
       <button
@@ -1229,6 +1245,110 @@ export default function Board({
         <span aria-hidden="true">{icon}</span>
         <em>{t(k)}</em>
       </button>
+    );
+
+  const savedText = sync === "saved" ? "✓ " + t("savedServer") : sync === "saving" ? t("savingServer") : sync === "offline" ? t("offline") : "✓ " + t("saved");
+  // The learner the board is for, and sending this page to learners.
+  const share = (
+    <>
+            <label>
+              {t("student")}
+              <select
+                value={student ?? ""}
+                disabled={student === null}
+                onChange={async (e) => {
+                  // Read the choice now: the field shows the current learner
+                  // again until the switch below.
+                  const next = e.target.value;
+                  await flush();
+                  setStudent(next);
+                }}
+              >
+                <option value="">{t("noStudent")}</option>
+                {learners.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+              <section className="bd-send" aria-label={t("sendTitle")}>
+                <h2>{t("sendTitle")}</h2>
+                {!learners.length ? (
+                  <p className="bd-small">{t("noLearners")}</p>
+                ) : (
+                  <>
+                    <label>
+                      {t("group")}
+                      <select value={sendGroup} onChange={(e) => { setSendGroup(e.target.value); setLeftOut([]); }}>
+                        <option value="">{t("allMine")}</option>
+                        {groups.map((g) => (
+                          <option key={g.id} value={g.id}>
+                            {g.title} ({g.students.length})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <div className="bd-checks">
+                      {sendTo.map((id) => (
+                        <label key={id}>
+                          <input
+                            type="checkbox"
+                            checked={!leftOut.includes(id)}
+                            onChange={(e) => setLeftOut((l) => (e.target.checked ? l.filter((x) => x !== id) : [...l, id]))}
+                          />
+                          {learners.find((x) => x.id === id)?.name || id}
+                        </label>
+                      ))}
+                    </div>
+                    <label>
+                      {t("sendLabel")}
+                      <input value={sendTitle} maxLength={120} onChange={(e) => setSendTitle(e.target.value)} />
+                    </label>
+                    <button type="button" className="bd-send-btn" disabled={!chosen.length || sendState === t("sending")} onClick={sendBoard}>
+                      {t("sendNow")} ({chosen.length})
+                    </button>
+                    {sendState && <p className="bd-small" role="status">{sendState}</p>}
+                    <p className="bd-small">{t("sendHint")}</p>
+                  </>
+                )}
+              </section>
+    </>
+  );
+  if (mode === "blank")
+    return (
+      <div ref={root} className={"wb" + (embedded ? " embedded" : "") + (narrow ? " narrow" : "")} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} role={embedded ? "region" : "main"} aria-label={t("blank")}>
+        <Whiteboard
+          lang={lang}
+          paper={current as any}
+          change={change as any}
+          step={step}
+          canUndo={!!h?.past.length}
+          canRedo={!!h?.future.length}
+          page={blank}
+          pages={Array.from({ length: blankCount }, (_, i) => surfaces["b" + (i + 1)] as any)}
+          goPage={setBlank}
+          addPage={() => {
+            setBlankCount(blankCount + 1);
+            setBlank(blankCount + 1);
+          }}
+          upload={addPicture}
+          openPdf={putPdf}
+          busy={busy}
+          notice={notice}
+          clearNotice={() => setNotice("")}
+          saved={savedText}
+          download={download}
+          saving={saving}
+          share={<div className="bd">{share}</div>}
+          onMode={setMode}
+          onLang={embedded ? undefined : () => setLang(lang === "ar" ? "en" : "ar")}
+          onFull={fullScreen}
+          full={isFull}
+          embedded={embedded}
+          svg={paperSvg}
+        />
+      </div>
     );
 
   return (
@@ -1279,15 +1399,6 @@ export default function Board({
             </button>
           ))}
         </nav>
-        {mode === "blank" && (
-          <div className="bd-row bd-bgs" role="radiogroup" aria-label={t("layout")}>
-            {(["plain", "lines", "guide", "grid"] as Background[]).map((b) => (
-              <button key={b} type="button" role="radio" aria-checked={bg === b} className={bg === b ? "on" : ""} title={t(b)} onClick={() => change((x) => ({ ...x, bg: b }))}>
-                {t(b)}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="bd-tools" role="toolbar">
           {toolButton("point", "☝")}
           {toolButton("rule", "ⓘ", mode === "quran" && colored)}
@@ -1404,13 +1515,7 @@ export default function Board({
             type="button"
             className={"bd-tool bd-fit" + (isFull ? " on" : "")}
             aria-pressed={isFull}
-            onClick={async () => {
-              try {
-                if (document.fullscreenElement) await document.exitFullscreen();
-                else await root.current?.requestFullscreen?.();
-              } catch {}
-              setTimeout(() => fit(true), 250);
-            }}
+            onClick={fullScreen}
             title={lang === "ar" ? (isFull ? "الخروج من ملء الشاشة" : "ملء الشاشة") : isFull ? "Exit full screen" : "Full screen"}
             aria-label={lang === "ar" ? (isFull ? "الخروج من ملء الشاشة" : "ملء الشاشة") : isFull ? "Exit full screen" : "Full screen"}
           >
@@ -1467,72 +1572,7 @@ export default function Board({
                 </button>
               ))}
             </div>
-            {sideTab === "student" && (
-            <label>
-              {t("student")}
-              <select
-                value={student ?? ""}
-                disabled={student === null}
-                onChange={async (e) => {
-                  // Read the choice now: the field shows the current learner
-                  // again until the switch below.
-                  const next = e.target.value;
-                  await flush();
-                  setStudent(next);
-                }}
-              >
-                <option value="">{t("noStudent")}</option>
-                {learners.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            )}
-            {sideTab === "student" && (
-              <section className="bd-send" aria-label={t("sendTitle")}>
-                <h2>{t("sendTitle")}</h2>
-                {!learners.length ? (
-                  <p className="bd-small">{t("noLearners")}</p>
-                ) : (
-                  <>
-                    <label>
-                      {t("group")}
-                      <select value={sendGroup} onChange={(e) => { setSendGroup(e.target.value); setLeftOut([]); }}>
-                        <option value="">{t("allMine")}</option>
-                        {groups.map((g) => (
-                          <option key={g.id} value={g.id}>
-                            {g.title} ({g.students.length})
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <div className="bd-checks">
-                      {sendTo.map((id) => (
-                        <label key={id}>
-                          <input
-                            type="checkbox"
-                            checked={!leftOut.includes(id)}
-                            onChange={(e) => setLeftOut((l) => (e.target.checked ? l.filter((x) => x !== id) : [...l, id]))}
-                          />
-                          {learners.find((x) => x.id === id)?.name || id}
-                        </label>
-                      ))}
-                    </div>
-                    <label>
-                      {t("sendLabel")}
-                      <input value={sendTitle} maxLength={120} onChange={(e) => setSendTitle(e.target.value)} />
-                    </label>
-                    <button type="button" className="bd-send-btn" disabled={!chosen.length || sendState === t("sending")} onClick={sendBoard}>
-                      {t("sendNow")} ({chosen.length})
-                    </button>
-                    {sendState && <p className="bd-small" role="status">{sendState}</p>}
-                    <p className="bd-small">{t("sendHint")}</p>
-                  </>
-                )}
-              </section>
-            )}
+            {sideTab === "student" && share}
             {mode === "quran" && sideTab === "main" && (
               <>
                 <label>
@@ -1773,77 +1813,8 @@ export default function Board({
                 ))}
               </div>
             )}
-            {mode === "blank" && sideTab !== "student" && (
-              <>
-                <div className="bd-row" role="radiogroup">
-                  {(["plain", "lines", "guide", "grid"] as Background[]).map((b) => (
-                    <button key={b} type="button" role="radio" aria-checked={bg === b} className={bg === b ? "on" : ""}
-                      onClick={() => change((s) => ({ ...s, bg: b }))}>
-                      {t(b)}
-                    </button>
-                  ))}
-                </div>
-                <h2>{t("media")}</h2>
-                <form
-                  className="bd-row"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (search.trim())
-                      window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(search.trim()), "_blank", "noopener,noreferrer");
-                  }}
-                >
-                  <input aria-label={t("googleSearch")} placeholder={t("searchHint")} value={search} onChange={(e) => setSearch(e.target.value)} />
-                  <button type="submit" title={t("googleSearch")}>Google</button>
-                </form>
-                <p className="bd-small">{t("pasteHint")}</p>
-                <label className="bd-file">
-                  🖼 {t("uploadImage")}
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/gif"
-                    hidden
-                    disabled={!!busy}
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      e.target.value = "";
-                      if (f) putImage(f, f.name);
-                    }}
-                  />
-                </label>
-                <label className="bd-file">
-                  📄 {t("uploadPdf")}
-                  <input
-                    type="file"
-                    accept="application/pdf"
-                    hidden
-                    disabled={!!busy}
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      e.target.value = "";
-                      if (f) putPdf(f);
-                    }}
-                  />
-                </label>
-                {busy && <p className="bd-small" role="status">{busy}</p>}
-                {ownFile(current.img) && (
-                  <button type="button" onClick={() => change((s) => ({ ...s, img: undefined }))}>
-                    {t("removeImage")}
-                  </button>
-                )}
-                <div className="bd-pages">
-                  {Array.from({ length: blankCount }, (_, i) => (
-                    <button key={i} type="button" className={blank === i + 1 ? "on" : ""} onClick={() => setBlank(i + 1)}>
-                      {lang === "ar" ? digits(i + 1) : i + 1}
-                    </button>
-                  ))}
-                  <button type="button" onClick={() => { setBlankCount((n) => n + 1); setBlank(blankCount + 1); }}>
-                    + {t("addPage")}
-                  </button>
-                </div>
-              </>
-            )}
             <p className={"bd-note " + sync} role="status">
-              {sync === "saved" ? "✓ " + t("savedServer") : sync === "saving" ? t("savingServer") : sync === "offline" ? t("offline") : "✓ " + t("saved")}
+              {savedText}
             </p>
             {mode === "quran" && (
               <div className="bd-sources">
@@ -1901,19 +1872,9 @@ export default function Board({
           <div className="bd-frame" style={{ width: WIDTH * zoom, height: height * zoom }}>
             <div
               ref={sheetBox}
-              className={"bd-sheet bg-" + (mode === "blank" ? bg : "plain") + " tool-" + tool}
+              className={"bd-sheet bg-plain tool-" + tool}
               style={{ width: WIDTH, height, transform: `scale(${zoom})` }}
             >
-              {mode === "blank" && ownFile(current.img) && (
-                <PlacedImage
-                  src={ownFile(current.img)!}
-                  box={current.imgBox}
-                  page={{ w: WIDTH, h: height }}
-                  active={tool === "point"}
-                  label={lang === "ar" ? "اسحب الصورة لتحريكها، واسحب الزاوية لتكبيرها" : "Drag to move; drag the corner to resize"}
-                  save={(b) => change((x) => ({ ...x, imgBox: b }))}
-                />
-              )}
               <div ref={sheet} className="bd-content">
                 {mode === "quran" &&
                   (failed ? (
@@ -2069,7 +2030,7 @@ export default function Board({
                 tool={ink}
                 color={tool === "marker" ? (color === COLORS[0] ? "#facc15" : color) : color}
                 size={size}
-                strokes={current.strokes}
+                strokes={current.strokes as Stroke[]}
                 onAdd={(st) => change((s) => ({ ...s, strokes: [...s.strokes, st] }))}
                 onErase={(ids) => change((s) => ({ ...s, strokes: s.strokes.filter((x) => !ids.includes(x.id)) }))}
               />
@@ -2396,135 +2357,6 @@ export default function Board({
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-// A picture on the blank board: with the pointer, drag it to move it and
-// drag its corner to resize it (its shape kept); arrows nudge it.
-function PlacedImage({
-  src,
-  box,
-  page,
-  active,
-  label,
-  save,
-}: {
-  src: string;
-  box?: { x: number; y: number; w: number; h: number };
-  page: { w: number; h: number };
-  active: boolean;
-  label: string;
-  save: (b: { x: number; y: number; w: number; h: number }) => void;
-}) {
-  const [live, setLive] = useState<typeof box>(undefined);
-  // Selected: its frame and the eight handles show.
-  const [picked, setPicked] = useState(false);
-  const [ratio, setRatio] = useState(0);
-  const b = live || box;
-  // Until placed, it fills the page as before.
-  if (!b)
-    return (
-      <img
-        className={"bd-bgimg" + (active ? " movable" : "")}
-        src={src}
-        alt=""
-        draggable={false}
-        title={active ? label : undefined}
-        onLoad={(e) => setRatio(e.currentTarget.naturalHeight / Math.max(1, e.currentTarget.naturalWidth))}
-        onPointerDown={(e) => {
-          if (!active || !ratio) return;
-          // The first touch turns it into a placed picture of the same size.
-          // Placed at 85% of the page, so every handle is within reach.
-          let w = page.w * 0.85,
-            h = w * ratio;
-          if (h > page.h * 0.85) (h = page.h * 0.85), (w = h / ratio);
-          const start = { x: Math.round((page.w - w) / 2), y: Math.round((page.h - h) / 2), w: Math.round(w), h: Math.round(h) };
-          setLive(start);
-          save(start);
-          e.preventDefault();
-        }}
-      />
-    );
-  // Move (no handle) or resize from a corner (shape kept) or a side.
-  const drag = (e: React.PointerEvent, handle = "") => {
-    if (!active) return;
-    e.preventDefault();
-    e.stopPropagation();
-    setPicked(true);
-    const el = e.currentTarget as HTMLElement;
-    el.setPointerCapture(e.pointerId);
-    const k = el.closest(".bd-sheet")!.getBoundingClientRect().width / page.w;
-    const px = e.clientX,
-      py = e.clientY,
-      from = { ...b };
-    const r = from.h / Math.max(1, from.w);
-    let last = b;
-    const move = (ev: PointerEvent) => {
-      const dx = (ev.clientX - px) / k,
-        dy = (ev.clientY - py) / k;
-      if (!handle) {
-        last = {
-          ...from,
-          x: Math.round(Math.min(page.w - 40, Math.max(40 - from.w, from.x + dx))),
-          y: Math.round(Math.min(page.h - 40, Math.max(40 - from.h, from.y + dy))),
-        };
-      } else {
-        let { x, y, w, h } = from;
-        const east = handle.includes("e"),
-          west = handle.includes("w"),
-          north = handle.includes("n"),
-          south = handle.includes("s");
-        if (east) w = from.w + dx;
-        if (west) (w = from.w - dx), (x = from.x + dx);
-        if (south) h = from.h + dy;
-        if (north) (h = from.h - dy), (y = from.y + dy);
-        // A corner keeps the picture's shape.
-        if ((east || west) && (north || south)) {
-          h = w * r;
-          if (north) y = from.y + from.h - h;
-        }
-        w = Math.max(40, w);
-        h = Math.max(30, h);
-        if (west) x = Math.min(x, from.x + from.w - 40);
-        if (north) y = Math.min(y, from.y + from.h - 30);
-        last = { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
-      }
-      setLive(last);
-    };
-    const end = () => {
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerup", end);
-      el.removeEventListener("pointercancel", end);
-      save(last);
-      setLive(undefined);
-    };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", end);
-  };
-  return (
-    <div
-      className={"bd-placed" + (active ? " movable" : "") + (active && picked ? " picked" : "")}
-      style={{ left: b.x, top: b.y, width: b.w, height: b.h }}
-      title={active ? label : undefined}
-      tabIndex={active ? 0 : -1}
-      aria-label={label}
-      onPointerDown={(e) => drag(e)}
-      onBlur={() => setPicked(false)}
-      onKeyDown={(e) => {
-        const step = e.shiftKey ? 20 : 4;
-        const d: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-        if (!active || !d[e.key]) return;
-        e.preventDefault();
-        save({ ...b, x: b.x + d[e.key][0], y: b.y + d[e.key][1] });
-      }}
-    >
-      <img src={src} alt="" draggable={false} />
-      {active && picked &&
-        ["nw", "n", "ne", "e", "se", "s", "sw", "w"].map((h) => (
-          <span key={h} className={"bd-handle h-" + h} aria-hidden="true" onPointerDown={(e) => drag(e, h)} />
-        ))}
     </div>
   );
 }

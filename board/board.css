@@ -46,7 +46,6 @@
 .bd-note { margin-top: auto; font-size: 12px; color: #15803d; }
 .bd-letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .bd .bd-letters button { min-height: 50px; font-family: "Board Naskh", serif; font-size: 26px; padding: 0; }
-.bd-pages { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .bd-stage:focus-visible { outline-offset: -3px; }
 /* The page never widens the board: it scales down inside its area. */
@@ -58,9 +57,6 @@
 .bd-frame { position: relative; flex: none; }
 .bd-sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; background: var(--paper);
   border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06); }
-.bd-sheet.bg-lines { background-image: repeating-linear-gradient(to bottom, transparent 0 63px, #c9d6e6 63px 64px); background-color: #fff; }
-.bd-sheet.bg-grid { background-image: linear-gradient(#e1e8f0 1px, transparent 1px), linear-gradient(90deg, #e1e8f0 1px, transparent 1px);
-  background-size: 40px 40px; background-color: #fff; }
 .bd-content { position: relative; padding: 48px 52px; }
 .bd-ink { position: absolute; inset: 0; touch-action: none; }
 .bd-ink[data-tool="none"] { touch-action: auto; }
@@ -262,12 +258,7 @@
 .bd-explain { width: min(900px, calc(100% - 24px)); }
 .bd-explain p { color: var(--ink, #1f2937); }
 /* A picture or PDF page under the drawing */
-.bd-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
-.bd-file { display: flex !important; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border: 1px dashed var(--line); border-radius: 8px; cursor: pointer; color: var(--ink) !important; font-size: 13px; background: #fff; }
-.bd-file:hover { border-color: #104f3b; }
 .bd-side form.bd-row input { flex: 1; min-width: 0; }
-.bd-side .bd-file input { display: none !important; }
-.bd-sheet:has(> .bd-bgimg) { background: #fff; }
 /* Sending the board to learners */
 .bd-send { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
 .bd-checks { display: grid; gap: 4px; max-height: 220px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
@@ -288,9 +279,6 @@
 .bd-explain h3 { font-size: calc(var(--ex, 22px) * .6); }
 @media (max-width: 900px) { .bd-split.on { grid-template-columns: 1fr; } .bd-split.on .bd-explain { position: static; max-height: none; } }
 /* Board lines in the toolbar */
-.bd-bgs { display: flex; gap: 4px; padding: 3px; background: #f1f0f3; border-radius: 10px; }
-.bd-bgs button { border: 0; background: transparent; height: 30px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; }
-.bd-bgs button.on { background: #fff; color: #104f3b; font-weight: 700; box-shadow: 0 1px 3px #0001; }
 /* The verse playing, and verses as buttons with the pointer */
 .bd-verse.playing { background: #dcfce7; border-radius: 6px; }
 .tool-point .bd-word, .tool-point .bd-end-mark, .tool-point .bd-tajweed .bd-verse { cursor: pointer; }
@@ -299,14 +287,6 @@
 /* One page beside the tafsir: drawn larger, to fill the sheet. */
 .bd-split.on .bd-madani { zoom: 2.1; }
 /* A placed picture: moved and resized with the pointer. */
-.bd-bgimg.movable { pointer-events: auto; cursor: move; }
-.bd-placed { position: absolute; z-index: 0; user-select: none; touch-action: none; pointer-events: none; }
-.bd-placed img { width: 100%; height: 100%; display: block; pointer-events: none; }
-.bd-placed.movable { pointer-events: auto; cursor: move; outline: 2px dashed transparent; outline-offset: 2px; transition: outline-color .15s; }
-.bd-placed.movable:hover, .bd-placed.movable:focus-visible { outline-color: #a65324aa; }
-.bd-placed-grip { position: absolute; width: 22px; height: 22px; inset-inline-end: -11px; bottom: -11px; border-radius: 50%; background: #104f3b; border: 3px solid #fff; box-shadow: 0 2px 6px #0004; cursor: nwse-resize; }
-[dir=rtl] .bd-placed-grip { cursor: nesw-resize; }
-.bd-sheet:has(> .bd-placed) { background: #fff; }
 /* Marks on words: warm copper for a highlight, clear teal for the verse
    being recited, rounded and crisp. */
 .bd-word.hl { background: #e2eac8 !important; box-shadow: inset 0 -3px 0 #d7a226; border-radius: 6px; }
@@ -341,46 +321,7 @@
 /* Board backgrounds, drawn like paper. */
 /* A ruled notebook: clear lines 64px apart, a header band, a red margin
    on the right (the side Arabic starts from). */
-.bd-sheet.bg-lines {
-  background-color: #fffefb;
-  background-image:
-    linear-gradient(90deg, transparent calc(100% - 92px), #f2a9a9 calc(100% - 92px), #f2a9a9 calc(100% - 90px), transparent calc(100% - 90px)),
-    linear-gradient(to bottom, #a9bfdb 0 1.2px, transparent 1.2px);
-  background-size: 100% 100%, 100% 64px;
-  background-repeat: no-repeat, repeat;
-  background-position: 0 0, 0 63px;
-}
 /* A handwriting copybook: rows 140px apart, each with a light top line,
    a dashed middle line and a strong baseline. */
-.bd-sheet.bg-guide {
-  background-color: #fffefb;
-  background-image: linear-gradient(to bottom, #c8d6e8 0 1.5px, transparent 1.5px), linear-gradient(to bottom, #5f82b0 0 2.5px, transparent 2.5px);
-  background-size: 100% 140px, 100% 140px;
-  background-position: 0 24px, 0 104px;
-}
-.bd-sheet.bg-guide::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(90deg, #b3c3d8 0 10px, transparent 10px 18px);
-  -webkit-mask: repeating-linear-gradient(to bottom, transparent 0 64px, #000 64px 65.5px, transparent 65.5px 140px);
-  mask: repeating-linear-gradient(to bottom, transparent 0 64px, #000 64px 65.5px, transparent 65.5px 140px);
-}
 /* Squared paper: a stronger line every five squares. */
-.bd-sheet.bg-grid {
-  background-color: #fffefb;
-  background-image:
-    linear-gradient(#c3d0e0 1px, transparent 1px), linear-gradient(90deg, #c3d0e0 1px, transparent 1px),
-    linear-gradient(#e6ecf3 1px, transparent 1px), linear-gradient(90deg, #e6ecf3 1px, transparent 1px);
-  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
-}
 /* The selected picture: a frame and eight handles (corners keep its shape). */
-.bd-placed.picked { outline: 2px solid #104f3b; outline-offset: 0; }
-.bd-placed .bd-placed-grip { display: none; }
-.bd-handle { position: absolute; width: 16px; height: 16px; background: #fff; border: 2.5px solid #104f3b; border-radius: 4px; box-shadow: 0 1px 4px #0003; z-index: 2; touch-action: none; }
-.bd-handle.h-nw { left: -9px; top: -9px; cursor: nwse-resize; }
-.bd-handle.h-se { right: -9px; bottom: -9px; cursor: nwse-resize; }
-.bd-handle.h-ne { right: -9px; top: -9px; cursor: nesw-resize; }
-.bd-handle.h-sw { left: -9px; bottom: -9px; cursor: nesw-resize; }
-.bd-handle.h-n { left: calc(50% - 8px); top: -9px; cursor: ns-resize; border-radius: 50%; }
-.bd-handle.h-s { left: calc(50% - 8px); bottom: -9px; cursor: ns-resize; border-radius: 50%; }
-.bd-handle.h-e { right: -9px; top: calc(50% - 8px); cursor: ew-resize; border-radius: 50%; }
-.bd-handle.h-w { left: -9px; top: calc(50% - 8px); cursor: ew-resize; border-radius: 50%; }
