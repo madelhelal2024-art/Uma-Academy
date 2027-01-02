@@ -1,0 +1,25 @@
+/* The "install the app" panel (public/install.js), light and dark. */
+.uma-install { --ui-bg: #fff; --ui-line: #e3eae4; --ui-ink: #17241d; --ui-soft: #e9f3ea; --ui-tile: #c9ddcd; --ui-btn: #0b4a2e; --ui-on: #fff; position: fixed; inset: auto 0 0; width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; margin: 0 auto; padding: 0; overflow: auto; border: 0; border-radius: 26px 26px 0 0; background: var(--ui-bg); color: var(--ui-ink); box-shadow: 0 -12px 40px #00000038; font-size: 1rem; line-height: 1.7; }
+html[data-theme="dark"] .uma-install { --ui-bg: #16211b; --ui-line: #2b3a32; --ui-ink: #eef4ef; --ui-soft: #1f3328; --ui-tile: #31503e; --ui-btn: #e9bd4f; --ui-on: #0d2417; }
+.uma-install[open] { animation: ui-up .28s cubic-bezier(.2, .8, .2, 1); }
+.uma-install::backdrop { background: #06120ca6; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes ui-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .uma-install[open] { animation: none; } }
+.uma-install .ui-grip { display: block; width: 54px; height: 5px; margin: 12px auto 0; border-radius: 9px; background: #8b9a90; }
+.uma-install .ui-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px 14px; border-bottom: 1px solid var(--ui-line); }
+.uma-install h2 { margin: 0; font-size: 1.25rem; line-height: 1.5; letter-spacing: 0; color: var(--ui-ink); }
+.uma-install button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; margin: 0; padding: 10px 24px; border: 0; border-radius: 12px; background: none; box-shadow: none; color: var(--ui-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.uma-install button:focus-visible { outline: 3px solid #c08a16; outline-offset: 2px; }
+.uma-install .ui-x { flex: none; width: 48px; padding: 0; border: 1px solid var(--ui-line); border-radius: 50%; }
+.uma-install svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.uma-install .ui-body { padding: 18px 20px; }
+.uma-install .ui-apps { display: flex; justify-content: center; align-items: center; gap: 22px; overflow: hidden; margin-bottom: 18px; padding: 24px 0 18px; border-radius: 18px; background: var(--ui-soft); }
+.uma-install .ui-tile { flex: none; width: 64px; height: 64px; margin-bottom: 30px; border-radius: 17px; background: var(--ui-tile); }
+.uma-install .ui-app { flex: none; display: grid; justify-items: center; gap: 8px; }
+.uma-install .ui-app img { display: block; width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 8px 20px #0b2a1a3d; }
+.uma-install .ui-app b { font-size: .95rem; line-height: 1.5; }
+.uma-install p { margin: 0; font-size: 1.05rem; color: var(--ui-ink); }
+.uma-install ol { margin: 10px 0 0; padding-inline-start: 24px; font-weight: 600; }
+.uma-install li svg { vertical-align: -5px; }
+.uma-install .ui-foot { display: flex; align-items: center; gap: 12px; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ui-line); }
+.uma-install .ui-yes { order: 2; margin-inline-start: auto; min-width: 136px; background: var(--ui-btn); color: var(--ui-on); }
